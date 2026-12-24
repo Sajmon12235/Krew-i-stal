@@ -62,7 +62,7 @@ const SHOTS = [
     key: () => [151.4, 2.2, 152.4, 6, 1.7, .7, .45], cam: u => [mixV([151.9, 1.45, 151.1], [151.35, 1.95, 151.35], ez(u)), mixV([149.8, 1.5, 150], [149.85, 1.78, 150.05], ez(u)), .5] },
   // 6. Król Kości
   { d: 4.6, hall: 1, in: .8, out: .01, cap: [[.6, 'A pod zamkiem przebudził się Król Kości.']],
-    init(f) { SND.battle(false); SND.scene('lochy'); const r = L.boss, x = f.kx = (r.cx+.5)*C, z = f.kz = (r.y+.5)*C; f.k = f.foe('king', x, z+2.4, 0, 1, { rise: 1 }); for (const [a, b] of [[-3.4, 3.6], [3.4, 3.6], [-4.6, 5.8], [4.6, 5.8]]) f.foe('skel', x+a, z+b, a < 0 ? .5 : -.5, 1, { rise: 1 }); },
+    init(f) { SND.scene('lochy'); SND.battle(true, true); const r = L.boss, x = f.kx = (r.cx+.5)*C, z = f.kz = (r.y+.5)*C; f.k = f.foe('king', x, z+2.4, 0, 1, { rise: 1 }); for (const [a, b] of [[-3.4, 3.6], [3.4, 3.6], [-4.6, 5.8], [4.6, 5.8]]) f.foe('skel', x+a, z+b, a < 0 ? .5 : -.5, 1, { rise: 1 }); },
     ev: [[.4, () => { shake = .5; SND.play('boom'); }], [2.6, () => SND.play('portal')]],
     step(f, dt, t) { for (const e of foes) { const r0 = e.rise; e.rise = clamp(1-(t-(e === f.k ? .3 : 1.5))/(e === f.k ? 2.3 : 1.7), 0, 1); if (r0 > 0 && Math.random() < dt*22) dust(e.x+rnd(-.8,.8), e.z+rnd(-.4,.8), 2); } },
     key: f => [f.kx-3.2, 5.2, f.kz+7, 12, 1.5, 1.25, 1.15], cam: (u, t, f) => [mixV([f.kx+3, .9, f.kz+13.4], [f.kx+1.4, 1.1, f.kz+11.2], ez(u)), [f.kx, 2.15+u*.15, f.kz+2.4], .62] },
@@ -72,7 +72,7 @@ const SHOTS = [
     key: f => [f.kx-2.6, 5.4, f.kz+6, 11, 1.5, 1.2, 1.1], cam: (u, t, f) => { const p = R.w < R.h; return [mixV([f.kx+.5, 2.7, f.kz+(p ? 6.4 : 6.6)], [f.kx+.9, 2.5, f.kz+(p ? 7.8 : 7.6)], ez(u)), [f.kx+.35, mixV([3.15], [3.5], ez(u))[0], f.kz+2.6], .56]; } },
   // 7. ruiny, ognisko, tytuł
   { d: 6.6, in: 1, far: 1.6, cap: [[.9, 'Czworo ocalałych spotkało się przy jednym ogniu.'], [5.6, '']],
-    init(f) { SND.scene('las'); LOB.reset(); LOB.eye = [FIRE[0]+9, 3, FIRE[1]+9]; LOB.k = 0; f.camp = true; },
+    init(f) { SND.battle(false); SND.scene('las'); LOB.reset(); LOB.eye = [FIRE[0]+9, 3, FIRE[1]+9]; LOB.k = 0; f.camp = true; },
     cam: u => { const a = CAMP+.75-u*.62, r = lerp(9.5, 8.2, ez(u)); return [[FIRE[0]+Math.sin(a)*r, lerp(2.7, 1.6, ez(u)), FIRE[1]+Math.cos(a)*r], [FIRE[0]-.3, lerp(1.9, 1.35, u), FIRE[1]-.3], .6]; } },
   { d: 6.4, in: .01, out: 1.3, far: 1.6,
     init(f) { f.camp = true; }, ev: [[1, () => { $('film').classList.add('logo_'); SND.play('legend'); }]],

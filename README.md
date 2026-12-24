@@ -88,9 +88,17 @@ Na telefonie lewy kciuk prowadzi postać, prawy używa przycisków.
 - `stwory.js`: wrogowie z głębin (modele, ruch, zachowanie) i ciosy strażników pięter
 - `krainy.js`: dalsze miejsca głównej mapy i wilki
 - `ziemia.webp`: tekstury trawy, drogi, ściółki, bruku i skały
-- `muz_*.mp3`, `tlo_*.mp3`: muzyka i odgłosy otoczenia (własne kompozycje, nagrane instrumentami z banku TimGM6mb, Tim Brechbill, GPL-2)
+- `muz_boss.mp3`, `muz_walka.mp3`, `muz_lochy.mp3`, `muz_las.mp3`: muzyka z OpenGameArt (autorzy niżej)
+- `muz_jaskinie.mp3`, `tlo_*.mp3`: muzyka jaskiń i odgłosy otoczenia (własne kompozycje, nagrane instrumentami z banku TimGM6mb, Tim Brechbill, GPL-2)
 - `dzwieki.json`: odgłosy walki, łupów i kroków (własne, MP3 w base64)
 - `Elf_*.mp3`: dźwięki łuczniczki
+
+## Autorzy muzyki
+
+- Bossowie: [„Colossal Boss Battle Theme”](https://opengameart.org/node/20947), Music by Matthew Pablo, https://www.matthewpablo.com, licencja [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Zmiany: głośność i zapis pętli.
+- Walka: „Epic Boss Battle”, Juhani Junkala (SubspaceAudio), CC0
+- Lochy: [„Dungeon Ambience”](https://opengameart.org/content/dungeon-ambience), yd, CC0
+- Las i lobby: [„Cathedral in the forest”](https://opengameart.org/node/143245), congusbongus, CC0
 
 ## Autorzy modeli
 
