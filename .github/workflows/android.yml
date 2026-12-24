@@ -1,0 +1,40 @@
+name: Aplikacja Android
+# Zmiany samej gry trafiają do aplikacji przez wersja.json. Nowe APK budujemy ręcznie, przyciskiem Run workflow.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Budowa
+        run: |
+          gradle -p android assembleRelease --no-daemon --stacktrace
+          cp android/app/build/outputs/apk/release/app-release.apk KrewIStal.apk
+          gradle -p android assembleDebug -Pstara --no-daemon
+          cp android/app/build/outputs/apk/debug/app-debug.apk stara.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose KrewIStal.apk
+      - name: Test na emulatorze
+        run: bash android/test.sh
+      - name: Wydanie
+        run: |
+          gh release view android >/dev/null 2>&1 || gh release create android --title 'Krew i Stal na Androida' --notes ''
+          gh release edit android --title 'Krew i Stal na Androida' --notes 'Pobierz KrewIStal.apk na telefon i otwórz go, żeby zainstalować grę. Android 8.0 lub nowszy. Kolejne wersje gry aplikacja pobiera sama.'
+          gh release upload android KrewIStal.apk --clobber
+          gh release delete-asset android Siepacz.apk --yes || true # stara nazwa
+      - name: Wynik testu
+        if: always()
+        run: |
+          mkdir wynik && cp ekran.png test.log wynik/ || true
+          cd wynik && git init -q -b wynik-testu && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Wynik testu $GITHUB_SHA"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" wynik-testu
