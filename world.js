@@ -15,7 +15,7 @@ const THEMES = [
 class Level {
   constructor(o) {
     GN = o ? 60 : 100; this.depth = o?.depth || 1; const depth = this.depth; this.loc = o?.loc || null; this.g = new Uint8Array(GN*GN); this.block = new Uint8Array(GN*GN); this.seen = new Uint8Array(GN*GN); this.cols = Array.from({ length: GN*GN }, () => null); this.torches = []; this.props = []; this.spawns = []; this.smoke = []; if (!o) { this.init(); return; } const th = this.th = o.th;
-    const rooms = this.rooms = [], isKing = th.boss === 'king', want = isKing ? 10 : 10 + Math.min(3, depth); let tries = 0;
+    const rooms = this.rooms = [], isKing = th.boss === 'king' || th.boss === 'pan', want = isKing ? 10 : 10 + Math.min(3, depth); let tries = 0;
     const put = (w, h, x, y) => { for (const r of rooms) if (x < r.x+r.w+3 && x+w+3 > r.x && y < r.y+r.h+3 && y+h+3 > r.y) return null; const r = { x, y, w, h, cx: x+(w >> 1), cy: y+(h >> 1), type: 'n' }; rooms.push(r); return r; };
     put(isKing ? 15 : 12, isKing ? 15 : 11, irnd(4, GN-20), irnd(4, GN-20));
     while (rooms.length < want && tries++ < 900) { const w = irnd(5, 10), h = irnd(5, 10); put(w, h, irnd(3, GN-w-4), irnd(3, GN-h-4)); }
@@ -129,7 +129,7 @@ function buildFoes() {
   mk('cult', (g, d) => { robe(g, d, [.12,.018,.022], [.32,.2,.06], [1,.3,.08]); g.b(4).mat([.1,.065,.04], .8); g.cyl(0, -d.ua-.95, 0, .026, .026, 1.95, 6); g.mat([.35,.24,.08], .4, .8); g.tor(0, -d.ua+1.12, 0, .13, .025, 10, TAU, 0, Math.PI/2); g.mat([1,.25,.06], .5, 0, .85); g.sph(0, -d.ua+1.12, 0, .075, .075, .075, 7); });
   mk('npc', (g, d) => { robe(g, d, [.075,.08,.1], [.16,.12,.07], [.4,.8,1]); g.b(6).mat([.1,.08,.05], .5, .7); g.tor(0, -d.ua-.12, 0, .05, .012, 7, TAU, 0, Math.PI/2); g.cyl(0, -d.ua-.24, 0, .1, .03, .07, 6); g.cyl(0, -d.ua-.48, 0, .1, .1, .04, 6); g.mat([1,.62,.2], 1, 0, .85); g.cyl(0, -d.ua-.44, 0, .07, .07, .2, 6); g.b(1).mat([.14,.09,.05], .9, 0, 0, 4); g.box(0, -.1, -.38, .6, .75, .36, 0, 0, 0, .8); g.cyl(-.36, .62, -.36, .1, .1, .72, 8, 0, 0, -Math.PI/2); });
   mk('brute', (g, d) => { const F = [.36,.2,.17], F2 = [.24,.1,.09]; g.mat(F, .5, 0, 0, 4); leg(g, d, .16); arm(g, d, .15); g.b(0).mat([.1,.055,.03], .85, 0, 0, 4); g.sph(0, 0, 0, .42, .26, .34, 10); g.box(0, -.6, .26, .5, .62, .05, 0, -.06); g.mat(IR, .45, .8); g.tor(0, .1, 0, .43, .055, 14, TAU, 0, 0, 0, 0, .85); skull(g, 0, .08, .42, .11, 0); g.b(1).mat(F, .48, 0, 0, 4); g.sph(0, .2, .06, .47, .42, .4, 12); g.sph(0, .52, 0, .58, .34, .36, 12); g.mat(F2, .4, 0, 0, 4); g.box(.05, .02, .43, .035, .5, .05, 0, -.1, .3); for (let i = 0; i < 5; i++) g.box(.13-i*.045, .1+i*.09, .455, .15, .02, .03, 0, 0, .35); g.mat(IR, .45, .8); g.sph(-d.sh, .68, 0, .27, .2, .27, 9); for (let i = 0; i < 3; i++) g.cyl(-d.sh-.05, .8, (i-1)*.13, .045, 0, .24, 5, (i-1)*.4, 0, .5); g.b(2).mat(F, .5, 0, 0, 4); g.sph(0, .06, .06, .2, .21, .22, 10); g.mat([.09,.06,.045], .8, 0, 0, 4); g.sph(0, .1, .07, .215, .2, .22, 10); g.mat([1,.3,.05], 1, 0, .85); for (const k of [-1, 1]) g.sph(k*.08, .1, .285, .025, .018, .015, 5); g.mat(OLD, .6, 0, 0, 4); for (const k of [-1, 1]) { g.cyl(k*.16, .2, .04, .065, .045, .22, 7, .2, 0, -k*1.0); g.cyl(k*.33, .32, .08, .045, 0, .28, 7, .3, 0, -k*.1); } g.b(4).mat([.1,.06,.04], .8); g.cyl(0, -d.ua-.08, -.3, .04, .04, .9, 6, Math.PI/2); g.mat([.28,.26,.25], .38, .8); g.box(0, -d.ua-.55, .82, .05, .72, .62, 0, 0, 0, 1.05); g.mat([.25,.02,.015], .3, .2); g.box(0, -d.ua-.57, .82, .042, .16, .63); });
-  if (KRL) FOES.king = KRL.mesh;
+  stwory({ mk, skel, head, robe, leg, arm, B, OLD, IR, RU }); if (KRL) FOES.king = KRL.mesh;
   // rekwizyty
   const pr = (k, f) => { const g = new Geo(); f(g); FOES[k] = g.build(); };
   pr('barrel', g => { g.mat([.14,.08,.045], .85, 0, 0, 4); g.cyl(0, 0, 0, .3, .37, .42, 10); g.cyl(0, .42, 0, .37, .3, .42, 10); g.mat(IR, .5, .8); g.tor(0, .16, 0, .345, .022, 12); g.tor(0, .68, 0, .345, .022, 12); });
@@ -149,12 +149,12 @@ class GobRig { // goblin: animacje z modelu zamiast proceduralnych
     this.st = e.st; this.hp = e.hit; if (hypot(e.x-P.x, e.z-P.z) < 26) b.update(dt); M4.eul(this.m, e.x, 0, e.z, 0, e.a, 0, this.sc); }
 }
 class Rig { // proceduralne animowanie wrogów
-  constructor(k, scale) { this.k = k; this.d = DIM[k]; this.sc = this.d.sc*scale; this.w = Array.from({ length: 11 }, M4.id); this.j = new Float32Array(24*16); this.m = M4.id(); this.t = M4.id(); this.r = new Float32Array(33); this.ph = rnd(9); this.fly = null; }
+  constructor(k, scale) { this.k = k; this.d = DIM[k]; this.sc = this.d.sc*scale; this.w = Array.from({ length: 11+(this.d.ex?.length || 0) }, M4.id); this.j = new Float32Array(24*16); this.m = M4.id(); this.t = M4.id(); this.r = new Float32Array(33+(this.d.ex?.length || 0)*3); this.ph = rnd(9); this.fly = null; }
   shatter(dx, dz, f) { this.fly = this.w.map(() => ({ x: 0, y: 0, z: 0, vx: dx*rnd(.4, 1)*f+rnd(-2, 2), vy: rnd(1.5, 5), vz: dz*rnd(.4, 1)*f+rnd(-2, 2), a: 0, va: rnd(-9, 9) })); this.base = this.w.map(m => m.slice()); }
   pose(e, dt) {
     const k = this.k, d = this.d, r = this.r, S = Math.sin, t = e.t2; r.fill(0); const R3 = (b, x, y, z) => { r[b*3] = x; r[b*3+1] = y || 0; r[b*3+2] = z || 0; }; let bob = 0, lean = 0, ry = 0, drop = 0;
     if (this.fly) { this.fly.forEach((f, i) => { f.vy -= 14*dt; f.x += f.vx*dt; f.y += f.vy*dt; f.z += f.vz*dt; f.a += f.va*dt; const b = this.base[i]; if (b[13]*this.sc+f.y < .12 && f.vy < 0) { f.vy *= -.35; f.vx *= .6; f.vz *= .6; f.va *= .5; f.y = .12-b[13]*this.sc; } M4.eul(this.t, 0, 0, 0, f.a, f.a*.6, 0); const w = this.w[i]; M4.mul(w, b, this.t); const c = Math.cos(-e.a), s = S(-e.a); w[12] = b[12]+(f.x*c+f.z*s)/this.sc; w[13] = b[13]+f.y/this.sc; w[14] = b[14]+(-f.x*s+f.z*c)/this.sc; this.j.set(w, i*16); }); return this.mat(e); }
-    const mv = e.mv || 0; this.ph += dt*(k === 'brute' || k === 'king' ? 6 : k === 'ghoul' ? 13 : 9)*(.3+mv*.7)*(mv > .05 ? 1 : 0); const p = this.ph, w = mv*(k === 'brute' ? .5 : .65), br = S(t*2.1+p*.1)*.04, float = k === 'cult' || k === 'npc';
+    const mv = e.mv || 0, big = k === 'brute' || k === 'king' || d.big; this.ph += dt*(big ? 6 : k === 'ghoul' ? 13 : 9)*(.3+mv*.7)*(mv > .05 ? 1 : 0); const p = this.ph, w = mv*(k === 'brute' ? .5 : .65), br = S(t*2.1+p*.1)*.04, float = k === 'cult' || k === 'npc' || d.fl;
     R3(7, -S(p)*w); R3(9, S(p)*w); R3(8, Math.max(0, S(p+1.9))*w*1.3+.06); R3(10, Math.max(0, S(p+1.9+Math.PI))*w*1.3+.06); bob = Math.abs(S(p))*.05*mv; if (float) bob = S(t*1.8)*.05+.05;
     if (k === 'ghoul') { lean = .62; R3(1, .25+br, 0, S(p)*.08*mv); R3(2, -.75, S(t*1.3)*.2); R3(3, -.9+S(p)*w, 0, -.18); R3(4, -.5); R3(5, -.9-S(p)*w, 0, .18); R3(6, -.5); r[21] -= .55; r[27] -= .55; r[24] += .9; r[30] += .9; drop = .1; }
     else if (float) { R3(1, .06+br); R3(2, .05, S(t*.8)*.12); R3(3, -.55, 0, -.2); R3(4, -.75); r[11] = 0; R3(5, -.2+S(t)*.06, 0, .15); R3(6, k === 'npc' ? -1.1 : -.5); lean = mv*.18; }
@@ -164,13 +164,15 @@ class Rig { // proceduralne animowanie wrogów
       else if (e.anim === 'bow') { const a = q < h ? u : z; r[15] = lerp(r[15], -1.55, a); r[18] = lerp(r[18], 0, a); r[9] = lerp(r[9], -1.45, a); r[10] = lerp(r[10], -.5, a); r[12] = lerp(r[12], q < h ? -1.4*u : -.6, a); r[4] = -.4*a; }
       else if (e.anim === 'claw') { const a = q < h ? -2.6*u : lerp(-.2, -2.6, s); r[9] = a; r[15] = a+.2; lean += q < h ? -.4*u : .35*z; }
       else if (e.anim === 'sweep') { const y = q < h ? 1.2*u : lerp(-1.3, 1.2, s)*z; r[4] = -y; r[9] = -1.5; r[11] = -.3; r[12] = -.15; }
-      else { const a = q < h ? lerp(-.2, -2.9, u) : lerp(-.55, -2.9, s); r[9] = a; r[12] = q < h ? -.7*u : -.15; r[4] = q < h ? .35*u : -.35*z; r[3] += q < h ? -.2*u : .45*z; if (k === 'brute' || k === 'king') { r[15] = a; r[17] = -.25; r[18] = -.4; } } }
+      else { const a = q < h ? lerp(-.2, -2.9, u) : lerp(-.55, -2.9, s); r[9] = a; r[12] = q < h ? -.7*u : -.15; r[4] = q < h ? .35*u : -.35*z; r[3] += q < h ? -.2*u : .45*z; if (big) { r[15] = a; r[17] = -.25; r[18] = -.4; } } }
+    d.poza?.(r, e, t, p, mv, d);
     if (e.stun > 0 || e.hit > 0) { const a = Math.max(e.hit > 0 ? e.hit*4 : 0, e.stun > 0 ? .5 : 0); r[3] -= .45*a; r[6] -= .3*a; r[5] += S(t*30)*.06*a; }
     if (e.st === 'dead') { const q = smooth(0, .55, e.dt); lean = lerp(lean, -1.5, q*q); drop = q*(d.hip-.18); r[9] = lerp(r[9], -2.4, q); r[15] = lerp(r[15], -2.7, q); r[21] = lerp(r[21], -.3, q); r[27] = lerp(r[27], .1, q); ry = q*e.side*.4; }
     if (e.rise > 0) { drop = e.rise*1.6; }
     const L = [[0, d.hip+bob-drop, 0], [0, .06, 0], [0, d.sp+.1, k === 'ghoul' ? .12 : 0], [-d.sh, d.sp, 0], [0, -d.ua, 0], [d.sh, d.sp, 0], [0, -d.ua, 0], [-d.hw, 0, 0], [0, -d.th, 0], [d.hw, 0, 0], [0, -d.th, 0]];
     r[0] += lean; r[1] += ry; if (!float) { r[21] -= lean*(e.st === 'dead' ? 0 : 1); r[27] -= lean*(e.st === 'dead' ? 0 : 1); }
     for (let i = 0; i < 11; i++) { M4.eul(this.t, L[i][0], L[i][1], L[i][2], r[i*3], r[i*3+1], r[i*3+2]); if (PAR[i] < 0) this.w[i].set(this.t); else M4.mul(this.w[i], this.w[PAR[i]], this.t); this.j.set(this.w[i], i*16); }
+    d.ex?.forEach((x, i) => { i += 11; M4.eul(this.t, x[1], x[2], x[3], r[i*3], r[i*3+1], r[i*3+2]); M4.mul(this.w[i], this.w[x[0]], this.t); this.j.set(this.w[i], i*16); });
     this.mat(e);
   }
   mat(e) { M4.eul(this.m, e.x, 0, e.z, 0, e.a, 0, this.sc); }

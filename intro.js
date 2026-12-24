@@ -3,7 +3,7 @@
 const FILM = { t: 0, i: -1, on: false, end: null, act: [], ev: [], tor: [], king: null, eye: [0,3,0], key: null,
   start(end) { SND.start(); this.end = end; this.on = true; mode = 'film'; this.i = -1; this.t = 0; fade = fadeTo = 0; FX.clear(); foes = []; shots = []; zones = []; drops = []; vfx = []; hoverE = null; show(null); $('film').hidden = false; $('film').classList.remove('logo_'); $('fCap').classList.remove('on'); for (const c of CAST) { HM[c].body.gpu(true); HM[c].body.capeSit = 0; } this.wait = 2; },
   // podziemie z tronem budujemy raz, przy czarnym ekranie
-  hall() { const o = floorOf({ d: 'loch', f: 3 }); for (let i = 0; i < 12; i++) { const l = new Level(o); if (l.ok) return l; l.dispose(); } return new Level(o); },
+  hall() { const o = floorOf({ d: 'loch', f: DUN.loch.fl.length }); for (let i = 0; i < 12; i++) { const l = new Level(o); if (l.ok) return l; l.dispose(); } return new Level(o); },
   world(l) { L = l; GN = l === SURF ? 100 : 60; },
   next() { this.clean(); this.i++; const s = SHOTS[this.i]; if (!s) return this.stop(); this.t = 0; this.world(s.hall ? this.king : SURF); s.init?.(this); this.ev = (s.ev || []).slice().sort((a, b) => a[0]-b[0]); this.caps = (s.cap || []).slice(); $('fCap').classList.remove('on'); },
   clean() { FX.clear(); foes = []; this.act = []; if (this.tor.length) { SURF.torches = SURF.torches.filter(t => !this.tor.includes(t)); this.tor = []; } this.bolt = null; this.camp = false; },

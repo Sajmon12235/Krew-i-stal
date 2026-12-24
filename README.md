@@ -28,11 +28,12 @@ Potem otwórz http://localhost:8000.
 
 ## Świat
 
-Gra zaczyna się na powierzchni, w Martwym Lesie: jest tu wioska z handlarzem, cmentarz, jaskinia, krąg kamieni i ruiny zamku. Trzy wejścia prowadzą pod ziemię:
+Gra zaczyna się na powierzchni, w Martwym Lesie: jest tu wioska z handlarzem, cmentarz, jaskinia, krąg kamieni i ruiny zamku. Cztery wejścia prowadzą pod ziemię:
 
-- **Podziemia** (cmentarna kaplica, 2 piętra, od 1 poziomu)
-- **Jaskinie** (skały na wschodzie, 2 piętra, od 4 poziomu)
-- **Lochy** (ruiny zamku, 3 piętra i Król Kości, od 8 poziomu; po jego śmierci można schodzić bez końca)
+- **Podziemia** (cmentarna kaplica, 4 piętra, od 1 poziomu): szkielety, ghule, rozdęci, tarczownicy i nekromanci
+- **Jaskinie** (Mokre Skały na północy, 4 piętra, od 5 poziomu): pająki, ghule i ich matka, Vezra
+- **Lochy** (ruiny zamku, 5 pięter, na ostatnim Król Kości, od 9 poziomu; po jego śmierci można schodzić bez końca): widma, tarczownicy, kaci i piekielne ogary
+- **Otchłań** (brama w Zapomnianej Świątyni na południu, 5 pięter, od 15 poziomu; otwiera się po śmierci Króla Kości): oczy z palącym promieniem, golemy, czarty i Azgaroth, Pan Otchłani, który walczy w trzech fazach
 
 Z każdego piętra da się wrócić schodami na powierzchnię, a gra pamięta najgłębsze odwiedzone piętro.
 
@@ -84,6 +85,7 @@ Na telefonie lewy kciuk prowadzi postać, prawy używa przycisków.
 - `wilk.json`: model wilka z animacjami
 - `krol.json`: model Króla Kości z animacjami (na podstawie projektu 3D autora gry)
 - `ruiny.json`: ruiny obozowiska (miejsce startu i lobby)
+- `stwory.js`: wrogowie z głębin (modele, ruch, zachowanie) i ciosy strażników pięter
 - `krainy.js`: dalsze miejsca głównej mapy i wilki
 - `ziemia.webp`: tekstury trawy, drogi, ściółki, bruku i skały
 - `muz_*.mp3`, `tlo_*.mp3`: muzyka i odgłosy otoczenia (własne kompozycje, nagrane instrumentami z banku TimGM6mb, Tim Brechbill, GPL-2)

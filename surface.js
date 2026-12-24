@@ -3,16 +3,39 @@
 THEMES.push(
   { name: 'Wilgotna Grota', lore: 'Skały ociekają wodą. Coś tu znosi kości do gniazda.', cave: 1, st: [.24,.23,.2], wl: [.27,.27,.27], top: [.012,.014,.015], sky: [.06,.12,.14], gnd: [.015,.03,.03], sun: [.24,.42,.52], torch: [.35,2.1,2.5], fog: [.004,.011,.014], grade: [.84,1.05,1.12], lava: [0,0,0], cloth: [.1,.1,.1], foes: ['ghoul','ghoul','skel','arch'], boss: 'ghoul', bname: 'Matka Ghuli' },
   { name: 'Kryształowe Gniazdo', lore: 'Kryształy śpiewają, gdy ktoś umiera. Dziś śpiewają głośno.', cave: 1, st: [.22,.19,.25], wl: [.25,.22,.3], top: [.012,.009,.017], sky: [.1,.085,.16], gnd: [.025,.014,.032], sun: [.36,.33,.6], torch: [1.75,.75,2.8], fog: [.01,.005,.018], grade: [1.02,.92,1.2], lava: [0,0,0], cloth: [.1,.1,.1], foes: ['ghoul','cult','brute','ghoul','arch'], boss: 'cult', bname: 'Szeptun z Głębi' },
-  { name: 'Lochy Zamku', lore: 'Cele zamknięto od zewnątrz. Więźniowie nadal czekają.', cells: 1, st: [.24,.24,.25], wl: [.25,.24,.24], top: [.012,.012,.013], sky: [.08,.09,.12], gnd: [.025,.02,.018], sun: [.34,.4,.55], torch: [3.5,1.5,.35], fog: [.008,.008,.01], grade: [1.02,.98,1.0], lava: [0,0,0], cloth: [.16,.02,.02], foes: ['skel','brute','arch','skel','ghoul'], boss: 'brute', bname: 'Morgad, Naczelnik Lochów' });
+  { name: 'Lochy Zamku', lore: 'Cele zamknięto od zewnątrz. Więźniowie nadal czekają.', cells: 1, st: [.24,.24,.25], wl: [.25,.24,.24], top: [.012,.012,.013], sky: [.08,.09,.12], gnd: [.025,.02,.018], sun: [.34,.4,.55], torch: [3.5,1.5,.35], fog: [.008,.008,.01], grade: [1.02,.98,1.0], lava: [0,0,0], cloth: [.16,.02,.02], foes: ['skel','brute','arch','skel','ghoul'], boss: 'brute', bname: 'Morgad, Naczelnik Lochów' },
+  { name: 'Brama Otchłani', lore: 'Kamień pamięta krzyk. Tu nie ma już kości, tylko głód.', otch: 1, st: [.17,.15,.2], wl: [.18,.14,.22], top: [.008,.005,.012], sky: [.13,.07,.19], gnd: [.03,.008,.045], sun: [.42,.28,.66], torch: [2.2,.45,2.9], fog: [.012,.003,.022], grade: [1.05,.88,1.18], lava: [.34,.03,.5], cloth: [.12,.01,.16], foes: ['ogar','widmo','oko','ogar'], boss: 'ogar', bname: 'Skoll, Ogar Bramy' },
+  { name: 'Serce Otchłani', lore: 'Pod popiołem coś oddycha w twoim rytmie.', otch: 1, st: [.17,.135,.135], wl: [.17,.115,.12], top: [.011,.005,.006], sky: [.17,.06,.08], gnd: [.05,.008,.015], sun: [.55,.25,.3], torch: [3.1,.3,.65], fog: [.02,.003,.006], grade: [1.15,.86,.92], lava: [.62,.04,.09], cloth: [.2,.01,.03], foes: ['czart','golem','oko'], boss: 'golem', bname: 'Żużel, Kowadło Otchłani' });
 // barwy świateł bliżej natury: mocny kolor zostaje tylko przy samych źródłach
 { const mute = (v, k) => { const l = v[0]*.3+v[1]*.55+v[2]*.15; return v.map(q => q+(l-q)*k); }; for (const t of THEMES) { t.sky = mute(t.sky, .5); t.sun = mute(t.sun, .5); t.gnd = mute(t.gnd, .4); t.fog = mute(t.fog, .4); t.grade = t.grade.map(v => 1+(v-1)*.45); if (t.cave) t.torch = mute(t.torch, .3); } }
 const TH_LAS = { name: 'Martwy Las', lore: 'Gobliny splądrowały wioskę. Zostało jedno ognisko.', st: [.2,.2,.2], wl: [.26,.26,.27], top: [.02,.02,.02], sky: [.145,.16,.185], gnd: [.05,.048,.04], sun: [.74,.72,.73], torch: [3.6,1.6,.42], fog: [.024,.028,.034], grade: [1.02,1.0,.99], lava: [0,0,0], cloth: [.25,.02,.02], foes: ['gob'], boss: '', bname: '' };
-// podziemia: wejście, zalecany poziom postaci, piętra [motyw, trudność]
+// podziemia: wejście, zalecany poziom postaci, piętra: t = motyw, m = poziom wrogów, reszta nadpisuje motyw
 const DUN = {
-  pod: { n: 'Podziemia', go: 'Zejdź do podziemi', rec: 1, fl: [[0, 1], [1, 2]], c: '#ffb347' },
-  jas: { n: 'Jaskinie', go: 'Wejdź do jaskini', rec: 4, fl: [[4, 2.5], [5, 3.3]], c: '#5fd6e6' },
-  loch: { n: 'Lochy', go: 'Zejdź do lochów', rec: 8, fl: [[6, 3.8], [2, 4.4], [3, 5]], c: '#e0503a' } };
-function floorOf(loc) { const d = DUN[loc.d], i = loc.f-1, end = i >= d.fl.length, [t, b] = end ? [(i+1) % 4, i+2.8] : d.fl[i], lv = H?.done?.[loc.d] && !end ? Math.max(b, (H.lvl*.8+1.4)/2.4) : b; return { th: THEMES[t], lv, depth: Math.max(1, Math.round(lv)), loc }; }
+  pod: { n: 'Podziemia', go: 'Zejdź do podziemi', rec: 1, c: '#ffb347', fl: [
+    { t: 0, m: 1, foes: ['skel','ghoul','skel','arch'] },
+    { t: 0, m: 2.4, name: 'Doły Morowe', lore: 'Tu zrzucano tych, dla których zabrakło trumien.', torch: [2.6,1.9,.5], fog: [.009,.01,.007], cloth: [.1,.11,.03], foes: ['ghoul','rozd','skel','ghoul','arch'], boss: 'rozd', bname: 'Gruboszcz, Król Dołów' },
+    { t: 1, m: 3.5, foes: ['skel','cult','arch','tarc','skel'], boss: 'tarc', bname: 'Sir Aldrik, Strażnik Relikwii' },
+    { t: 1, m: 4.5, name: 'Kaplica Umarłych', lore: 'Ławki są pełne. Nikt nie śpiewa.', torch: [1.2,2.5,1.5], cloth: [.09,.03,.13], foes: ['nekro','skel','tarc','ghoul','skel','rozd'], boss: 'nekro', bname: 'Arcykapłan Mor’Dhul' }] },
+  jas: { n: 'Jaskinie', go: 'Wejdź do jaskini', rec: 5, c: '#5fd6e6', fl: [
+    { t: 4, m: 5, foes: ['ghoul','pajak','ghoul','pajak','arch'] },
+    { t: 4, m: 6, name: 'Pajęcze Tunele', lore: 'Nić jest gruba jak lina. Coś ją naciąga.', torch: [1.1,2,1.2], wl: [.23,.24,.2], foes: ['pajak','pajak','rozd','ghoul','pajak'], boss: 'pajak', bname: 'Tkaczka Mroku' },
+    { t: 5, m: 7, foes: ['ghoul','cult','golem','pajak','arch'] },
+    { t: 5, m: 8, name: 'Serce Góry', lore: 'Skała jest ciepła i bije jak serce.', torch: [2.9,.7,1.7], foes: ['pajak','golem','cult','rozd','pajak'], boss: 'pajak', bname: 'Vezra, Matka Pajęczyn' }] },
+  loch: { n: 'Lochy', go: 'Zejdź do lochów', rec: 9, c: '#e0503a', fl: [
+    { t: 6, m: 8.8, foes: ['skel','brute','arch','tarc','ghoul'] },
+    { t: 6, m: 9.8, name: 'Cele Zapomnianych', lore: 'Na ścianach ktoś liczył dni. Przestał przy czterech tysiącach.', torch: [1.6,1.9,2.6], foes: ['skel','widmo','arch','skel','widmo','tarc'], boss: 'widmo', bname: 'Biała Dama' },
+    { t: 1, m: 10.8, name: 'Sala Przesłuchań', lore: 'Narzędzia są czyste. Ktoś o nie dba.', torch: [3.2,.8,.45], cloth: [.22,.02,.02], foes: ['nekro','brute','tarc','arch','rozd'], boss: 'cult', bname: 'Inkwizytor Haldan' },
+    { t: 2, m: 11.8, foes: ['ogar','brute','cult','rozd','ogar'] },
+    { t: 3, m: 12.8, foes: ['skel','brute','nekro','tarc','widmo','arch'] }] },
+  otch: { n: 'Otchłań', go: 'Wejdź do Otchłani', rec: 15, c: '#c77dff', fl: [
+    { t: 7, m: 14.4 },
+    { t: 7, m: 15.4, name: 'Galeria Spojrzeń', lore: 'Nie odwracaj się. One i tak patrzą.', foes: ['oko','ogar','widmo','oko','brute'], boss: 'oko', bname: 'Wszystkowidzący' },
+    { t: 8, m: 16.6, name: 'Morze Popiołu', lore: 'Każdy krok wzbija czyjeś imię.', foes: ['golem','ogar','czart','rozd'], boss: 'golem', bname: 'Żużel, Kowadło Otchłani' },
+    { t: 8, m: 17.8, name: 'Gniazdo Czartów', lore: 'Szelest skrzydeł milknie, kiedy podnosisz wzrok.', foes: ['czart','oko','czart','golem','nekro'], boss: 'czart', bname: 'Beliasz, Pierwszy Upadły' },
+    { t: 8, m: 19, name: 'Tron Otchłani', lore: 'Król Kości był tylko sługą. Tu siedzi ten, komu służył.', torch: [2.9,.35,1.5], foes: ['czart','golem','ogar','oko','widmo'], boss: 'pan', bname: 'Azgaroth, Pan Otchłani' }] } };
+const otwarte = id => id !== 'otch' || !!(H?.won || H?.done?.loch); // brama pęka po śmierci Króla Kości
+function floorOf(loc) { // poniżej ostatniego piętra lochy ciągną się bez końca, na zmianę w znanych motywach
+  const d = DUN[loc.d], n = d.fl.length, i = loc.f-1, k = i < n ? d.fl[i] : i % 5 === 4 ? d.fl[4] : [...DUN.pod.fl, ...DUN.loch.fl.slice(0, 4), ...DUN.otch.fl.slice(0, 4)][(i-n)*5 % 12], b = i < n ? k.m : d.fl[n-1].m+(i-n+1)*1.2, m = H?.done?.[loc.d] ? Math.max(b, H.lvl*.8) : b, lv = (m+1.4)/2.4; return { th: { ...THEMES[k.t], ...k }, lv, depth: Math.max(1, Math.round(lv)), loc }; }
 const lastFloor = l => l && l.d !== 'loch' && l.f >= DUN[l.d].fl.length; // z lochów da się schodzić bez końca
 const placeName = l => l ? `${DUN[l.d].n}, piętro ${l.f}` : 'Martwy Las';
 
@@ -59,7 +82,7 @@ const YARD = { x: 6, y: 5, w: 20, h: 18 };
 class Surface extends Level {
   constructor() { super(null); }
   init() {
-    const mr = Math.random; Math.random = seeded(20261); try { this.make(); } finally { Math.random = mr; } }
+    const mr = Math.random; Math.random = seeded(20261); try { this.make(); brama(this); } finally { Math.random = mr; } }
   make() {
     this.th = { ...TH_LAS }; this.surface = true; this.depth = 1; this.name = 'las'; this.gates = []; this.mobs = []; this.water = [];
     const g = this.g, set = (x, y, v = 1) => { if (x > 1 && y > 1 && x < GN-2 && y < GN-2) g[y*GN+x] = v; }, wob = (x, y) => Math.sin(x*1.3+y*.7)*.5+Math.sin(x*.6-y*1.7)*.5;

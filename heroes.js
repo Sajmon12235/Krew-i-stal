@@ -63,7 +63,7 @@ function arrowStep(dt) {
   for (let i = arrows.length; i--;) { const o = arrows[i], A = AR[o.k], n = Math.max(1, Math.ceil(A.sp*dt/.35)), h = dt/n; let end = false;
     for (let j = 0; j < n && !end; j++) { if (A.home && o.tgt && o.tgt.st !== 'dead') { const q = angDiff(o.a, Math.atan2(o.tgt.x-o.x, o.tgt.z-o.z)); if (Math.abs(q) < 1.2) o.a += clamp(q, -A.home*h, A.home*h); } o.x += Math.sin(o.a)*A.sp*h; o.z += Math.cos(o.a)*A.sp*h; o.d += A.sp*h;
       hitProps(o.x, o.z, .25);
-      for (const e of foes) { if (e.st === 'dead' || e.rise > .6 || o.hit.has(e) || hypot(e.x-o.x, e.z-o.z) > e.r+.36) continue; o.hit.add(e); const bx = o.x-Math.sin(o.a), bz = o.z-Math.cos(o.a); impact(o, o.x, o.z);
+      for (const e of foes) { if (e.st === 'dead' || e.rise > .6 || e.gh > 0 || o.hit.has(e) || hypot(e.x-o.x, e.z-o.z) > e.r+.36) continue; o.hit.add(e); const bx = o.x-Math.sin(o.a), bz = o.z-Math.cos(o.a); impact(o, o.x, o.z);
         if (o.k === 'light') { damage(e, rnd(D.lo, D.hi)*SK.light.mul*o.lv, { kb: 2, x: bx, z: bz, leech: 1 }); P.rage = Math.min(100, P.rage+10*D.rage*(has('fury') ? 2 : 1)); end = true; }
         else if (o.k === 'heavy') { damage(e, rnd(D.lo, D.hi)*SK.heavy.mul*o.lv, { kb: 5, stun: .35, x: bx, z: bz, big: 1, leech: 1 }); shake = Math.max(shake, .25); if (o.hit.size === 1 && has('burn')) fires.push({ x: e.x, z: e.z, r: 2.2, t: 0, life: 4, dmg: (D.lo+D.hi)/2*D.dm*.5, tk: 0 }); }
         else end = true; if (end) break; }
