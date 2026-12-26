@@ -20,7 +20,7 @@ const DUN = {
     { t: 4, m: 5, foes: ['ghoul','pajak','ghoul','pajak','arch'] },
     { t: 4, m: 6, name: 'Pajęcze Tunele', lore: 'Nić jest gruba jak lina. Coś ją naciąga.', torch: [1.1,2,1.2], wl: [.23,.24,.2], foes: ['pajak','pajak','rozd','ghoul','pajak'], boss: 'pajak', bname: 'Tkaczka Mroku' },
     { t: 5, m: 7, foes: ['ghoul','cult','golem','pajak','arch'] },
-    { t: 5, m: 8, name: 'Serce Góry', lore: 'Skała jest ciepła i bije jak serce.', torch: [2.9,.7,1.7], foes: ['pajak','golem','cult','rozd','pajak'], boss: 'pajak', bname: 'Vezra, Matka Pajęczyn' }] },
+    { t: 5, m: 8, name: 'Serce Góry', lore: 'Skała jest ciepła i bije jak serce.', torch: [2.9,.7,1.7], foes: ['pajak','golem','cult','rozd','pajak'], boss: 'krolp', bname: 'Arachnor, Król Pająków' }] },
   loch: { n: 'Lochy', go: 'Zejdź do lochów', rec: 9, c: '#e0503a', fl: [
     { t: 6, m: 8.8, foes: ['skel','brute','arch','tarc','ghoul'] },
     { t: 6, m: 9.8, name: 'Cele Zapomnianych', lore: 'Na ścianach ktoś liczył dni. Przestał przy czterech tysiącach.', torch: [1.6,1.9,2.6], foes: ['skel','widmo','arch','skel','widmo','tarc'], boss: 'widmo', bname: 'Biała Dama' },
