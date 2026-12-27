@@ -145,7 +145,7 @@ class GobRig { // goblin: animacje z modelu zamiast proceduralnych
     if (e.st === 'dead') { if (this.st !== 'dead') b.play('Death', 1.5, .1, false); if (this.push) { const q = Math.exp(-6*dt); e.x += this.push[0]*dt; e.z += this.push[1]*dt; this.push[0] *= q; this.push[1] *= q; L.collide(e, .3); } }
     else if (e.st === 'atk') { if (this.st !== 'atk' || this.at > e.at) { const big = this.k === 'gobw' || Math.random() < .3, h = big ? .8 : .317; b.clip = ''; b.play(big ? 'Heavy_Attack' : 'Light_Attack', h/(e.ad*e.ah), .09, false); } this.at = e.at; }
     else if (e.hit > 0 || e.stun > 0) { if (e.hit > this.hp || b.clip !== 'Hit') { if (e.hit > this.hp) b.clip = ''; b.play('Hit', e.stun > .4 ? .9 : 1.7, .06, false); } }
-    else { const v = e.mv*e.sp, run = e.mv > .6; if (e.mv > .06) b.play(run ? 'Run' : 'Walk', clamp(v/((run ? 5 : 2.4)*this.sc/.62), .7, 1.9), .16); else b.play('Idle', 1, .22); }
+    else { const v = e.mv*e.sp, run = e.mv > .6; if (e.mv > .06) b.play(run ? 'Run' : 'Walk', clamp(v/((run ? 5 : 2.4)*this.sc/.62), .7, 1.9), .16); else b.play('Idle', 1, .22); b.v = e.mv > .06 ? v/this.sc : 0; }
     this.st = e.st; this.hp = e.hit; if (hypot(e.x-P.x, e.z-P.z) < 26) b.update(dt); M4.eul(this.m, e.x, 0, e.z, 0, e.a, 0, this.sc); }
 }
 class Rig { // proceduralne animowanie wrogów
