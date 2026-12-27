@@ -91,7 +91,7 @@ Na telefonie lewy kciuk prowadzi postać, prawy używa przycisków.
 - `ziemia.webp`: tekstury trawy, drogi, ściółki, bruku i skały
 - `muz_boss.mp3`, `muz_walka.mp3`, `muz_lochy.mp3`, `muz_las.mp3`: muzyka z OpenGameArt (autorzy niżej)
 - `muz_jaskinie.mp3`, `tlo_*.mp3`: muzyka jaskiń i odgłosy otoczenia (własne kompozycje, nagrane instrumentami z banku TimGM6mb, Tim Brechbill, GPL-2)
-- `dzwieki.json`: odgłosy walki, łupów i kroków (własne, MP3 w base64)
+- `dzwieki.json`: odgłosy walki, łupów, kroków, pękających beczek i umierających wrogów (własne, MP3 w base64)
 - `Elf_*.mp3`: dźwięki łuczniczki
 
 ## Autorzy muzyki
