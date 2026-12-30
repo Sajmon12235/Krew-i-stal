@@ -5,14 +5,14 @@ KREWISTAL_GOTOWE llvmpipe (LLVM 22.1.2, 256 bits)
 ZRZUT 1_stoi
 ZRZUT 2_bieg
 ZRZUT 3_beczka
-KLATKI/S 6 narysowane 50
+KLATKI/S 5 narysowane 52
 ZRZUT 4_gobliny
 ZRZUT 5_cios
-KLATKI/S 5 narysowane 104
-KLATKI/S 4 narysowane 158
+KLATKI/S 5 narysowane 105
+KLATKI/S 5 narysowane 161
 ZRZUT 6_po_walce
 ZRZUT 7_smierc
-WYNIK {"beczki_rozbite":1,"droga":1.87,"fala":2,"karta":"llvmpipe (LLVM 22.1.2, 256 bits)","klipy":["Critical_Attack","Death","Heavy_Attack","Hit","Idle","Light_Attack","Run","Walk"],"obiekty_rysowane":237,"ok":true,"peleryna":true,"trojkaty":437863,"zabici":7,"zycie":194}
+WYNIK {"beczki_rozbite":1,"droga":1.87,"fala":2,"karta":"llvmpipe (LLVM 22.1.2, 256 bits)","klipy":["Critical_Attack","Death","Heavy_Attack","Hit","Idle","Light_Attack","Run","Walk"],"obiekty_rysowane":234,"ok":true,"peleryna":true,"trojkaty":390179,"zabici":7,"zycie":194}
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2514)
 ERROR: 4 resources still in use at exit (run with --verbose for details).

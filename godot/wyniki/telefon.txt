@@ -3,31 +3,33 @@ Serving...
 All files should be loaded. Notifying the device.
 Performing Incremental Install
 Success
-Install command complete in 4117 ms
-12-30 18:49:12.409  4053  4053 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-30 18:49:12.414  4053  4053 I AndroidRuntime: Using default boot image
-12-30 18:49:12.415  4053  4053 I AndroidRuntime: Leaving lock profiling enabled
-12-30 18:49:12.554  4053  4053 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
-12-30 18:49:12.689  4053  4053 I AndroidRuntime: VM exiting with result code 0.
-12-30 18:49:14.394  4080  4080 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
-12-30 18:49:14.394  4080  4080 V Godot   : Initializing Godot plugin registry
-12-30 18:49:14.413  4080  4080 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
-12-30 18:49:14.536  4080  4080 D Godot   : background color = -16777216
-12-30 18:49:14.571  4080  4080 V Godot   : Godot native layer initialization completed: true
-12-30 18:49:14.650  4080  4080 V Godot   : Godot native layer setup completed
-12-30 18:49:14.652  4080  4080 V Godot   : OnInitRenderView: GodotFragment{100ac0a} (ab502a46-14e9-4f3e-bb99-a934fb84ae52 id=0x7f070033)
-12-30 18:49:14.763  4080  4080 D Godot   : Render view should be transparent: false
-12-30 18:49:14.765  4080  4080 D Godot   : 			renderer: mobile (ProjectSettings)
-12-30 18:49:14.765  4080  4080 D Godot   : 			renderingDevice: vulkan (ProjectSettings)
-12-30 18:49:14.765  4080  4080 D Godot   : usesVulkan(): true
-12-30 18:49:14.928  4080  4080 V Godot   : OnStart: GodotFragment{100ac0a} (ab502a46-14e9-4f3e-bb99-a934fb84ae52 id=0x7f070033)
-12-30 18:49:14.931  4080  4080 V Godot   : OnResume: GodotFragment{100ac0a} (ab502a46-14e9-4f3e-bb99-a934fb84ae52 id=0x7f070033)
-12-30 18:49:15.342  4080  4163 I godot   : Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
-12-30 18:49:16.616  4080  4163 I godot   : Vulkan 1.3.0 - Forward Mobile - Using Device #0: Unknown - SwiftShader Device (Subzero)
-12-30 18:49:20.300  4080  4163 I godot   : 
-12-30 18:49:20.490  4080  4163 E godot   : ERROR: QueuePresentKHR failed with error: 5
-12-30 18:49:20.491  4080  4163 E godot   :    at: command_queue_execute_and_present (drivers/vulkan/rendering_device_driver_vulkan.cpp:2842)
-12-30 18:49:20.686  4080  4163 V Godot   : OnGodotSetupCompleted
-12-30 18:49:24.972  4080  4163 I godot   : KREWISTAL_GOTOWE SwiftShader Device (Subzero)
-12-30 18:49:24.972  4080  4163 V Godot   : OnGodotMainLoopStarted
-pid: 4080
+Install command complete in 4509 ms
+12-30 18:54:06.329  3956  3956 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 18:54:06.336  3956  3956 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:54:06.336  3956  3956 I AndroidRuntime: Using default boot image
+12-30 18:54:06.470  3956  3956 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-30 18:54:06.686  3956  3956 I AndroidRuntime: VM exiting with result code 0.
+12-30 18:54:07.956  3991  3991 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-30 18:54:07.956  3991  3991 V Godot   : Initializing Godot plugin registry
+12-30 18:54:07.971  3991  3991 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+12-30 18:54:07.974  3991  3991 D Godot   : background color = -16777216
+12-30 18:54:07.992  3991  3991 V Godot   : Godot native layer initialization completed: true
+12-30 18:54:08.017  3991  3991 V Godot   : Godot native layer setup completed
+12-30 18:54:08.018  3991  3991 V Godot   : OnInitRenderView: GodotFragment{e0ea865} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.037  3991  3991 D Godot   : 			renderer: mobile (ProjectSettings)
+12-30 18:54:08.037  3991  3991 D Godot   : 			renderingDevice: vulkan (ProjectSettings)
+12-30 18:54:08.037  3991  3991 D Godot   : Render view should be transparent: false
+12-30 18:54:08.037  3991  3991 D Godot   : usesVulkan(): true
+12-30 18:54:08.058  3991  3991 V Godot   : OnStart: GodotFragment{e0ea865} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.061  3991  3991 V Godot   : OnResume: GodotFragment{e0ea865} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.068  3991  3991 V Godot   : OnPause: GodotFragment{e0ea865} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.072  3991  3991 V Godot   : OnStop: GodotFragment{e0ea865} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.073  3991  3991 V Godot   : OnDestroy: GodotFragment{e0ea865} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.073  3991  4072 E godot   :    at: cleanup (main/main.cpp:4950)
+12-30 18:54:08.073  3991  4072 E godot   : ERROR: Condition "!_start_success" is true.
+12-30 18:54:08.073  3991  4072 V Godot   : OnGodotTerminating
+12-30 18:54:08.080  3991  3991 D Godot   : Engine already initialized
+12-30 18:54:08.080  3991  3991 V Godot   : OnInitRenderView: GodotFragment{49d8d98} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.081  3991  3991 V Godot   : OnResume: GodotFragment{49d8d98} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+12-30 18:54:08.081  3991  3991 V Godot   : OnStart: GodotFragment{49d8d98} (adba52c5-a96e-45fd-8688-fb40272bcb74 id=0x7f070033)
+pid: 
