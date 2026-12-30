@@ -37,6 +37,7 @@ func _start() -> void:
 	await _klatki(60)
 	g.ster = Vector2.ZERO
 	w["droga"] = snappedf(g.global_position.distance_to(p0), 0.01)
+	main.do_fali = 5.0
 	# beczka
 	for b in main.beczki:
 		if b.cala and b.cialo.global_position.distance_to(Vector3(3.2, 0, 1.2)) < 1.0:
@@ -46,7 +47,6 @@ func _start() -> void:
 	g.atak("ciezki")
 	await _klatki(44)
 	await _zrzut("3_beczka")
-	w["beczki_rozbite"] = main.beczki.filter(func(b): return not b.cala).size()
 	# walka
 	var limit := 0
 	while main.fala < 1 and limit < 400:
@@ -74,6 +74,7 @@ func _start() -> void:
 			await _zrzut("5_cios")
 	g.ster = Vector2.ZERO
 	w["zabici"] = main.zabici
+	w["beczki_rozbite"] = main.beczki.filter(func(b): return not b.cala).size()
 	w["fala"] = main.fala
 	w["zycie"] = int(g.zycie)
 	await _klatki(20)

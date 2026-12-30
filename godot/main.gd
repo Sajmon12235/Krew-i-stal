@@ -46,7 +46,7 @@ func _ready() -> void:
 	add_child(kamera)
 	swiatlo = OmniLight3D.new() # łagodne światło przy bohaterze, żeby postacie były czytelne
 	swiatlo.light_color = Color(1.0, 0.86, 0.68)
-	swiatlo.light_energy = 2.2
+	swiatlo.light_energy = 2.6
 	swiatlo.omni_range = 9.0
 	swiatlo.omni_attenuation = 0.9
 	add_child(swiatlo)
@@ -89,9 +89,10 @@ func _mat(nazwa: String, skala: float) -> StandardMaterial3D:
 
 
 func _materialy() -> void:
-	m_sciana = _mat("sciana", 0.30)
-	m_podloga = _mat("podloga", 0.20)
-	m_podloga.albedo_color = Color(1.0, 0.95, 0.88)
+	m_sciana = _mat("sciana", 0.26)
+	m_sciana.albedo_color = Color(0.95, 0.88, 0.78)
+	m_podloga = _mat("podloga", 0.17)
+	m_podloga.albedo_color = Color(0.80, 0.72, 0.62)
 	m_podloga.normal_scale = 0.8
 	m_drewno = _mat("drewno", 0.9)
 	m_drewno.uv1_world_triplanar = false
@@ -132,7 +133,7 @@ func _swiat() -> void:
 	e.background_color = Color(0.012, 0.011, 0.016)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color(0.62, 0.62, 0.72)
-	e.ambient_light_energy = 0.62
+	e.ambient_light_energy = 0.5
 	e.tonemap_mode = Environment.TONE_MAPPER_ACES
 	e.tonemap_exposure = 1.15
 	e.glow_enabled = true
@@ -150,8 +151,8 @@ func _swiat() -> void:
 	add_child(we)
 	var k := DirectionalLight3D.new()
 	k.rotation_degrees = Vector3(-58, 32, 0)
-	k.light_color = Color(0.62, 0.72, 1.0)
-	k.light_energy = 1.0
+	k.light_color = Color(0.74, 0.80, 1.0)
+	k.light_energy = 0.8
 	k.shadow_enabled = true
 	k.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	k.directional_shadow_max_distance = 34.0
@@ -277,7 +278,7 @@ func _ogien(p: Vector3, moc: float, misa: bool) -> void:
 	var q := QuadMesh.new()
 	q.material = _mat_czastek(true)
 	f.mesh = q
-	f.position = p
+	f.position = p + Vector3(0, 0.14 if misa else 0.0, 0)
 	add_child(f)
 	var o := OmniLight3D.new()
 	o.position = p + Vector3(0, 1.25 if misa else 0.55, 0.5 if p.z < -9 else 0.0)
