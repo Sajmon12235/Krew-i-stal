@@ -55,7 +55,7 @@ jobs:
           echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force > /dev/null
           emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > ~/emu.log 2>&1 &
           timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 12
-          L=$GITHUB_WORKSPACE/godot/wyniki/telefon.txt; : > $L; adb shell settings put secure immersive_mode_confirmations confirmed
+          set +e; L=$GITHUB_WORKSPACE/godot/wyniki/telefon.txt; : > $L; adb shell settings put secure immersive_mode_confirmations confirmed
           sed -i 's/^renderer\/rendering_method="mobile"/renderer\/rendering_method="gl_compatibility"\nrenderer\/rendering_method.mobile="gl_compatibility"/' ~/emu/project.godot
           (cd ~/emu && timeout 400 ~/g/godot --headless --export-release Android ~/g/emugl.apk > /dev/null 2>&1)
           for v in emu emugl; do
