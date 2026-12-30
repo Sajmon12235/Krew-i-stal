@@ -212,7 +212,7 @@ func strefa(z: Dictionary) -> void:
 
 
 func wstrzas(v: float) -> void:
-	drg = maxf(drg, v)
+	drg = minf(1.1, maxf(drg, v))
 
 
 func napis(x: float, y: float, z: float, s: String, c: Color, sz: float) -> void:

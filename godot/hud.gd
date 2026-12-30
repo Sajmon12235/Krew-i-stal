@@ -65,7 +65,7 @@ func _uklad() -> Dictionary: # przyciski: środek, promień
 		"heavy": [Vector2(s.x - 262, s.y - 82), 52.0],
 		"crit": [Vector2(s.x - 234, s.y - 206), 52.0],
 		"dash": [Vector2(s.x - 100, s.y - 258), 50.0],
-		"roar": [Vector2(s.x - 372, s.y - 74), 44.0],
+		"roar": [Vector2(s.x - 388, s.y - 76), 44.0],
 		"pot": [Vector2(s.x - 344, s.y - 178), 40.0],
 	}
 	if G.HC.get("nosh", false) == false:
@@ -338,7 +338,7 @@ func _przyciski(P: Dictionary, D: Dictionary, H: Dictionary) -> void:
 		if k == "pot":
 			pisz(p + Vector2(8, r - 2), "%d" % H.pot, 21, Color("ffd9a0"))
 		elif k != "light" and k != "block":
-			pisz(p + Vector2(-70, r + 17), G.SK[k].n, 14, Color(0.85, 0.77, 0.64, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 140)
+			pisz(p + Vector2(-70, r + 17), G.SK[k].n, 13, Color(0.85, 0.77, 0.64, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 140)
 
 
 func _podpisy() -> void:
