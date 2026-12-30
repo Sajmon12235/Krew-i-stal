@@ -93,15 +93,18 @@ func _portrety() -> void: # wrogowie z bliska, po czterech
 func _nogi() -> void: # postawa i ciosy bohatera z bliska, przodem do kamery
 	for h in ["orc", "pal"]:
 		G.bohater(h)
+		G._model_bohatera()
 		G.P.a = PI / 4
 		for q in [["Idle", 0.2], ["Run", 0.1], ["Light_Attack", 0.45], ["Heavy_Attack", 0.6]]:
 			G.fig.graj(q[0], 1, 0, false)
 			G.fig.t = G.fig.dlug() * q[1]
+			G.fig.mix = 1.0
 			G.fig.krok(0.0001)
 			get_tree().paused = true
 			await zrzut("04_nogi_%s_%s" % [h, q[0]])
 			get_tree().paused = false
 	G.bohater("orc")
+	G._model_bohatera()
 
 
 func _start() -> void:

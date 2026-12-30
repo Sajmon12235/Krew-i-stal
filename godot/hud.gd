@@ -89,7 +89,7 @@ func _r_menu() -> Rect2:
 
 
 func _r_widok() -> Rect2:
-	return Rect2(size.x - pw - 338, 14, 120, 58)
+	return Rect2(size.x - pw - 366, 14, 148, 58)
 
 
 func _r_mapa() -> Rect2:
