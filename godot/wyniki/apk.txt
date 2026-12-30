@@ -26,6 +26,7 @@ Adding application metadata org.godotengine.rendering.method
 Adding application metadata org.godotengine.editor.version
 Adding feature android.hardware.vulkan.level
 Adding feature android.hardware.vulkan.version
+Adding permission android.permission.INTERNET
 ADDING: AndroidManifest.xml
 ADDING: res/anim-v21/fragment_fast_out_extra_slow_in.xml
 ADDING: res/animator/fragment_close_enter.xml
@@ -119,9 +120,11 @@ Signed
 [0m
 cannot connect to daemon at tcp:5037: Connection refused
 kod 0
--rw-r--r-- 1 runner runner 71969796 Dec 30 20:35 /home/runner/g/KrewIStal_Godot.apk
+-rw-r--r-- 1 runner runner 71978183 Dec 30 21:01 /home/runner/g/KrewIStal_Godot.apk
 Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): true
 Verified using v3 scheme (APK Signature Scheme v3): true
 Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+V3.0 Signer: certificate SHA-256 digest: 06250fbc616c7985976649667c8b3367c77970ef1f6398f125a5032f5030cf0f
+package: name='pl.krewistal.godot' versionCode='3' versionName='2.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
