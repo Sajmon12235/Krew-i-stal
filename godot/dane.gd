@@ -17,9 +17,10 @@ var kit := {}          # elementy lochów
 var ikony: Texture2D
 var czc: Font
 var czc_b: Font
-var opcje := {"graf": "srednia", "v": {"ogolna": 100, "muzyka": 100, "otoczenie": 100, "efekty": 100, "kroki": 100}, "cisza": false, "kl": false, "widok": 1, "bohater": "orc"}
+var opcje := {"graf": "srednia", "v": {"ogolna": 100, "muzyka": 100, "otoczenie": 100, "efekty": 100, "kroki": 100}, "cisza": false, "kl": false, "widok": 1.0, "bohater": "orc"}
 
 const IK := ["light", "heavy", "crit", "dash", "roar", "block", "pot", "axe", "off", "helm", "armor", "boots", "amulet", "ring", "bag", "menu", "snd", "mut", "exit", "film"]
+const WIDOKI := [1.0, 1.5, 2.0, 3.0]   # przybliżenia przycisku View
 const CAST := ["orc", "elf", "pal", "dem"]
 
 
@@ -62,7 +63,9 @@ func _ready() -> void:
 	if cf.load("user://opcje.cfg") == OK:
 		opcje.graf = cf.get_value("o", "graf", "srednia")
 		opcje.cisza = cf.get_value("o", "cisza", false)
-		opcje.widok = clampi(int(cf.get_value("o", "widok", 1)), 1, 3)
+		opcje.widok = float(cf.get_value("o", "widok", 1.0))
+		if not opcje.widok in WIDOKI:
+			opcje.widok = 1.0
 		opcje.kl = cf.get_value("o", "kl", false)
 		opcje.bohater = cf.get_value("o", "bohater", "orc")
 		for q: String in opcje.v:

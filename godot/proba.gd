@@ -90,6 +90,20 @@ func _portrety() -> void: # wrogowie z bliska, po czterech
 	G.foes = stare
 
 
+func _nogi() -> void: # postawa i ciosy bohatera z bliska, przodem do kamery
+	for h in ["orc", "pal"]:
+		G.bohater(h)
+		G.P.a = PI / 4
+		for q in [["Idle", 0.2], ["Run", 0.1], ["Light_Attack", 0.45], ["Heavy_Attack", 0.6]]:
+			G.fig.graj(q[0], 1, 0, false)
+			G.fig.t = G.fig.dlug() * q[1]
+			G.fig.krok(0.0001)
+			get_tree().paused = true
+			await zrzut("04_nogi_%s_%s" % [h, q[0]])
+			get_tree().paused = false
+	G.bohater("orc")
+
+
 func _start() -> void:
 	DirAccess.make_dir_recursive_absolute("res://wyniki")
 	w["karta"] = RenderingServer.get_video_adapter_name()
@@ -126,17 +140,18 @@ func _start() -> void:
 	G.zacznij(Rzeczy.nowy("orc"))
 	await kl(40)
 	await zrzut("04_las")
-	for z in [2, 3]:
+	for z in [1.5, 2.0, 3.0]:
 		var e := InputEventScreenTouch.new()
 		e.index = 5
 		e.pressed = true
 		e.position = G.hud._r_widok().get_center()
 		G.hud._input(e)
 		await kl(45)
-		sprawdz(int(Dane.opcje.widok) == z and absf(G.zblizenie - z) < 0.1, "widok x%d: %s" % [z, G.zblizenie])
-		await zrzut("04_widok_x%d" % z)
+		sprawdz(Dane.opcje.widok == z and absf(G.zblizenie - z) < 0.1, "widok x%s: %s" % [z, G.zblizenie])
+		await zrzut("04_widok_x%d" % int(z * 10))
 	await _portrety()
-	Dane.opcje.widok = 1
+	await _nogi()
+	Dane.opcje.widok = 1.0
 	G.ster = Vector2(-0.7, -0.7)
 	await kl(30)
 	await zrzut("05_bieg")

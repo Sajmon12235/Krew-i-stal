@@ -173,8 +173,8 @@ func _swiat() -> void:
 	slonce.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	slonce.directional_shadow_max_distance = 42.0
 	slonce.directional_shadow_fade_start = 0.95
-	slonce.shadow_bias = 0.06
-	slonce.shadow_normal_bias = 1.2
+	slonce.shadow_bias = 0.1
+	slonce.shadow_normal_bias = 2.0
 	slonce.shadow_blur = 1.3
 	add_child(slonce)
 	fx = Iskry.new()
@@ -205,7 +205,7 @@ func jakosc() -> void:
 	var h := float(DisplayServer.window_get_size().y)
 	v.scaling_3d_scale = clampf(minf(q.skala, float(q.maks) / maxf(1.0, h)), 0.3, 1.0)
 	v.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q.msaa]
-	RenderingServer.directional_shadow_atlas_set_size(q.cien, true)
+	RenderingServer.directional_shadow_atlas_set_size(q.cien, false)
 	slonce.shadow_blur = 1.3 if q.msaa else 0.0
 	fx.ile = q.fx
 	env.glow_enabled = q.glow

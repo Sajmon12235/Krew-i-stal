@@ -45,6 +45,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (IN_SHADOW_PASS && vT > 7.5 && vT < 9.5) { discard; } // ziemia nie rzuca cienia sama na siebie
 	vec3 eye = CAMERA_POSITION_WORLD;
 	if (!IN_SHADOW_PASS && g_ciecie > 0.5 && vP.y > 0.7) { // okno w ścianie między kamerą a bohaterem
 		vec3 r = g_cel - eye;
@@ -88,14 +89,19 @@ void fragment() {
 		alb *= mix(0.6, 1.3, smoothstep(0.25, 0.75, texture(u_tex, vec3(vP.xz * 0.05, 2.0)).z));
 	} else if (vT > 7.5) { // ziemia: trawa, droga, ściółka, bruk
 		vec2 u = vP.xz * 0.27;
-		float h;
+		float h, moc = 1.0;
+		vec3 nw = vec3(u, 4.0);
 		vec4 t;
 		if (vT > 8.5) {
 			t = texture(u_gr, vec3(u, 4.0));
 			h = t.a;
 			alb = pow(t.rgb, vec3(2.2)) * vC * 1.25;
 		} else {
-			vec4 a = texture(u_gr, vec3(u, 0.0)), b = texture(u_gr, vec3(u * 0.9 + 0.31, 1.0)), c = texture(u_gr, vec3(u * 1.05 + 0.17, 2.0)), d = texture(u_gr, vec3(u * 0.82, 3.0));
+			// trawa z dwóch obróconych próbek, żeby wzór się nie powtarzał rzędami
+			vec2 ub = mat2(vec2(0.766, 0.643), vec2(-0.643, 0.766)) * u * 0.79 + 0.37;
+			float mz = smoothstep(0.36, 0.64, texture(u_tex, vec3(vP.zx * 0.061 + 0.2, 2.0)).z);
+			vec4 a = mix(texture(u_gr, vec3(u, 0.0)), texture(u_gr, vec3(ub, 0.0)), mz);
+			vec4 b = texture(u_gr, vec3(u * 0.9 + 0.31, 1.0)), c = texture(u_gr, vec3(u * 1.05 + 0.17, 2.0)), d = texture(u_gr, vec3(u * 0.82, 3.0));
 			vec4 w = vec4(max(0.0, 1.0 - vC.r - vC.g - vC.b), vC);
 			vec4 k = w + vec4(a.a, b.a, c.a, d.a) * 0.55 * smoothstep(vec4(0.0), vec4(0.12), w);
 			float m = max(max(k.x, k.y), max(k.z, k.w)) - 0.16;
@@ -105,15 +111,14 @@ void fragment() {
 			h = t.a;
 			alb = pow(t.rgb, vec3(2.2));
 			ro -= k.w * 0.22;
+			nw = k.x > 0.5 ? vec3(u, 0.0) : (k.y > 0.5 ? vec3(u * 0.9 + 0.31, 1.0) : (k.z > 0.5 ? vec3(u * 1.05 + 0.17, 2.0) : vec3(u * 0.82, 3.0)));
+			moc = k.x > 0.5 ? 0.45 : 1.0;
 		}
 		alb *= mix(0.72, 1.2, smoothstep(0.25, 0.75, texture(u_tex, vec3(vP.xz * 0.037, 2.0)).z));
 		ao = mix(0.55, 1.0, h);
-		vec3 p = dFdx(vP), r = dFdy(vP);
-		float hx = dFdx(h), hy = dFdy(h), dt = p.x * r.z - p.z * r.x;
-		if (abs(dt) > 1e-9) {
-			vec2 g = vec2(hx * r.z - hy * p.z, hy * p.x - hx * r.x) / dt * 0.05;
-			N = normalize(vec3(-clamp(g, vec2(-1.2), vec2(1.2)), 1.0).xzy);
-		}
+		// nachylenie z wysokości w samej fakturze (bez pochodnych ekranowych, które na telefonie robiły pasy)
+		float h0 = texture(u_gr, nw).a, h1 = texture(u_gr, nw + vec3(0.004, 0.0, 0.0)).a, h2 = texture(u_gr, nw + vec3(0.0, 0.004, 0.0)).a;
+		N = normalize(vec3((h0 - h1) * 3.4 * moc, 1.0, (h0 - h2) * 3.4 * moc));
 		vec4 e = texture(u_tex, vec3(vP.xz * 0.9, 2.0)); // drobny rysunek z bliska
 		N = normalize(N + vec3(e.x * 2.0 - 1.0, 0.0, e.y * 2.0 - 1.0) * 0.7);
 		alb *= mix(0.72, 1.28, e.z);

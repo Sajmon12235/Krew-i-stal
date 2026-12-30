@@ -115,7 +115,7 @@ func _input(e: InputEvent) -> void:
 					G.ui.pokaz("menu")
 				return
 			if not duza and _r_widok().grow(8).has_point(p):
-				Dane.opcje.widok = int(Dane.opcje.widok) % 3 + 1
+				Dane.opcje.widok = Dane.WIDOKI[(Dane.WIDOKI.find(float(Dane.opcje.widok)) + 1) % Dane.WIDOKI.size()]
 				Dane.zapisz_opcje()
 				Snd.play("ui")
 				return
@@ -293,8 +293,8 @@ func _draw() -> void:
 		draw_texture_rect(ik[q[1]], (q[0] as Rect2).grow(-9), false, Color("f0dfb8"))
 	if not duza:
 		var rw := _r_widok()
-		draw_style_box(st_g if int(Dane.opcje.widok) > 1 else st_z, rw)
-		pisz(rw.position + Vector2(0, 37), "View X%d" % int(Dane.opcje.widok), 22, Color("ffe6b8"), HORIZONTAL_ALIGNMENT_CENTER, rw.size.x)
+		draw_style_box(st_g if float(Dane.opcje.widok) > 1.0 else st_z, rw)
+		pisz(rw.position + Vector2(0, 37), "View X" + String.num(Dane.opcje.widok, 1).trim_suffix(".0"), 22, Color("ffe6b8"), HORIZONTAL_ALIGNMENT_CENTER, rw.size.x)
 	if P.st != "dead":
 		_przyciski(P, D, H)
 		var c := srodek if palec >= 0 else Vector2(lw + 150, size.y - 140)
