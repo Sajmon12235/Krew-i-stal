@@ -55,11 +55,16 @@ jobs:
           echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force > /dev/null
           emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > ~/emu.log 2>&1 &
           timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 12
-          L=$GITHUB_WORKSPACE/godot/wyniki/telefon.txt; adb install -r ~/g/emu.apk | tail -1 | tee $L; adb logcat -c
-          adb shell monkey -p pl.krewistal.godot -c android.intent.category.LAUNCHER 1 | tail -1 | tee -a $L
-          for i in $(seq 60); do adb logcat -d | grep -q KREWISTAL_GOTOWE && break; sleep 3; done; sleep 25
-          adb logcat -d | grep -iE 'godot|AndroidRuntime|Fatal' | cut -c1-240 | tail -40 >> $L; echo "pid: $(adb shell pidof pl.krewistal.godot)" >> $L
-          adb exec-out screencap -p > $GITHUB_WORKSPACE/godot/wyniki/telefon.png
+          L=$GITHUB_WORKSPACE/godot/wyniki/telefon.txt; : > $L; adb shell settings put secure immersive_mode_confirmations confirmed
+          sed -i 's/^renderer\/rendering_method="mobile"/renderer\/rendering_method="gl_compatibility"\nrenderer\/rendering_method.mobile="gl_compatibility"/' ~/emu/project.godot
+          (cd ~/emu && timeout 400 ~/g/godot --headless --export-release Android ~/g/emugl.apk > /dev/null 2>&1)
+          for v in emu emugl; do
+            echo "=== $v" >> $L; adb uninstall pl.krewistal.godot > /dev/null 2>&1; adb install -r ~/g/$v.apk | tail -1 | tee -a $L; adb logcat -c
+            adb shell monkey -p pl.krewistal.godot -c android.intent.category.LAUNCHER 1 > /dev/null
+            for i in $(seq 60); do adb logcat -d | grep -q KREWISTAL_GOTOWE && break; sleep 3; done; sleep 50
+            adb exec-out screencap -p > $GITHUB_WORKSPACE/godot/wyniki/telefon_$v.png
+            adb logcat -d | grep -iE ' godot *:|AndroidRuntime|Fatal' | cut -c1-200 | sort -u -k7 | sort | tail -30 >> $L; echo "pid: $(adb shell pidof pl.krewistal.godot)" >> $L
+          done
       - name: Zapis wyniku
         if: always()
         run: |

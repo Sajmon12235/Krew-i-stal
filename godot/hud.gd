@@ -12,6 +12,7 @@ var staly := false
 var jakosc := 2
 var fps_t := 0.0
 var fps := 0
+var nr_log := 0
 var czcionka: Font
 
 
@@ -90,6 +91,10 @@ func _process(dt: float) -> void:
 	if fps_t <= 0:
 		fps_t = 0.4
 		fps = int(Engine.get_frames_per_second())
+		if Engine.get_process_frames() < 4000:
+			nr_log += 1
+			if nr_log % 12 == 0:
+				print("KLATKI/S ", fps, " narysowane ", Engine.get_frames_drawn())
 	queue_redraw()
 
 
