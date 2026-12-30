@@ -9,5 +9,9 @@ ZRZUT 4_gobliny
 ZRZUT 5_cios
 ZRZUT 6_po_walce
 ZRZUT 7_smierc
-WYNIK {"beczki_rozbite":0,"droga":1.87,"fala":2,"karta":"llvmpipe (LLVM 22.1.2, 256 bits)","klipy":["Critical_Attack","Death","Heavy_Attack","Hit","Idle","Light_Attack","Run","Walk"],"obiekty_rysowane":249,"ok":false,"peleryna":true,"trojkaty":325625,"zabici":7,"zycie":188}
-kod 1
+WYNIK {"beczki_rozbite":2,"droga":1.87,"fala":2,"karta":"llvmpipe (LLVM 22.1.2, 256 bits)","klipy":["Critical_Attack","Death","Heavy_Attack","Hit","Idle","Light_Attack","Run","Walk"],"obiekty_rysowane":243,"ok":true,"peleryna":true,"trojkaty":400183,"zabici":7,"zycie":200}
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2514)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:795)
+kod 0
