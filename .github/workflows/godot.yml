@@ -51,7 +51,7 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=$AL GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$PW
           cd $GITHUB_WORKSPACE/godot; timeout 900 ~/g/godot --headless --export-release Android ~/g/KrewIStal_Godot.apk > wyniki/apk.txt 2>&1; echo "kod $?" >> wyniki/apk.txt
           ls -la ~/g/*.apk | tee -a wyniki/apk.txt; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/apksigner" verify --verbose ~/g/KrewIStal_Godot.apk 2>&1 | head -5 | tee -a wyniki/apk.txt
-          "$BT/apksigner" verify --print-certs ~/g/KrewIStal_Godot.apk 2>&1 | grep 'SHA-256' | tee -a wyniki/apk.txt; "$BT/aapt" dump badging ~/g/KrewIStal_Godot.apk | grep -E 'package:|permission' | tee -a wyniki/apk.txt
+          "$BT/apksigner" verify --print-certs ~/g/KrewIStal_Godot.apk 2>&1 | grep 'SHA-256' | tee -a wyniki/apk.txt; "$BT/aapt" dump badging ~/g/KrewIStal_Godot.apk 2>&1 | grep -E 'package:|ERROR' | tee -a wyniki/apk.txt; "$BT/aapt" dump permissions ~/g/KrewIStal_Godot.apk 2>&1 | tee -a wyniki/apk.txt
       - name: Zapis wyniku
         if: always()
         run: |
