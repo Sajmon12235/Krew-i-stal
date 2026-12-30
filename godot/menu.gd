@@ -24,6 +24,9 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme = _motyw()
+	G.akt.zmiana.connect(func():
+		if ekran == "aktual" or ekran == "tytul":
+			rysuj())
 
 
 func _pud(tlo: Color, br: Color, g := 2, m := 14) -> StyleBoxFlat:
@@ -168,7 +171,7 @@ func wstecz() -> void:
 		"":
 			if G.tryb == "gra" and G.P.st != "dead":
 				pokaz("menu")
-		"wybor", "zapisy", "autorzy":
+		"wybor", "zapisy", "autorzy", "aktual":
 			G.lob_wyb = ""
 			pokaz("tytul" if G.tryb == "tytul" else "menu")
 		"opcje":
@@ -194,6 +197,7 @@ func rysuj() -> void:
 		"smierc": _smierc()
 		"wygrana": _wygrana()
 		"autorzy": _autorzy()
+		"aktual": _aktual()
 
 
 # ---------- tytuł ----------
@@ -249,7 +253,11 @@ func _tytul() -> void:
 		pokaz("opcje")))
 	var h := _hb()
 	v.add_child(h)
-	for q in [["Autorzy", func(): pokaz("autorzy")], ["Wyjdź z gry", func(): get_tree().quit()]]:
+	for q in [["Nowa wersja!" if G.akt.stan in ["jest", "gotowe"] else "Aktualizacja", func():
+			z_ekranu = "tytul"
+			pokaz("aktual")
+			if not G.akt.stan in ["jest", "gotowe"]:
+				G.akt.sprawdz()], ["Autorzy", func(): pokaz("autorzy")], ["Wyjdź z gry", func(): get_tree().quit()]]:
 		var b := _prz(q[0], q[1], false, 46)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 17)
@@ -421,6 +429,45 @@ func _opcje() -> void:
 func _autorzy() -> void:
 	var v := _okno(860, 520, "Autorzy", wstecz)
 	v.add_child(_nap(AUTORZY, 18, Color("cbbd9f")))
+
+
+var _pasek: ProgressBar
+
+
+func _aktual() -> void:
+	var a: Aktual = G.akt
+	var v := _okno(620, 440, "Aktualizacja", wstecz)
+	v.add_child(_nap("Masz wersję %s" % a.moja.nazwa, 20))
+	match a.stan:
+		"sprawdza":
+			v.add_child(_nap("Sprawdzam na GitHubie…", 20, Color("e6cf9c")))
+		"brak":
+			v.add_child(_nap("To najnowsza wersja.", 22, Color("8fd36a")))
+		"jest", "gotowe":
+			v.add_child(_nap("Jest nowa wersja %s" % a.nowa.nazwa, 24, Color("8fd36a")))
+			v.add_child(_nap(String(a.nowa.get("co", "")), 18, Color("cbbd9f")))
+			if a.stan == "jest":
+				v.add_child(_prz("Pobierz i zainstaluj (%d MB)" % roundi(float(a.nowa.get("bajty", 0)) / 1e6), a.pobierz, true))
+			else:
+				v.add_child(_prz("Zainstaluj", a.instaluj, true))
+			v.add_child(_nap("Za pierwszym razem telefon zapyta o zgodę na instalowanie z tej aplikacji. Zezwól, wróć tu i naciśnij Zainstaluj. Zapisy zostają.", 17, Color("a99a80")))
+		"pobiera":
+			v.add_child(_nap("Pobieram wersję %s. Nie zamykaj gry." % a.nowa.nazwa, 20, Color("e6cf9c")))
+			_pasek = ProgressBar.new()
+			_pasek.max_value = 1.0
+			_pasek.custom_minimum_size.y = 34
+			_pasek.add_theme_stylebox_override("background", _pud(Color(0.1, 0.07, 0.06), Color("4a3622"), 1, 0))
+			_pasek.add_theme_stylebox_override("fill", _pud(Color("a3281a"), Color("d08a4a"), 1, 0))
+			v.add_child(_pasek)
+		"blad":
+			v.add_child(_nap(a.opis, 20, Color("e2674f")))
+			v.add_child(_prz("Sprawdź jeszcze raz", a.sprawdz, true))
+			v.add_child(_prz("Pobierz w przeglądarce", a.przegladarka))
+
+
+func _process(_dt: float) -> void:
+	if ekran == "aktual" and is_instance_valid(_pasek) and G.akt.stan == "pobiera":
+		_pasek.value = G.akt.postep
 
 
 func _menu() -> void:

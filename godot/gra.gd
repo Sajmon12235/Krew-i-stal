@@ -52,6 +52,7 @@ var kam: Camera3D
 var slonce: DirectionalLight3D
 var env: Environment
 var ui: Menu
+var akt: Aktual
 var hud: Hud
 var gl: Array = []         # światła tej klatki
 var smugi: Array = []      # ślad ostrza: [t, a, b]
@@ -112,6 +113,8 @@ func _ready() -> void:
 	_lobby_buduj()
 	hud = Hud.new()
 	hud.G = self
+	akt = Aktual.new()
+	add_child(akt)
 	ui = Menu.new()
 	ui.G = self
 	var c2 := CanvasLayer.new()
@@ -129,6 +132,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	cl.queue_free()
 	print("KREWISTAL_GOTOWE")
+	if not "--test" in OS.get_cmdline_user_args():
+		akt.sprawdz(true)
 	if "--test" in OS.get_cmdline_user_args():
 		var t := Proba.new()
 		t.G = self

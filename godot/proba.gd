@@ -81,8 +81,24 @@ func _start() -> void:
 	G.ui.pokaz("wybor")
 	await kl(40)
 	await zrzut("02_wybor")
-	G.ui.z_ekranu = "tytul"
+	# aktualizacja z serwera na maszynie testowej
 	G.lob_wyb = ""
+	G.akt.test = true
+	G.akt.baza = "http://127.0.0.1:8099/"
+	G.ui.pokaz("aktual")
+	await G.akt.sprawdz()
+	sprawdz(G.akt.stan == "jest", "aktualizacja: " + G.akt.stan)
+	await zrzut("03_aktualizacja")
+	await G.akt.pobierz()
+	sprawdz(G.akt.stan == "gotowe", "pobieranie: %s %s" % [G.akt.stan, G.akt.opis])
+	G.akt.nowa.sha256 = "zle"
+	await G.akt.pobierz()
+	sprawdz(G.akt.stan == "blad", "zla suma przeszla")
+	G.akt.moja.kod = 9999
+	await G.akt.sprawdz()
+	sprawdz(G.akt.stan == "brak", "wersja aktualna: " + G.akt.stan)
+	G.akt.moja.kod = 3
+	G.ui.z_ekranu = "tytul"
 	G.ui.pokaz("opcje")
 	await kl(5)
 	await zrzut("03_opcje")

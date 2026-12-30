@@ -27,23 +27,39 @@ jobs:
         run: |
           cd godot; rm -rf wyniki; mkdir wyniki; touch wyniki/.gdignore
           timeout 600 ~/g/godot --headless --import > wyniki/import.txt 2>&1 || echo "import: kod $?"
+          mkdir ~/srv; head -c 30000000 /dev/urandom > ~/srv/KrewIStal_Godot.apk
+          printf '{"kod":500,"nazwa":"9.9","co":"Próba","bajty":30000000,"sha256":"%s"}' "$(sha256sum ~/srv/KrewIStal_Godot.apk | cut -d' ' -f1)" > ~/srv/wersja_godot.json
+          (cd ~/srv && python3 -m http.server 8099 > /dev/null 2>&1 &)
           set +e
           timeout 1700 xvfb-run -a -s '-screen 0 1280x720x24' ~/g/godot --path . --audio-driver Dummy --resolution 1170x540 -- --test > wyniki/test.txt 2>&1
           echo "kod $?" | tee -a wyniki/test.txt; grep -E 'WYNIK|SCRIPT ERROR|ERROR' wyniki/test.txt | head -40
       - name: APK
         if: always() && contains(github.event.head_commit.message, '[apk]')
+        env:
+          KLUCZ_APK: ${{ secrets.KLUCZ_APK }}
         run: |
           cd ~/g && curl -sfLO https://github.com/godotengine/godot/releases/download/$GV/Godot_v${GV}_export_templates.tpz
           unzip -q -j Godot_v${GV}_export_templates.tpz templates/android_release.apk templates/android_debug.apk templates/version.txt -d ~/.local/share/godot/export_templates/$GT
-          keytool -genkeypair -keystore ~/g/k.keystore -storepass krewistal -keypass krewistal -alias proba -keyalg RSA -keysize 2048 -validity 9000 -dname CN=KrewIStalProba 2>/dev/null
+K=$(printf %s "$KLUCZ_APK" | tr -d '[:space:]'); unset KLUCZ_APK
+          if [ -n "$K" ]; then # stały klucz z sekretu: hasło:plik w base64
+            PW=${K%%:*}; echo "::add-mask::$PW"; echo "::add-mask::${K#*:}"; printf %s "${K#*:}" | base64 -d > ~/g/k.keystore; AL=krewistal; touch ~/g/staly
+          else
+            PW=krewistal; AL=proba; keytool -genkeypair -keystore ~/g/k.keystore -storepass $PW -keypass $PW -alias $AL -keyalg RSA -keysize 2048 -validity 9000 -dname CN=KrewIStalProba 2>/dev/null
+          fi; unset K
           mkdir -p ~/.config/godot
           for f in editor_settings-4.tres editor_settings-4.5.tres; do printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.config/godot/$f; done
-          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=proba GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=krewistal
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=$AL GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$PW
           cd $GITHUB_WORKSPACE/godot; timeout 900 ~/g/godot --headless --export-release Android ~/g/KrewIStal_Godot.apk > wyniki/apk.txt 2>&1; echo "kod $?" >> wyniki/apk.txt
           ls -la ~/g/*.apk | tee -a wyniki/apk.txt; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/apksigner" verify --verbose ~/g/KrewIStal_Godot.apk 2>&1 | head -5 | tee -a wyniki/apk.txt
+          "$BT/apksigner" verify --print-certs ~/g/KrewIStal_Godot.apk 2>&1 | grep 'SHA-256' | tee -a wyniki/apk.txt; "$BT/aapt" dump badging ~/g/KrewIStal_Godot.apk | grep -E 'package:|permission' | tee -a wyniki/apk.txt
       - name: Zapis wyniku
         if: always()
         run: |
           cp ~/g/KrewIStal_Godot.apk KrewIStal_Godot.apk 2>/dev/null || true
-          git add -f godot/wyniki; if [[ "$(git log -1 --format=%s)" == *"[apk]"* ]]; then git add -f KrewIStal_Godot.apk; fi
+          git add -f godot/wyniki; if [[ "$(git log -1 --format=%s)" == *"[apk]"* ]]; then
+            git add -f KrewIStal_Godot.apk
+            if [ -f ~/g/staly ]; then # tylko wersje ze stałym podpisem trafiają do aktualizacji w grze
+              python3 -c "import json,hashlib,os;j=json.load(open('godot/wersja.json'));f='KrewIStal_Godot.apk';j.update(bajty=os.path.getsize(f),sha256=hashlib.sha256(open(f,'rb').read()).hexdigest());json.dump(j,open('wersja_godot.json','w'),ensure_ascii=False)"; git add wersja_godot.json
+            fi
+          fi
           git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Wynik próby Godot" && git push -q origin HEAD:godot-test
