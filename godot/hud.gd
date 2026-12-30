@@ -93,7 +93,7 @@ func _process(dt: float) -> void:
 		fps = int(Engine.get_frames_per_second())
 		if Engine.get_process_frames() < 4000:
 			nr_log += 1
-			if nr_log % 12 == 0:
+			if nr_log % (3 if "SwiftShader" in RenderingServer.get_video_adapter_name() else 12) == 0:
 				print("KLATKI/S ", fps, " narysowane ", Engine.get_frames_drawn())
 				if "SwiftShader" in RenderingServer.get_video_adapter_name(): # tylko na emulatorze
 					var im := get_viewport().get_texture().get_image()
