@@ -56,10 +56,8 @@ jobs:
           emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > ~/emu.log 2>&1 &
           timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 12
           set +e; L=$GITHUB_WORKSPACE/godot/wyniki/telefon.txt; : > $L; adb shell settings put secure immersive_mode_confirmations confirmed
-          sed -i 's/^renderer\/rendering_method="mobile"/renderer\/rendering_method="gl_compatibility"\nrenderer\/rendering_method.mobile="gl_compatibility"/' ~/emu/project.godot
-          (cd ~/emu && timeout 400 ~/g/godot --headless --export-release Android ~/g/emugl.apk > /dev/null 2>&1)
-          for v in emu emugl; do
-            echo "=== $v" >> $L; adb uninstall pl.krewistal.godot > /dev/null 2>&1; adb install -r ~/g/$v.apk | tail -1 | tee -a $L; adb logcat -c
+          for v in emu; do
+            echo "=== $v" >> $L; adb uninstall pl.krewistal.godot > /dev/null 2>&1; for q in 1 2 3; do adb install -r ~/g/$v.apk >> $L 2>&1 && break; sleep 15; done; adb logcat -c
             adb shell monkey -p pl.krewistal.godot -c android.intent.category.LAUNCHER 1 > /dev/null
             for i in $(seq 60); do adb logcat -d | grep -q KREWISTAL_GOTOWE && break; sleep 3; done; sleep 50
             adb exec-out screencap -p > $GITHUB_WORKSPACE/godot/wyniki/telefon_$v.png

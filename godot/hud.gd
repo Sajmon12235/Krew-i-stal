@@ -95,6 +95,15 @@ func _process(dt: float) -> void:
 			nr_log += 1
 			if nr_log % 12 == 0:
 				print("KLATKI/S ", fps, " narysowane ", Engine.get_frames_drawn())
+				if "SwiftShader" in RenderingServer.get_video_adapter_name(): # tylko na emulatorze
+					var im := get_viewport().get_texture().get_image()
+					im.resize(12, 5, Image.INTERPOLATE_LANCZOS)
+					var opis := ""
+					for y in 5:
+						for x in 12:
+							opis += "%02d " % int(im.get_pixel(x, y).get_luminance() * 99.0)
+						opis += "| "
+					print("OBRAZ ", opis)
 	queue_redraw()
 
 
