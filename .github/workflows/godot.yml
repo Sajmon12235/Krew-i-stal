@@ -1,0 +1,49 @@
+name: Proba Godot
+# Buduje próbną wersję gry w silniku Godot. Działa tylko na gałęzi godot-test.
+on:
+  push:
+    branches: [godot-test]
+permissions:
+  contents: write
+concurrency: godot-test
+jobs:
+  godot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GV: 4.5-stable
+      GT: 4.5.stable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Godot
+        run: |
+          mkdir -p ~/g ~/.local/share/godot/export_templates/$GT && cd ~/g
+          curl -sfLO https://github.com/godotengine/godot/releases/download/$GV/Godot_v${GV}_linux.x86_64.zip
+          unzip -q Godot_v${GV}_linux.x86_64.zip && mv Godot_v${GV}_linux.x86_64 godot && ./godot --version
+          sudo apt-get -qq update && sudo apt-get -qq install -y xvfb mesa-vulkan-drivers libvulkan1 vulkan-tools > /dev/null
+      - name: Import i test
+        run: |
+          cd godot; rm -rf wyniki; mkdir wyniki
+          timeout 600 ~/g/godot --headless --import > wyniki/import.txt 2>&1 || echo "import: kod $?"
+          set +e
+          timeout 1100 xvfb-run -a -s '-screen 0 1280x720x24' ~/g/godot --path . --audio-driver Dummy --resolution 1170x540 -- --test > wyniki/test.txt 2>&1
+          echo "kod $?" | tee -a wyniki/test.txt; grep -E 'WYNIK|SCRIPT ERROR|ERROR' wyniki/test.txt | head -20
+      - name: APK
+        if: always()
+        run: |
+          cd ~/g && curl -sfLO https://github.com/godotengine/godot/releases/download/$GV/Godot_v${GV}_export_templates.tpz
+          unzip -q -j Godot_v${GV}_export_templates.tpz templates/android_release.apk templates/android_debug.apk templates/version.txt -d ~/.local/share/godot/export_templates/$GT
+          keytool -genkeypair -keystore ~/g/k.keystore -storepass krewistal -keypass krewistal -alias proba -keyalg RSA -keysize 2048 -validity 9000 -dname CN=KrewIStalProba 2>/dev/null
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-4.5.tres; do printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.config/godot/$f; done
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=proba GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=krewistal
+          cd $GITHUB_WORKSPACE/godot; timeout 900 ~/g/godot --headless --export-release Android ~/g/KrewIStal_Godot.apk > wyniki/apk.txt 2>&1; echo "kod $?" >> wyniki/apk.txt
+          ls -la ~/g/*.apk | tee -a wyniki/apk.txt; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/apksigner" verify --verbose ~/g/KrewIStal_Godot.apk 2>&1 | head -5 | tee -a wyniki/apk.txt
+      - name: Zapis wyniku
+        if: always()
+        run: |
+          cp ~/g/KrewIStal_Godot.apk KrewIStal_Godot.apk || true
+          git add -f godot/wyniki; if [[ "$(git log -1 --format=%s)" == *"[apk]"* ]]; then git add -f KrewIStal_Godot.apk; fi
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Wynik próby Godot" && git push -q origin HEAD:godot-test
