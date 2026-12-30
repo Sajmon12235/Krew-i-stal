@@ -4,6 +4,8 @@ Projekt Godot 4.5 (Mobile, Vulkan). Gałąź `godot-test`; główna gra jest na 
 
 - `gra.gd` pętla gry i walka, `wrog.gd` przeciwnicy, `poziom.gd` lochy i las, `rzeczy.gd` przedmioty i zapisy, `hud.gd` i `menu.gd` ekrany, `iskry.gd` cząstki, `dane/` modele i tabele wyciągnięte z gry w przeglądarce.
 
+Wersja aplikacji: `wersja.json`. Numer `kod` musi rosnąć razem z `version/code` w `export_presets.cfg`.
+
 ## Autorzy
 
 - Paladyn: „The Forgotten Knight”, dark_igorek (CC BY 4.0), zmieniony
