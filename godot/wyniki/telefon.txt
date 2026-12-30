@@ -1,1 +1,40 @@
 === emu
+12-30 18:39:46.550  4310  4310 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 18:39:46.562  4310  4310 I AndroidRuntime: Leaving lock profiling enabled
+12-30 18:39:46.562  4310  4310 I AndroidRuntime: Using default boot image
+12-30 18:39:46.686  4310  4310 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-30 18:39:46.703  4310  4310 I AndroidRuntime: VM exiting with result code -4.
+pid: 
+=== emugl
+Install command complete in 739 ms
+12-30 18:43:49.931  5991  5991 V Godot   : Godot native layer initialization completed: true
+12-30 18:43:50.056  5991  5991 V Godot   : Godot native layer setup completed
+12-30 18:43:50.058  5991  5991 V Godot   : OnInitRenderView: GodotFragment{ddc32a3} (d863c106-0e8a-4060-a929-ea90192c2b8e id=0x7f070033)
+12-30 18:43:50.119  5991  5991 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
+12-30 18:43:50.119  5991  5991 D Godot   : 			renderingDevice: opengl3 (ProjectSettings)
+12-30 18:43:50.119  5991  5991 D Godot   : Render view should be transparent: false
+12-30 18:43:50.119  5991  5991 D Godot   : usesVulkan(): false
+12-30 18:43:50.166  5991  5991 V Godot   : OnStart: GodotFragment{ddc32a3} (d863c106-0e8a-4060-a929-ea90192c2b8e id=0x7f070033)
+12-30 18:43:50.199  5991  5991 V Godot   : OnResume: GodotFragment{ddc32a3} (d863c106-0e8a-4060-a929-ea90192c2b8e id=0x7f070033)
+12-30 18:43:50.978  5991  6075 I godot   : Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+12-30 18:43:52.587  5991  6075 E godot   : 
+12-30 18:43:52.587  5991  6075 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-30 18:43:52.587  5991  6075 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-30 18:43:52.587  5991  6075 E godot   : ERROR: Method/function failed.
+12-30 18:43:52.587  5991  6075 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-30 18:43:52.587  5991  6075 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-30 18:43:52.587  5991  6075 I godot   : 1: 
+12-30 18:43:52.610  5991  6075 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)
+12-30 18:43:52.610  5991  6075 E godot   : WARNING: shader failed to compile, unable to bind shader.
+12-30 18:43:52.612  5991  6075 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Go
+12-30 18:43:53.060  5991  6075 V Godot   : OnGodotSetupCompleted
+12-30 18:43:53.846  5991  6075 I godot   : KREWISTAL_GOTOWE Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-30 18:43:53.847  5991  6075 V Godot   : OnGodotMainLoopStarted
+12-30 18:43:54.522  5991  6075 E godot   : ERROR: SkyShaderGLES3: Program linking failed:
+12-30 18:43:55.993  5991  6075 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-30 18:44:04.800  5991  6075 I godot   : KLATKI/S 6 narysowane 50
+12-30 18:44:14.961  5991  6075 I godot   : KLATKI/S 6 narysowane 107
+12-30 18:44:24.813  5991  6075 I godot   : KLATKI/S 6 narysowane 162
+12-30 18:44:34.924  5991  6075 I godot   : KLATKI/S 6 narysowane 216
+12-30 18:44:44.627  5991  6075 I godot   : KLATKI/S 6 narysowane 270
+pid: 5991
