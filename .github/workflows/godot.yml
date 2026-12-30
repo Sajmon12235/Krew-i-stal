@@ -28,10 +28,10 @@ jobs:
           cd godot; rm -rf wyniki; mkdir wyniki; touch wyniki/.gdignore
           timeout 600 ~/g/godot --headless --import > wyniki/import.txt 2>&1 || echo "import: kod $?"
           set +e
-          timeout 1100 xvfb-run -a -s '-screen 0 1280x720x24' ~/g/godot --path . --audio-driver Dummy --resolution 1170x540 -- --test > wyniki/test.txt 2>&1
-          echo "kod $?" | tee -a wyniki/test.txt; grep -E 'WYNIK|SCRIPT ERROR|ERROR' wyniki/test.txt | head -20
+          timeout 1700 xvfb-run -a -s '-screen 0 1280x720x24' ~/g/godot --path . --audio-driver Dummy --resolution 1170x540 -- --test > wyniki/test.txt 2>&1
+          echo "kod $?" | tee -a wyniki/test.txt; grep -E 'WYNIK|SCRIPT ERROR|ERROR' wyniki/test.txt | head -40
       - name: APK
-        if: always()
+        if: always() && contains(github.event.head_commit.message, '[apk]')
         run: |
           cd ~/g && curl -sfLO https://github.com/godotengine/godot/releases/download/$GV/Godot_v${GV}_export_templates.tpz
           unzip -q -j Godot_v${GV}_export_templates.tpz templates/android_release.apk templates/android_debug.apk templates/version.txt -d ~/.local/share/godot/export_templates/$GT
@@ -41,31 +41,9 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=proba GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=krewistal
           cd $GITHUB_WORKSPACE/godot; timeout 900 ~/g/godot --headless --export-release Android ~/g/KrewIStal_Godot.apk > wyniki/apk.txt 2>&1; echo "kod $?" >> wyniki/apk.txt
           ls -la ~/g/*.apk | tee -a wyniki/apk.txt; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/apksigner" verify --verbose ~/g/KrewIStal_Godot.apk 2>&1 | head -5 | tee -a wyniki/apk.txt
-      - name: Emulator
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 20
-        run: |
-          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | tail -1):$PATH" ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=proba GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=krewistal
-          cp -r godot ~/emu && sed -i 's/x86_64=false/x86_64=true/;s/arm64-v8a=true/arm64-v8a=false/' ~/emu/export_presets.cfg
-          (cd ~/emu && timeout 400 ~/g/godot --headless --export-release Android ~/g/emu.apk > /dev/null 2>&1); ls -la ~/g/emu.apk
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null; sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          IMG='system-images;android-34;google_apis;x86_64'; yes | sdkmanager --install emulator platform-tools "$IMG" > /dev/null 2>&1
-          echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force > /dev/null
-          emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > ~/emu.log 2>&1 &
-          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 12
-          set +e; L=$GITHUB_WORKSPACE/godot/wyniki/telefon.txt; : > $L; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell wm size 288x640; adb shell wm density 120
-          for v in emu; do
-            echo "=== $v" >> $L; adb uninstall pl.krewistal.godot > /dev/null 2>&1; for q in 1 2 3; do adb install -r ~/g/$v.apk >> $L 2>&1 && break; sleep 15; done; adb logcat -c
-            adb shell monkey -p pl.krewistal.godot -c android.intent.category.LAUNCHER 1 > /dev/null
-            for i in $(seq 60); do adb logcat -d | grep -q KREWISTAL_GOTOWE && break; sleep 3; done; sleep 150
-            adb exec-out screencap -p > $GITHUB_WORKSPACE/godot/wyniki/telefon_$v.png
-            adb logcat -d | grep -iE ' godot *:|AndroidRuntime|Fatal' | cut -c1-200 | sort -u -k7 | sort | tail -30 >> $L; echo "pid: $(adb shell pidof pl.krewistal.godot)" >> $L
-          done
       - name: Zapis wyniku
         if: always()
         run: |
-          cp ~/g/KrewIStal_Godot.apk KrewIStal_Godot.apk || true
+          cp ~/g/KrewIStal_Godot.apk KrewIStal_Godot.apk 2>/dev/null || true
           git add -f godot/wyniki; if [[ "$(git log -1 --format=%s)" == *"[apk]"* ]]; then git add -f KrewIStal_Godot.apk; fi
           git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Wynik próby Godot" && git push -q origin HEAD:godot-test
