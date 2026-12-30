@@ -119,7 +119,7 @@ Signed
 [0m
 cannot connect to daemon at tcp:5037: Connection refused
 kod 0
--rw-r--r-- 1 runner runner 71969796 Dec 30 20:29 /home/runner/g/KrewIStal_Godot.apk
+-rw-r--r-- 1 runner runner 71969796 Dec 30 20:35 /home/runner/g/KrewIStal_Godot.apk
 Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): true
