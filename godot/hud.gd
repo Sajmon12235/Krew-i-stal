@@ -16,7 +16,7 @@ var czcionka: Font
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	size = get_viewport_rect().size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	czcionka = ThemeDB.fallback_font
 
@@ -79,6 +79,7 @@ func ustaw_jakosc() -> void:
 
 
 func _process(dt: float) -> void:
+	size = get_viewport_rect().size
 	for k: String in wcisniete.values():
 		if k == "zryw":
 			main.gracz.zryw()

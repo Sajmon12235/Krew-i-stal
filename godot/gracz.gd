@@ -116,7 +116,7 @@ func oberwij(ile: float, od: Vector3) -> void:
 	hit_t = 0.25
 	main.wstrzas = maxf(main.wstrzas, 0.45)
 	main.graj("hurt", 0, -4.0)
-	main.rozprysk(global_position + Vector3(0, 1.3, 0), (global_position - od).normalized(), 10, Color(0.12, 0.2, 0.03))
+	main.rozprysk(global_position + Vector3(0, 1.3, 0), (global_position - od).normalized(), 10, Color(0.16, 0.24, 0.05))
 	main.liczba(global_position + Vector3(0, 2.3, 0), str(int(ile)), Color(1, 0.35, 0.25))
 	if zycie <= 0:
 		zycie = 0

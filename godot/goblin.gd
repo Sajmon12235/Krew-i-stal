@@ -45,7 +45,7 @@ func _ready() -> void:
 func oberwij(ile: float, kier: Vector3, odrzut: float, kryt: bool) -> void:
 	zycie -= ile
 	pchniecie = kier * odrzut * (0.6 if duzy else 1.0)
-	main.rozprysk(global_position + Vector3(0, 0.9, 0), kier, 16, Color(0.30, 0.015, 0.01))
+	main.rozprysk(global_position + Vector3(0, 0.9, 0), kier, 16, Color(0.42, 0.03, 0.02))
 	main.liczba(global_position + Vector3(0, 1.7, 0), str(int(ile)) + ("!" if kryt else ""), Color(1, 0.8, 0.25) if kryt else Color(1, 1, 1), 84 if kryt else 60)
 	if zycie <= 0:
 		martwy = true

@@ -25,7 +25,7 @@ jobs:
           sudo apt-get -qq update && sudo apt-get -qq install -y xvfb mesa-vulkan-drivers libvulkan1 vulkan-tools > /dev/null
       - name: Import i test
         run: |
-          cd godot; rm -rf wyniki; mkdir wyniki
+          cd godot; rm -rf wyniki; mkdir wyniki; touch wyniki/.gdignore
           timeout 600 ~/g/godot --headless --import > wyniki/import.txt 2>&1 || echo "import: kod $?"
           set +e
           timeout 1100 xvfb-run -a -s '-screen 0 1280x720x24' ~/g/godot --path . --audio-driver Dummy --resolution 1170x540 -- --test > wyniki/test.txt 2>&1
@@ -41,6 +41,25 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=proba GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=krewistal
           cd $GITHUB_WORKSPACE/godot; timeout 900 ~/g/godot --headless --export-release Android ~/g/KrewIStal_Godot.apk > wyniki/apk.txt 2>&1; echo "kod $?" >> wyniki/apk.txt
           ls -la ~/g/*.apk | tee -a wyniki/apk.txt; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/apksigner" verify --verbose ~/g/KrewIStal_Godot.apk 2>&1 | head -5 | tee -a wyniki/apk.txt
+      - name: Emulator
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 16
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | tail -1):$PATH" ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/g/k.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=proba GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=krewistal
+          cp -r godot ~/emu && sed -i 's/x86_64=false/x86_64=true/;s/arm64-v8a=true/arm64-v8a=false/' ~/emu/export_presets.cfg
+          (cd ~/emu && timeout 400 ~/g/godot --headless --export-release Android ~/g/emu.apk > /dev/null 2>&1); ls -la ~/g/emu.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null; sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          IMG='system-images;android-34;google_apis;x86_64'; yes | sdkmanager --install emulator platform-tools "$IMG" > /dev/null 2>&1
+          echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force > /dev/null
+          emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > ~/emu.log 2>&1 &
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 12
+          L=$GITHUB_WORKSPACE/godot/wyniki/telefon.txt; adb install -r ~/g/emu.apk | tail -1 | tee $L; adb logcat -c
+          adb shell monkey -p pl.krewistal.godot -c android.intent.category.LAUNCHER 1 | tail -1 | tee -a $L
+          for i in $(seq 60); do adb logcat -d | grep -q KREWISTAL_GOTOWE && break; sleep 3; done; sleep 25
+          adb logcat -d | grep -iE 'godot|AndroidRuntime|Fatal' | cut -c1-240 | tail -40 >> $L; echo "pid: $(adb shell pidof pl.krewistal.godot)" >> $L
+          adb exec-out screencap -p > $GITHUB_WORKSPACE/godot/wyniki/telefon.png
       - name: Zapis wyniku
         if: always()
         run: |

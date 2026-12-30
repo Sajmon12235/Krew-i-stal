@@ -8,6 +8,7 @@ const WYS := 5.5
 var gracz: Gracz
 var hud: Hud
 var kamera: Camera3D
+var swiatlo: OmniLight3D
 var gobliny: Array[Goblin] = []
 var beczki: Array[Dictionary] = []
 var fala := 0
@@ -40,9 +41,15 @@ func _ready() -> void:
 	add_child(gracz)
 	gracz.global_position = Vector3(0, 0.05, 5)
 	kamera = Camera3D.new()
-	kamera.fov = 42.0
+	kamera.fov = 44.0
 	kamera.far = 70.0
 	add_child(kamera)
+	swiatlo = OmniLight3D.new() # łagodne światło przy bohaterze, żeby postacie były czytelne
+	swiatlo.light_color = Color(1.0, 0.86, 0.68)
+	swiatlo.light_energy = 2.2
+	swiatlo.omni_range = 9.0
+	swiatlo.omni_attenuation = 0.9
+	add_child(swiatlo)
 	_kamera(1.0)
 	kamera.make_current()
 	var w := CanvasLayer.new()
@@ -84,7 +91,8 @@ func _mat(nazwa: String, skala: float) -> StandardMaterial3D:
 func _materialy() -> void:
 	m_sciana = _mat("sciana", 0.30)
 	m_podloga = _mat("podloga", 0.20)
-	m_podloga.albedo_color = Color(0.92, 0.9, 0.88)
+	m_podloga.albedo_color = Color(1.0, 0.95, 0.88)
+	m_podloga.normal_scale = 0.8
 	m_drewno = _mat("drewno", 0.9)
 	m_drewno.uv1_world_triplanar = false
 	m_zelazo = StandardMaterial3D.new()
@@ -109,6 +117,8 @@ func _mat_czastek(swieci: bool) -> StandardMaterial3D:
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.billboard_keep_scale = true
+	m.vertex_color_is_srgb = true
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = miekka
 	if swieci:
@@ -121,17 +131,17 @@ func _swiat() -> void:
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color(0.012, 0.011, 0.016)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color(0.42, 0.46, 0.62)
-	e.ambient_light_energy = 0.42
+	e.ambient_light_color = Color(0.62, 0.62, 0.72)
+	e.ambient_light_energy = 0.62
 	e.tonemap_mode = Environment.TONE_MAPPER_ACES
 	e.tonemap_exposure = 1.15
 	e.glow_enabled = true
-	e.glow_intensity = 0.7
+	e.glow_intensity = 0.45
 	e.glow_bloom = 0.04
 	e.glow_hdr_threshold = 1.1
 	e.fog_enabled = true
 	e.fog_light_color = Color(0.10, 0.085, 0.10)
-	e.fog_density = 0.012
+	e.fog_density = 0.006
 	e.adjustment_enabled = true
 	e.adjustment_contrast = 1.06
 	e.adjustment_saturation = 1.05
@@ -141,7 +151,7 @@ func _swiat() -> void:
 	var k := DirectionalLight3D.new()
 	k.rotation_degrees = Vector3(-58, 32, 0)
 	k.light_color = Color(0.62, 0.72, 1.0)
-	k.light_energy = 0.55
+	k.light_energy = 1.0
 	k.shadow_enabled = true
 	k.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	k.directional_shadow_max_distance = 34.0
@@ -243,7 +253,7 @@ func _ogien(p: Vector3, moc: float, misa: bool) -> void:
 		c.height = 0.6
 		_blok(Vector3.ONE, p + Vector3(0, -0.3, 0), m_zelazo, false, c)
 	var f := CPUParticles3D.new()
-	f.amount = 26 if misa else 16
+	f.amount = 44 if misa else 26
 	f.lifetime = 0.75
 	f.preprocess = 1.0
 	f.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
@@ -253,8 +263,8 @@ func _ogien(p: Vector3, moc: float, misa: bool) -> void:
 	f.gravity = Vector3(0, 1.6, 0)
 	f.initial_velocity_min = 0.6
 	f.initial_velocity_max = 1.3
-	f.scale_amount_min = 0.35 * moc
-	f.scale_amount_max = 0.75 * moc
+	f.scale_amount_min = 0.22 * moc
+	f.scale_amount_max = 0.55 * moc
 	var kr := Curve.new()
 	kr.add_point(Vector2(0, 0.6))
 	kr.add_point(Vector2(0.25, 1.0))
@@ -262,7 +272,7 @@ func _ogien(p: Vector3, moc: float, misa: bool) -> void:
 	f.scale_amount_curve = kr
 	var gr := Gradient.new()
 	gr.offsets = PackedFloat32Array([0.0, 0.35, 0.75, 1.0])
-	gr.colors = PackedColorArray([Color(1.0, 0.72, 0.3, 0.9), Color(1.0, 0.38, 0.08, 0.8), Color(0.65, 0.1, 0.02, 0.4), Color(0.1, 0.02, 0.0, 0.0)])
+	gr.colors = PackedColorArray([Color(1.0, 0.70, 0.28, 0.55), Color(1.0, 0.42, 0.10, 0.5), Color(0.75, 0.14, 0.03, 0.28), Color(0.15, 0.03, 0.0, 0.0)])
 	f.color_ramp = gr
 	var q := QuadMesh.new()
 	q.material = _mat_czastek(true)
@@ -270,7 +280,7 @@ func _ogien(p: Vector3, moc: float, misa: bool) -> void:
 	f.position = p
 	add_child(f)
 	var o := OmniLight3D.new()
-	o.position = p + Vector3(0, 0.55, 0.5 if p.z < -9 else 0.0)
+	o.position = p + Vector3(0, 1.25 if misa else 0.55, 0.5 if p.z < -9 else 0.0)
 	if absf(p.x) > 12:
 		o.position.x -= signf(p.x) * 0.5
 	o.light_color = Color(1.0, 0.52, 0.22)
@@ -397,8 +407,8 @@ func rozprysk(p: Vector3, kier: Vector3, ile: int, kolor: Color) -> void:
 	f.initial_velocity_min = 2.0
 	f.initial_velocity_max = 6.0
 	f.gravity = Vector3(0, -13, 0)
-	f.scale_amount_min = 0.06
-	f.scale_amount_max = 0.17
+	f.scale_amount_min = 0.07
+	f.scale_amount_max = 0.20
 	f.color = kolor
 	var q := QuadMesh.new()
 	q.material = m_krew
@@ -536,6 +546,7 @@ func _physics_process(dt: float) -> void:
 
 func _process(dt: float) -> void:
 	_kamera(1.0 - exp(-dt * 7.0))
+	swiatlo.global_position = gracz.global_position + Vector3(0.8, 3.6, 2.4)
 	var t := Time.get_ticks_msec() * 0.001
 	for o in ognie:
 		var f: float = o.get_meta("f")
@@ -547,14 +558,14 @@ func _process(dt: float) -> void:
 
 func _kamera(k: float) -> void:
 	var c := gracz.global_position
-	c.x = clampf(c.x, -7.5, 7.5)
-	c.z = clampf(c.z, -5.5, 5.5)
-	var cel := c + Vector3(0, 10.2, 9.6)
+	c.x = clampf(c.x, -8.5, 8.5)
+	c.z = clampf(c.z, -6.5, 6.5)
+	var cel := c + Vector3(0, 7.9, 7.0)
 	if k >= 1.0:
 		kamera.global_position = cel
 	else:
 		kamera.global_position = kamera.global_position.lerp(cel, k)
-	kamera.look_at(kamera.global_position + Vector3(0, -9.3, -9.6))
+	kamera.look_at(kamera.global_position + Vector3(0, -7.0, -7.0))
 	wstrzas = maxf(0.0, wstrzas - get_process_delta_time() * 2.6)
 	kamera.h_offset = randf_range(-1, 1) * wstrzas * 0.14
 	kamera.v_offset = randf_range(-1, 1) * wstrzas * 0.14
