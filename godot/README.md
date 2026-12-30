@@ -13,3 +13,4 @@ Wersja aplikacji: `wersja.json`. Numer `kod` musi rosnąć razem z `version/code
 - Goblin: Anton 3D (CC BY 4.0), zmieniony. Wilk: iRahulRajput (CC BY 4.0), zmieniony
 - Muzyka strażników: „Colossal Boss Battle Theme”, Matthew Pablo, www.matthewpablo.com (CC BY 3.0)
 - Muzyka: Juhani Junkala, yd, congusbongus (CC0)
+
