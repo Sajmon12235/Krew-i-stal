@@ -33,6 +33,7 @@ var tryb := "wczyt"        # wczyt, tytul, gra
 var pauza := false
 var slow := 0.0
 var drg := 0.0
+var zblizenie := 1.0       # płynne przejście między View X1, X2, X3
 var fade := 0.0
 var fade_do := 1.0
 var bol := 0.0
@@ -111,12 +112,12 @@ func _ready() -> void:
 	add_child(las)
 	las.visible = false
 	_lobby_buduj()
-	hud = Hud.new()
-	hud.G = self
 	akt = Aktual.new()
 	add_child(akt)
 	ui = Menu.new()
 	ui.G = self
+	hud = Hud.new()
+	hud.G = self
 	var c2 := CanvasLayer.new()
 	c2.layer = 2
 	add_child(c2)
@@ -192,6 +193,10 @@ func _swiat() -> void:
 	smuga_n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	smuga_n.custom_aabb = AABB(Vector3(-500, -50, -500), Vector3(1000, 100, 1000))
 	add_child(smuga_n)
+
+
+func ui_st(n: String) -> StyleBoxTexture:
+	return ui._st(n)
 
 
 func jakosc() -> void:
@@ -1952,16 +1957,18 @@ func _kamera(dt: float) -> void:
 	var vs := get_viewport().get_visible_rect().size
 	var asp := vs.x / maxf(1, vs.y)
 	var far := clampf(7.4 / (tan(0.33) * asp), 17.5, 25)
+	zblizenie = lerpf(zblizenie, float(Dane.opcje.widok), minf(1, dt * 7))
+	far /= zblizenie
 	var la := 0.0 if P.st == "dead" else 0.6
 	var e := minf(1, dt * 6)
 	foc.x += (px + sin(P.a) * la - foc.x) * e
 	foc.z += (pz + cos(P.a) * la - foc.z) * e
 	drg = maxf(0, drg - dt * 2.2)
-	var sh := drg * drg * 0.55
+	var sh := drg * drg * 0.55 / zblizenie
 	var sx := sin(czas * 61) * sh
 	var sy := sin(czas * 73 + 1) * sh
-	var t := Vector3(foc.x + sx, 0.9 + sy, foc.z - sx)
-	var pit := 0.92
+	var t := Vector3(foc.x + sx, 0.9 + 0.08 * (zblizenie - 1) + sy, foc.z - sx)
+	var pit := 0.92 - 0.09 * (zblizenie - 1)
 	kam.look_at_from_position(t + Vector3(sin(PI / 4) * cos(pit), sin(pit), cos(PI / 4) * cos(pit)) * far, t)
 
 

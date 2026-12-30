@@ -17,6 +17,11 @@ var mapa_t := 0.0
 var duza := false
 var winieta: Texture2D
 var ik := {}
+var t_kolo: Texture2D = load("res://grafika/g_kolo.png")
+var t_kolo_cz: Texture2D = load("res://grafika/g_kolo_cz.png")
+var t_kolo_wc: Texture2D = load("res://grafika/g_kolo_wc.png")
+var st_z: StyleBoxTexture
+var st_g: StyleBoxTexture
 var lw := 0.0               # wcięcia ekranu (aparat, zaokrąglenia)
 var pw := 0.0
 
@@ -35,6 +40,8 @@ func _ready() -> void:
 	t.width = 256
 	t.height = 256
 	winieta = t
+	st_z = G.ui_st("zwykly")
+	st_g = G.ui_st("glowny")
 
 
 func nowy_poziom() -> void:
@@ -81,6 +88,10 @@ func _r_menu() -> Rect2:
 	return Rect2(size.x - pw - 138, 226, 56, 56)
 
 
+func _r_widok() -> Rect2:
+	return Rect2(size.x - pw - 338, 14, 120, 58)
+
+
 func _r_mapa() -> Rect2:
 	return Rect2(size.x / 2 - 220, size.y / 2 - 220, 440, 440) if duza else Rect2(size.x - pw - 206, 14, 192, 192)
 
@@ -102,6 +113,11 @@ func _input(e: InputEvent) -> void:
 			if _r_menu().grow(6).has_point(p):
 				if G.P.st != "dead":
 					G.ui.pokaz("menu")
+				return
+			if not duza and _r_widok().grow(8).has_point(p):
+				Dane.opcje.widok = int(Dane.opcje.widok) % 3 + 1
+				Dane.zapisz_opcje()
+				Snd.play("ui")
 				return
 			if _r_mapa().has_point(p):
 				duza = not duza
@@ -273,9 +289,12 @@ func _draw() -> void:
 	if Dane.opcje.kl:
 		pisz(Vector2(lw + 400, 42), "%d kl./s" % Engine.get_frames_per_second(), 17, Color("9fd36a"))
 	for q in [[_r_torba(), "bag", nowe or H.pts + H.tp > 0], [_r_menu(), "menu", false]]:
-		draw_rect(q[0], Color(0.1, 0.06, 0.05, 0.8))
-		draw_rect(q[0], Color("e0ab58") if q[2] else Color(0.5, 0.37, 0.22), false, 2)
+		draw_style_box(st_g if q[2] else st_z, q[0])
 		draw_texture_rect(ik[q[1]], (q[0] as Rect2).grow(-9), false, Color("f0dfb8"))
+	if not duza:
+		var rw := _r_widok()
+		draw_style_box(st_g if int(Dane.opcje.widok) > 1 else st_z, rw)
+		pisz(rw.position + Vector2(0, 37), "View X%d" % int(Dane.opcje.widok), 22, Color("ffe6b8"), HORIZONTAL_ALIGNMENT_CENTER, rw.size.x)
 	if P.st != "dead":
 		_przyciski(P, D, H)
 		var c := srodek if palec >= 0 else Vector2(lw + 150, size.y - 140)
@@ -285,8 +304,7 @@ func _draw() -> void:
 		draw_circle(c + galka * 56, 34, Color(0.7, 0.54, 0.36, 0.7 * al))
 	if G.ctx and P.st != "dead":
 		var r := _r_ctx()
-		draw_rect(r, Color(0.36, 0.06, 0.045, 0.92))
-		draw_rect(r, Color("d6a55c"), false, 2)
+		draw_style_box(st_g, r)
 		pisz(r.position + Vector2(0, 40), G.ctx.n, 24, Color("fff0d6"), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	if ban[2] < 3.6:
 		var a: float = minf(1, ban[2] * 4) * clampf((3.6 - ban[2]) * 1.4, 0, 1)
@@ -321,7 +339,7 @@ func _przyciski(P: Dictionary, D: Dictionary, H: Dictionary) -> void:
 		var c: float = P.cd.get(k, 0.0)
 		var m: float = 1.2 if k == "pot" else (1.0 if k == "block" else G.cd_max(k))
 		var slab: bool = H.pot < 1 if k == "pot" else (false if k == "block" else P.rage < G.koszt(k))
-		draw_circle(p, r, Color(0.44, 0.07, 0.05, 0.9) if dn else (Color(0.24, 0.05, 0.04, 0.82) if k == "light" else Color(0.11, 0.065, 0.055, 0.8)))
+draw_texture_rect(t_kolo_wc if dn else (t_kolo_cz if k == "light" else t_kolo), Rect2(p - Vector2.ONE * r * 1.1, Vector2.ONE * r * 2.2), false)
 		var rk := Rect2(p - Vector2.ONE * r * 0.56, Vector2.ONE * r * 1.12)
 		draw_texture_rect(ik[k], rk, false, Color(0.55, 0.5, 0.45, 0.7) if slab else Color(1, 0.93, 0.8))
 		var f := 0.0
@@ -331,8 +349,7 @@ func _przyciski(P: Dictionary, D: Dictionary, H: Dictionary) -> void:
 		elif m > 0:
 			f = c / m
 		if f > 0.01:
-			draw_arc(p, r * 0.5, -PI / 2, -PI / 2 + TAU * minf(1, f), 40, Color(0, 0, 0, 0.62), r)
-		draw_arc(p, r, 0, TAU, 48, Color("e0ab58") if dn else Color(0.62, 0.44, 0.26, 0.95), 3, true)
+			draw_arc(p, r * 0.45, -PI / 2, -PI / 2 + TAU * minf(1, f), 40, Color(0, 0, 0, 0.62), r * 0.9)
 		if c > 0.95:
 			pisz(p + Vector2(-r, 10), "%d" % ceili(c), 28, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, r * 2)
 		if k == "pot":

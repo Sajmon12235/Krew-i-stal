@@ -42,15 +42,46 @@ func _pud(tlo: Color, br: Color, g := 2, m := 14) -> StyleBoxFlat:
 	return s
 
 
+func _st(n: String, duzy := false) -> StyleBoxTexture: # kute żelazo z grafiki
+	var s := StyleBoxTexture.new()
+	s.texture = load("res://grafika/g_%s_%s.png" % ["duzy" if duzy else "maly", n])
+	var x := 52.0 if duzy else 18.0
+	var y := 40.0 if duzy else 18.0
+	s.texture_margin_left = x
+	s.texture_margin_right = x
+	s.texture_margin_top = y
+	s.texture_margin_bottom = y
+	s.content_margin_left = 40.0 if duzy else 18.0
+	s.content_margin_right = s.content_margin_left
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
+	return s
+
+
+func _duzy(t: String, f: Callable, glowny := false, w := 30) -> Button: # przyciski przy ognisku
+	var b := _prz(t, f, glowny, 84)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.clip_text = true
+	b.add_theme_font_override("font", Dane.czc_b)
+	b.add_theme_font_size_override("font_size", w)
+	b.add_theme_color_override("font_outline_color", Color(0.05, 0.02, 0.015, 0.95))
+	b.add_theme_constant_override("outline_size", 7)
+	b.add_theme_color_override("font_color", Color("ffe6b8") if glowny else Color("e8d3a6"))
+	for q in ["normal", "hover"]:
+		b.add_theme_stylebox_override(q, _st("glowny" if glowny else "zwykly", true))
+	b.add_theme_stylebox_override("pressed", _st("wcisniety", true))
+	return b
+
+
 func _motyw() -> Theme:
 	var t := Theme.new()
 	t.default_font = Dane.czc
 	t.default_font_size = 20
 	t.set_color("font_color", "Label", Color("d9cbb0"))
-	t.set_stylebox("normal", "Button", _pud(Color(0.15, 0.1, 0.075, 0.94), Color("6b4e2e")))
-	t.set_stylebox("hover", "Button", _pud(Color(0.2, 0.13, 0.09, 0.96), Color("a57a42")))
-	t.set_stylebox("pressed", "Button", _pud(Color(0.4, 0.07, 0.05, 0.96), Color("e0ab58")))
-	t.set_stylebox("disabled", "Button", _pud(Color(0.09, 0.07, 0.06, 0.8), Color("3b2e22")))
+	t.set_stylebox("normal", "Button", _st("zwykly"))
+	t.set_stylebox("hover", "Button", _st("zwykly"))
+	t.set_stylebox("pressed", "Button", _st("wcisniety"))
+	t.set_stylebox("disabled", "Button", _st("slaby"))
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	t.set_color("font_color", "Button", Color("f0dfb8"))
 	t.set_color("font_hover_color", "Button", Color("fff0d0"))
@@ -98,8 +129,8 @@ func _prz(t: String, f: Callable, glowny := false, wys := 56) -> Button:
 	b.custom_minimum_size = Vector2(0, wys)
 	b.focus_mode = Control.FOCUS_NONE
 	if glowny:
-		b.add_theme_stylebox_override("normal", _pud(Color(0.52, 0.09, 0.06, 0.96), Color("d08a4a")))
-		b.add_theme_stylebox_override("hover", _pud(Color(0.62, 0.12, 0.08, 0.96), Color("f0b76a")))
+		b.add_theme_stylebox_override("normal", _st("glowny"))
+		b.add_theme_stylebox_override("hover", _st("glowny"))
 	b.pressed.connect(func():
 		Snd.play("ui")
 		f.call())
@@ -228,12 +259,12 @@ func _odstep() -> Control:
 
 
 func _tytul() -> void:
-	var v := _lewa(440)
+	var v := _lewa(minf(660, get_viewport_rect().size.x * 0.52))
 	var l := TextureRect.new()
 	l.texture = load("res://grafika/logo.png")
 	l.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	l.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-	l.custom_minimum_size = Vector2(440, 146)
+	l.custom_minimum_size = Vector2(v.size.x, v.size.x * 0.33)
 	v.add_child(l)
 	v.add_child(_odstep())
 	var naj = null
@@ -242,33 +273,35 @@ func _tytul() -> void:
 		if h and (naj == null or h.get("kiedy", 0) > naj.get("kiedy", 0)):
 			naj = h
 	if naj:
-		v.add_child(_prz("Kontynuuj: %s, poziom %d" % [Dane.D.HEROES[naj.cls].n, naj.lvl], func(): G.zacznij(naj), true))
-	v.add_child(_prz("Nowa gra", func():
+		v.add_child(_duzy("Kontynuuj: %s, poziom %d" % [Dane.D.HEROES[naj.cls].n, naj.lvl], func(): G.zacznij(naj), true, 27))
+	var rz := [["Nowa gra", func():
 		G.lob_wyb = Dane.opcje.bohater
-		pokaz("wybor"), naj == null))
+		pokaz("wybor"), naj == null]]
 	if naj:
-		v.add_child(_prz("Zapisane gry", func(): pokaz("zapisy")))
-	v.add_child(_prz("Opcje", func():
+		rz.append(["Zapisane gry", func(): pokaz("zapisy"), false])
+	_rzad(v, rz, 28)
+	var nw: bool = G.akt.stan in ["jest", "gotowe"]
+	_rzad(v, [["Opcje", func():
 		z_ekranu = "tytul"
-		pokaz("opcje")))
-	var h := _hb()
+		pokaz("opcje"), false], ["Nowa wersja!" if nw else "Aktualizacja", func():
+		pokaz("aktual")
+		if not G.akt.stan in ["jest", "gotowe"]:
+			G.akt.sprawdz(), nw]], 28)
+	_rzad(v, [["Autorzy", func(): pokaz("autorzy"), false], ["Wyjdź z gry", func(): get_tree().quit(), false]], 28)
+
+
+func _rzad(v: VBoxContainer, l: Array, w: int) -> void:
+	var h := _hb(12)
 	v.add_child(h)
-	for q in [["Nowa wersja!" if G.akt.stan in ["jest", "gotowe"] else "Aktualizacja", func():
-			z_ekranu = "tytul"
-			pokaz("aktual")
-			if not G.akt.stan in ["jest", "gotowe"]:
-				G.akt.sprawdz()], ["Autorzy", func(): pokaz("autorzy")], ["Wyjdź z gry", func(): get_tree().quit()]]:
-		var b := _prz(q[0], q[1], false, 46)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", 17)
-		h.add_child(b)
+	for q in l:
+		h.add_child(_duzy(q[0], q[1], q[2], w))
 
 
 func _wybor() -> void:
 	var k: String = G.lob_wyb
 	var c: Dictionary = Dane.D.HEROES[k]
 	var s := get_viewport_rect().size
-	var v := _lewa(400)
+	var v := _lewa(450)
 	v.add_child(_odstep())
 	v.add_child(_nap(c.n, 38, Color("f0d9a8")))
 	v.add_child(_nap(c.sub, 19, Color("b9a98c")))
@@ -291,14 +324,14 @@ func _wybor() -> void:
 	v.add_child(_nap(c.intro, 17, Color("cbbd9f")))
 	var st = Rzeczy.wczytaj(k)
 	if st:
-		v.add_child(_prz("Kontynuuj, poziom %d" % st.lvl, func(): G.zacznij(st), true))
-	v.add_child(_prz("Zacznij grę" if not potw else "Usunąć stary zapis i zacząć?", func():
+		v.add_child(_duzy("Kontynuuj, poziom %d" % st.lvl, func(): G.zacznij(st), true, 26))
+	v.add_child(_duzy("Zacznij grę" if not potw else "Usunąć stary zapis?", func():
 		if st and not potw:
 			potw = true
 			rysuj()
 			return
-		G.zacznij(Rzeczy.nowy(k)), st == null))
-	v.add_child(_prz("Wróć do ogniska", wstecz, false, 48))
+		G.zacznij(Rzeczy.nowy(k)), st == null, 26))
+	v.add_child(_duzy("Wróć do ogniska", wstecz, false, 26))
 	for q in [["‹", -1, 0.48], ["›", 1, 0.94]]:
 		var b := _prz(q[0], func():
 			potw = false
