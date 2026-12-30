@@ -378,7 +378,7 @@ func wejdz(loc) -> void:
 	P.hp = D.hp
 	P.sh = D.blk
 	H.loc = loc
-	_kolory(L.th, bool(loc))
+	_kolory(L.th, loc != null)
 	fx.plomienie(L.torches, Dane.kol(L.th.torch))
 	_rzeczy_na_ziemi()
 	if loc:
