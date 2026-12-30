@@ -415,6 +415,7 @@ func _buduj() -> void:
 			if h == LO:
 				var kk := _barwa(10, 0.55)
 				_quad(b, gora, Vector3.UP, [kk, kk, kk, kk], 0.9, 3)
+				_el("%s%d" % ["sk_g" if cave else "sc_g", randi() % 3], X + 1, h, Z + 1, (randi() % 4) * PI / 2)
 				if randf() < 0.3:
 					_el("glaz", X + randf_range(0.4, 1.6), h, Z + randf_range(0.4, 1.6), randf() * 3.0)
 			else:

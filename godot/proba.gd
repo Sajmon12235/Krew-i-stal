@@ -70,6 +70,26 @@ func ubij(ile: int, limit: int) -> int: # prosty gracz: idzie do wroga i bije
 	return G.H.kills - k0
 
 
+func _portrety() -> void: # wrogowie z bliska, po czterech
+	var stare: Array = G.foes
+	var nr := 0
+	for q in [["skel", "arch", "tarc", "ghoul"], ["cult", "nekro", "widmo", "brute"], ["rozd", "czart", "golem", "pan"], ["oko", "ogar", "pajak", "king"]]:
+		G.foes = []
+		for i in 4:
+			var d := (i - 1.5) * 1.75
+			var e: Wrog = G.stworz(q[i], G.px + d * 0.7071 - 1.0, G.pz - d * 0.7071 - 1.0, 1)
+			e.a = PI / 4
+			e.stun = 9.0
+		await kl(6)
+		get_tree().paused = true
+		await zrzut("04_wrogowie%d" % nr)
+		get_tree().paused = false
+		for e in G.foes:
+			e.queue_free()
+		nr += 1
+	G.foes = stare
+
+
 func _start() -> void:
 	DirAccess.make_dir_recursive_absolute("res://wyniki")
 	w["karta"] = RenderingServer.get_video_adapter_name()
@@ -115,6 +135,7 @@ func _start() -> void:
 		await kl(45)
 		sprawdz(int(Dane.opcje.widok) == z and absf(G.zblizenie - z) < 0.1, "widok x%d: %s" % [z, G.zblizenie])
 		await zrzut("04_widok_x%d" % z)
+	await _portrety()
 	Dane.opcje.widok = 1
 	G.ster = Vector2(-0.7, -0.7)
 	await kl(30)
