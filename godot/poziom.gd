@@ -408,9 +408,9 @@ func _buduj() -> void:
 				if cave:
 					_el(("sk_hi%d" if h > 2 else "sk_lo%d") % (randi() % 4), mx, 0, mz, ry)
 				elif h > 2:
-					_el("sc_pil" if (x * 3 + y * 5) % 4 == 0 else "sc_hi", mx, 0, mz, ry)
+					_el("sc_pil%d" % (randi() % 2) if (x * 3 + y * 5) % 4 == 0 else "sc_hi%d" % (randi() % 4), mx, 0, mz, ry)
 				else:
-					_el("sc_lo", mx, 0, mz, ry)
+					_el("sc_lo%d" % (randi() % 3), mx, 0, mz, ry)
 			var gora := [Vector3(X, h, Z + C), Vector3(X + C, h, Z + C), Vector3(X + C, h, Z), Vector3(X, h, Z)]
 			if h == LO:
 				var kk := _barwa(10, 0.55)
@@ -433,7 +433,7 @@ func _buduj() -> void:
 				var tz: float = (y + 0.5 + q[1] * 0.5) * C
 				var ry := PI / 2 if q[0] else 0.0
 				if _daleko(tx, tz, 8.5):
-					_el("pochodnia", tx + q[0] * 0.28, 0, tz + q[1] * 0.28, ry)
+					_el("j_swiatlo%d" % (randi() % 2) if cave else "pochodnia", tx + q[0] * 0.28, 0, tz + q[1] * 0.28, ry)
 				elif cave:
 					continue
 				elif th.get("cells", 0) and randf() < 0.2:
@@ -484,7 +484,7 @@ func _schody() -> void:
 
 
 func _filar(x: int, y: int, zl := false) -> void:
-	var o := "o_" if th.get("otch", 0) else "f_"
+	var o := "o_" if th.get("otch", 0) else ("j_" if th.get("cave", 0) else "f_")
 	_el(o + ("zlamany%d" % (randi() % 3) if zl else "filar%d" % (randi() % 2)), (x + 0.5) * C, 0, (y + 0.5) * C)
 
 
@@ -493,7 +493,7 @@ func _swiece(x: float, z: float) -> void:
 		_el("krysztal%d" % (randi() % 3), x, 0, z, randf() * TAU, 0.5)
 		torches.append({"x": x, "y": 0.5, "z": z, "s": randf() * 9.0, "p": 0.4, "cd": 1, "r": 4.5})
 	else:
-		_el("swiece%d" % (randi() % 3), x, 0, z)
+		_el("j_swiece%d" % (randi() % 2) if th.get("cave", 0) else "swiece%d" % (randi() % 3), x, 0, z)
 
 
 func _urzadz(r: Dictionary) -> void:
@@ -507,7 +507,7 @@ func _urzadz(r: Dictionary) -> void:
 			_filar(p[0], p[1])
 		for p in [[r.cx, r.y + 1], [r.x + 1, r.cy], [r.cx, r.y + r.h - 2], [r.x + r.w - 2, r.cy]]:
 			if randf() < 0.8 or r.w > 13:
-				_el("misa", (p[0] + 0.5) * C, 0, (p[1] + 0.5) * C)
+				_el("j_misa" if th.get("cave", 0) else "misa", (p[0] + 0.5) * C, 0, (p[1] + 0.5) * C)
 		if th.boss == "king":
 			_el("tron", srx, 0, (r.y + 0.5) * C)
 		portal = {"x": srx, "z": srz, "on": false, "t": 0.0}
@@ -536,12 +536,12 @@ func _urzadz(r: Dictionary) -> void:
 		var x := randi_range(r.x + 1, r.x + r.w - 2)
 		var y := randi_range(r.y + 1, r.y + r.h - 2)
 		if r.type != "start" and okk.call(x, y) and okk.call(x + 1, y) and okk.call(x, y + 1):
-			_el(("o_grob%d" if th.get("otch", 0) else "f_grob%d") % (randi() % 2), (x + 0.5) * C, 0, (y + 0.5) * C, 0.0 if randf() < 0.5 else PI / 2)
+			_el(("o_grob%d" if th.get("otch", 0) else ("j_grob%d" if th.get("cave", 0) else "f_grob%d")) % (randi() % 2), (x + 0.5) * C, 0, (y + 0.5) * C, 0.0 if randf() < 0.5 else PI / 2)
 	var sr := Vector2(srx, srz)
 	if r.type != "start" and randf() < 0.4:
 		var p := wolne(r)
 		if p.distance_to(sr) > 4:
-			_el("misa", p.x, 0, p.y)
+			_el("j_misa" if th.get("cave", 0) else "misa", p.x, 0, p.y)
 	if randf() < 0.5:
 		var p := wolne(r)
 		_swiece(p.x, p.y)
@@ -649,6 +649,7 @@ static func wczytaj_las() -> Poziom:
 		n.bb = bb
 		p.add_child(n)
 		p.kaw.append([n, float(c.x), float(c.z), maxf(float(c.r), 14.2)])
+	p._rosliny(q, mat)
 	for r in p.baza_props:
 		if r.sol:
 			var i := fr(r.z) * p.gn + fr(r.x)
@@ -658,6 +659,36 @@ static func wczytaj_las() -> Poziom:
 					break
 	p.reach = p.bfs(p.start.cx, p.start.cy)
 	return p
+
+
+func _rosliny(q, mat: ShaderMaterial) -> void: # drzewa, krzewy, głazy i trawa: wspólne siatki, tysiące egzemplarzy
+	var im := Image.new()
+	im.load_webp_from_buffer(q.daj(q.h.lis))
+	im.convert(Image.FORMAT_RGBA8)
+	im.generate_mipmaps()
+	mat.set_shader_parameter("u_lis", ImageTexture.create_from_image(im))
+	var sm := {}
+	for k: String in q.h.ros:
+		sm[k] = Dane.siatka(q, q.h.ros[k], 0)
+	var slabo: bool = Dane.opcje.graf == "niska"
+	for r in q.h.roz:
+		var k: String = r[1]
+		var niskie: bool = k.begins_with("tuft") or k.begins_with("fern")
+		var m := MultiMesh.new()
+		m.transform_format = MultiMesh.TRANSFORM_3D
+		m.use_colors = true
+		m.mesh = sm[k]
+		m.instance_count = int(r[2])
+		m.buffer = q.daj(r[3]).to_float32_array()
+		if slabo and niskie:
+			m.visible_instance_count = ceili(int(r[2]) * 0.5)
+		var n := MultiMeshInstance3D.new()
+		n.multimesh = m
+		n.material_override = mat
+		if niskie or (slabo and k.begins_with("bush")):
+			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(n)
+		kaw.append([n, (int(r[0]) % 10 + 0.5) * 20.0, (int(r[0]) / 10 + 0.5) * 20.0, 12.5])
 
 
 class Kawalek:

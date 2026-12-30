@@ -46,17 +46,18 @@ void fragment() {
 	}
 	vec3 alb = vC, dod = vec3(0.0);
 	float ro = vM.x, me = vM.y, ao = 1.0;
-	if (vT > 0.5 && vT < 5.5) {
-		float ly = min(vT, 4.0) - 1.0;
-		float sc = ly < 0.5 ? 0.16 : (ly < 1.5 ? 0.24 : (ly < 2.5 ? 0.3 : 0.8));
+	if (faktura(vT)) {
+		float ly = warstwa(vT);
+		float sc = skala_w(ly);
 		vec3 an = abs(cross(dFdx(vL), dFdy(vL))), T, B;
 		vec2 uv;
 		if (an.y > an.x && an.y > an.z) { uv = vL.xz; T = vec3(1, 0, 0); B = vec3(0, 0, 1); }
 		else if (an.x > an.z) { uv = vL.zy; T = vec3(0, 0, 1); B = vec3(0, 1, 0); }
 		else { uv = vL.xy; T = vec3(1, 0, 0); B = vec3(0, 1, 0); }
+		if (vT > 16.5) { uv = uv.yx; vec3 z = T; T = B; B = z; }
 		vec4 t = texture(u_tex, vec3(uv * sc, ly));
 		vec2 g = t.xy * 2.0 - 1.0;
-		N = normalize(N + (T * g.x + B * g.y) * (ly > 2.5 ? 0.5 : 1.3));
+		N = normalize(N + (T * g.x + B * g.y) * moc_w(ly));
 		ao = mix(1.0, t.w, 0.85);
 		alb *= mix(0.4, 1.5, t.z);
 	} else if (vT > 6.5 && vT < 7.5) {

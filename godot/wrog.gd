@@ -905,4 +905,4 @@ func poza(dt: float) -> void:
 
 
 func glowa(bn: int, p: Vector3) -> Vector3: # punkt związany z kością, w świecie
-	return fig.transform * (fig.kosc(bn) * p)
+	return fig.transform * fig.punkt(bn, p)

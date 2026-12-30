@@ -51,6 +51,8 @@ class Fig:
 	var siatki: Array[ArrayMesh] = []
 	var mat: ShaderMaterial
 	var gr: AABB
+	var bind := PackedVector3Array()   # ustawienie kości w spoczynku (nowe modele)
+	var kula = null                    # świecący koniec kostura
 
 
 func _ready() -> void:
@@ -117,7 +119,15 @@ func podstawa() -> void: # tekstury wspólne, elementy lochów i przedmioty
 func _tablica(p: Paczka, l: Array) -> Texture2DArray:
 	var a: Array[Image] = []
 	for o in l:
-		var im := Image.create_from_data(512, 512, false, Image.FORMAT_RGBA8, p.daj(o))
+		var im: Image
+		if int(o[1]) == 1048576:
+			im = Image.create_from_data(512, 512, false, Image.FORMAT_RGBA8, p.daj(o))
+		else:
+			im = Image.new()
+			im.load_webp_from_buffer(p.daj(o))
+			im.convert(Image.FORMAT_RGBA8)
+			if opcje.graf == "niska":
+				im.resize(512, 512, Image.INTERPOLATE_BILINEAR)
 		im.generate_mipmaps()
 		a.append(im)
 	var t := Texture2DArray.new()
@@ -200,6 +210,9 @@ func figura(k: String) -> Fig:
 		f.mat = figura("wilk").mat
 	else:
 		f.mat = mat_kosci
+	if p.h.has("bind"):
+		f.bind = p.daj(p.h.bind).to_vector3_array()
+	f.kula = p.h.get("kula")
 	f.gr = AABB(Vector3(-3, -1, -3), Vector3(6, 7, 6))
 	fig[k] = f
 	return f

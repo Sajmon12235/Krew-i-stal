@@ -67,3 +67,13 @@ vec3 mgla(vec3 c, vec3 P, float stat) {
 	c = mix(c, g_fog, smoothstep(g_fogr.x, g_fogr.y, dd));
 	return c * mix(1.0, 0.55, stat * smoothstep(3.0, 11.0, dd) * step(g_fogr.x, 9.0));
 }
+
+// ---------- faktury ----------
+// 1-5 kamień i skóra bohaterów, 10 kość, 11 tkanina, 12 metal, 13 drewno, 14 skóra stworów, 17 drewno w poprzek
+bool faktura(float t) { return (t > 0.5 && t < 5.5) || (t > 9.5 && t < 14.5) || t > 16.5; }
+float warstwa(float t) { return t > 9.5 ? (t > 16.5 ? 7.0 : t - 6.0) : min(t, 4.0) - 1.0; }
+float skala_w(float ly) {
+	if (ly < 3.5) { return ly < 0.5 ? 0.16 : (ly < 1.5 ? 0.24 : (ly < 2.5 ? 0.3 : 0.8)); }
+	return ly < 4.5 ? 1.3 : (ly < 5.5 ? 1.5 : (ly < 6.5 ? 1.0 : (ly < 7.5 ? 0.7 : 1.15)));
+}
+float moc_w(float ly) { return ly < 2.5 ? 1.3 : (ly < 3.5 ? 0.6 : (ly < 5.5 ? 0.9 : 1.1)); }

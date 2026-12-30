@@ -7,6 +7,7 @@ uniform sampler2DArray u_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray u_gr : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D u_map : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D u_nmap : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D u_lis : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform bool loch = false;
 
 varying vec3 vP;
@@ -32,7 +33,8 @@ void vertex() {
 	} else {
 		float w = 1.0 - a;
 		if (w > 0.003) {
-			VERTEX.xz += w * vec2(sin(g_czas * 1.25 + VERTEX.x * 0.35 + VERTEX.z * 0.2) * 0.22 + sin(g_czas * 2.9 + VERTEX.x) * 0.05, cos(g_czas * 1.05 + VERTEX.z * 0.3) * 0.16);
+			vec2 o = VERTEX.xz + MODEL_MATRIX[3].xz;
+			VERTEX.xz += w * vec2(sin(g_czas * 1.25 + o.x * 0.35 + o.y * 0.2) * 0.22 + sin(g_czas * 2.9 + o.x) * 0.05, cos(g_czas * 1.05 + o.y * 0.3) * 0.16);
 		}
 	}
 	vP = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -57,23 +59,33 @@ void fragment() {
 	vec3 N0 = N;
 	vec3 alb = vC;
 	float ro = vM.x, me = vM.y, ao = 1.0, lava = 0.0;
-	if (vT > 0.5 && vT < 5.5) {
-		float ly = min(vT, 4.0) - 1.0;
-		float sc = ly < 0.5 ? 0.16 : (ly < 1.5 ? 0.24 : (ly < 2.5 ? 0.3 : 0.8));
+	if (faktura(vT)) {
+		float ly = warstwa(vT);
+		float sc = skala_w(ly);
 		vec3 an = abs(N), T, B;
 		vec2 uv;
 		if (an.y > an.x && an.y > an.z) { uv = vP.xz; T = vec3(1, 0, 0); B = vec3(0, 0, 1); }
 		else if (an.x > an.z) { uv = vP.zy; T = vec3(0, 0, 1); B = vec3(0, 1, 0); }
 		else { uv = vP.xy; T = vec3(1, 0, 0); B = vec3(0, 1, 0); }
+		if (vT > 16.5) { uv = uv.yx; vec3 z = T; T = B; B = z; }
 		vec4 t = texture(u_tex, vec3(uv * sc, ly));
 		float big = texture(u_tex, vec3(uv * 0.031, 2.0)).z;
 		vec2 g = t.xy * 2.0 - 1.0;
-		N = normalize(N + (T * g.x + B * g.y) * (ly > 2.5 ? 0.5 : 1.3));
+		N = normalize(N + (T * g.x + B * g.y) * moc_w(ly));
 		ao = mix(1.0, t.w, 0.85);
 		alb *= mix(0.4, 1.5, t.z);
-		alb *= mix(0.3, 1.25, smoothstep(0.25, 0.75, big)) * mix(0.72, 1.2, texture(u_tex, vec3(uv * 0.55, 2.0)).z);
-		ro = clamp(ro - smoothstep(0.5, 0.75, big) * 0.38, 0.12, 1.0);
+		if (ly < 2.5) {
+			alb *= mix(0.3, 1.25, smoothstep(0.25, 0.75, big)) * mix(0.72, 1.2, texture(u_tex, vec3(uv * 0.55, 2.0)).z);
+			ro = clamp(ro - smoothstep(0.5, 0.75, big) * 0.38, 0.12, 1.0);
+		} else {
+			alb *= mix(0.62, 1.15, smoothstep(0.25, 0.75, big));
+		}
 		if (ly < 0.5) { lava = smoothstep(0.42, 0.12, t.w) * smoothstep(0.5, 0.62, big); }
+	} else if (vT > 14.5) { // igły, liście i paprocie z atlasu
+		vec4 q = texture(u_lis, UV);
+		if (q.a < 0.4) { discard; }
+		alb = pow(q.rgb, vec3(2.2)) * vC * 1.15;
+		alb *= mix(0.6, 1.3, smoothstep(0.25, 0.75, texture(u_tex, vec3(vP.xz * 0.05, 2.0)).z));
 	} else if (vT > 7.5) { // ziemia: trawa, droga, ściółka, bruk
 		vec2 u = vP.xz * 0.27;
 		float h;
@@ -102,6 +114,9 @@ void fragment() {
 			vec2 g = vec2(hx * r.z - hy * p.z, hy * p.x - hx * r.x) / dt * 0.05;
 			N = normalize(vec3(-clamp(g, vec2(-1.2), vec2(1.2)), 1.0).xzy);
 		}
+		vec4 e = texture(u_tex, vec3(vP.xz * 0.9, 2.0)); // drobny rysunek z bliska
+		N = normalize(N + vec3(e.x * 2.0 - 1.0, 0.0, e.y * 2.0 - 1.0) * 0.7);
+		alb *= mix(0.72, 1.28, e.z);
 	} else if (vT > 6.5) { // liście i kora
 		vec2 u = vP.xz + vP.y * vec2(0.37, 0.61);
 		vec4 t = texture(u_tex, vec3(u * 1.35, 2.0));

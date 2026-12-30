@@ -111,6 +111,17 @@ func kosc(b: int) -> Transform3D:
 	return Transform3D(poza[i], poza[i + 1], poza[i + 2], poza[i + 3])
 
 
+func punkt(b: int, p: Vector3) -> Vector3: # punkt w układzie kości -> układ postaci
+	return kosc(b) * (_bind(b) * p)
+
+
+func _bind(b: int) -> Transform3D:
+	if f.bind.is_empty():
+		return Transform3D.IDENTITY
+	var i := b * 4
+	return Transform3D(f.bind[i], f.bind[i + 1], f.bind[i + 2], f.bind[i + 3])
+
+
 func rozsyp(dx: float, dz: float, s: float) -> void: # kierunek w świecie
 	lot_baza = poza.duplicate()
 	lot.clear()
@@ -128,7 +139,9 @@ func lec(dt: float) -> void:
 		v.y -= 14.0 * dt
 		p += v * dt
 		l[2] += l[3] * dt
-		var o := lot_baza[b * 4 + 3]
+		var piv := _bind(b).origin
+		var bz := Basis(lot_baza[b * 4], lot_baza[b * 4 + 1], lot_baza[b * 4 + 2])
+		var o := lot_baza[b * 4 + 3] + bz * piv
 		if o.y * sk + p.y < 0.12 and v.y < 0:
 			v *= Vector3(0.6, -0.35, 0.6)
 			l[3] *= 0.5
@@ -136,5 +149,5 @@ func lec(dt: float) -> void:
 		l[0] = p
 		l[1] = v
 		var obr := Basis.from_euler(Vector3(l[2], l[2] * 0.6, 0))
-		var bz := Basis(lot_baza[b * 4], lot_baza[b * 4 + 1], lot_baza[b * 4 + 2]) * obr
-		RenderingServer.skeleton_bone_set_transform(skel, b, Transform3D(bz, o + inw * p / sk))
+		bz = bz * obr
+		RenderingServer.skeleton_bone_set_transform(skel, b, Transform3D(bz, o - bz * piv + inw * p / sk))

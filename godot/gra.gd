@@ -2213,13 +2213,13 @@ func _ozdoby(e: Wrog, dt: float) -> void: # oczy, kule, promienie, błyski elit,
 			pass
 		fx.spr(p + Vector3(sin(e.a), 0, cos(e.a)) * 0.85 * e.fsc + Vector3(0, 1.12 * e.fsc, 0), 0.1, 0.05, 0, 0, q[0], q[1], q[2], 0.35, 0, 1)
 	if e.k == "cult":
-		var o := e.glowa(4, Vector3(0, 0.76, 0))
+		var o := e.glowa(4, Vector3(0, float(e.fig.f.kula[2]) if e.fig.f.kula else 0.76, 0))
 		var q := 1.6 if at_ else 0.8
 		fx.spr(o, 0.4 * q, 0.4 * q, 0, 0, 2.2, 0.5, 0.1, 0.8, 0, 1)
 		if at_:
 			swiatlo(o, 5, Color(4, 1, 0.2), 1)
 	if e.orb:
-		var o := e.glowa(int(e.orb[0]), Vector3(e.orb[1], e.orb[2], e.orb[3]))
+		var o := e.glowa(int(e.orb[0]), Vector3(e.orb[1], float(e.fig.f.kula[2]) if e.fig.f.kula else float(e.orb[2]), e.orb[3]))
 		var c := Dane.kol(e.orb[4])
 		var q := 1.6 if at_ else 0.8
 		fx.spr(o, 0.4 * q * e.sc, 0.4 * q * e.sc, 0, 0, c.r, c.g, c.b, 0.75, 0, 1)
