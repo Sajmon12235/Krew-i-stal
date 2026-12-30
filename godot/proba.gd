@@ -77,7 +77,7 @@ func _portrety() -> void: # wrogowie z bliska, po czterech
 		G.foes = []
 		for i in 4:
 			var d := (i - 1.5) * 1.75
-			var e: Wrog = G.stworz(q[i], G.px + d * 0.7071 - 1.0, G.pz - d * 0.7071 - 1.0, 1)
+			var e: Wrog = G.stworz(q[i], G.px + d * 0.7071 + 1.3, G.pz - d * 0.7071 + 1.3, 1)
 			e.a = PI / 4
 			e.stun = 9.0
 		await kl(6)
@@ -85,7 +85,7 @@ func _portrety() -> void: # wrogowie z bliska, po czterech
 		await zrzut("04_wrogowie%d" % nr)
 		get_tree().paused = false
 		for e in G.foes:
-			e.queue_free()
+			e.fig.queue_free()
 		nr += 1
 	G.foes = stare
 
@@ -145,6 +145,13 @@ func _start() -> void:
 	var n := await ubij(3, 500)
 	sprawdz(n >= 3, "las: zabici %d" % n)
 	await zrzut("06_las_walka")
+	for q in [[29, 30], [22, 28], [41, 21]]:
+		var v: Vector2 = G.L.near(q[0] * 2.0, q[1] * 2.0)
+		G.px = v.x
+		G.pz = v.y
+		G.foc = Vector3(G.px, 0, G.pz)
+		await kl(8)
+		await zrzut("06_las_%d" % q[0])
 	for q in [["pod", "07_brama_pod"], ["loch", "08_zamek"], ["otch", "09_otchlan_brama"]]:
 		for g in G.L.gates:
 			if g.id == q[0]:
