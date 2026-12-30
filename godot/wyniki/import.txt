@@ -24,7 +24,7 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  84% ] [90m[1mupdate_scripts_classes[22m | Wrog[39m[0m
 [92m[ DONE ][39m [1mupdate_scripts_classes[22m
 [0m
-[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (219 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (230 steps)[39m[0m
 [   0% ] [90m[1m_update_scan_actions[22m | arrow0.mp3[39m[0m
 [   0% ] [90m[1m_update_scan_actions[22m | boom0.mp3[39m[0m
 [   0% ] [90m[1m_update_scan_actions[22m | boom1.mp3[39m[0m
@@ -34,219 +34,230 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [   2% ] [90m[1m_update_scan_actions[22m | break2.mp3[39m[0m
 [   3% ] [90m[1m_update_scan_actions[22m | break3.mp3[39m[0m
 [   3% ] [90m[1m_update_scan_actions[22m | break4.mp3[39m[0m
-[   4% ] [90m[1m_update_scan_actions[22m | chest0.mp3[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | chest0.mp3[39m[0m
 [   4% ] [90m[1m_update_scan_actions[22m | cialo0.mp3[39m[0m
-[   5% ] [90m[1m_update_scan_actions[22m | cialo1.mp3[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | cialo1.mp3[39m[0m
 [   5% ] [90m[1m_update_scan_actions[22m | cialo2.mp3[39m[0m
 [   5% ] [90m[1m_update_scan_actions[22m | cialo3.mp3[39m[0m
 [   6% ] [90m[1m_update_scan_actions[22m | clang0.mp3[39m[0m
 [   6% ] [90m[1m_update_scan_actions[22m | clang1.mp3[39m[0m
-[   7% ] [90m[1m_update_scan_actions[22m | clang2.mp3[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | clang2.mp3[39m[0m
 [   7% ] [90m[1m_update_scan_actions[22m | crit0.mp3[39m[0m
-[   8% ] [90m[1m_update_scan_actions[22m | crit1.mp3[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | crit1.mp3[39m[0m
 [   8% ] [90m[1m_update_scan_actions[22m | dash0.mp3[39m[0m
-[   9% ] [90m[1m_update_scan_actions[22m | die0.mp3[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | die0.mp3[39m[0m
 [   9% ] [90m[1m_update_scan_actions[22m | elf_critical_attack.mp3[39m[0m
-[  10% ] [90m[1m_update_scan_actions[22m | elf_death.mp3[39m[0m
-[  10% ] [90m[1m_update_scan_actions[22m | elf_heavy_attack.mp3[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | elf_death.mp3[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | elf_heavy_attack.mp3[39m[0m
 [  10% ] [90m[1m_update_scan_actions[22m | elf_hit.mp3[39m[0m
-[  11% ] [90m[1m_update_scan_actions[22m | elf_light_attack.mp3[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | elf_light_attack.mp3[39m[0m
 [  11% ] [90m[1m_update_scan_actions[22m | fire0.mp3[39m[0m
-[  12% ] [90m[1m_update_scan_actions[22m | gl_czart0.mp3[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | gl_czart0.mp3[39m[0m
 [  12% ] [90m[1m_update_scan_actions[22m | gl_golem0.mp3[39m[0m
-[  13% ] [90m[1m_update_scan_actions[22m | gl_krolp0.mp3[39m[0m
-[  13% ] [90m[1m_update_scan_actions[22m | gl_nekro0.mp3[39m[0m
-[  14% ] [90m[1m_update_scan_actions[22m | gl_oko0.mp3[39m[0m
-[  14% ] [90m[1m_update_scan_actions[22m | gl_pajak0.mp3[39m[0m
-[  15% ] [90m[1m_update_scan_actions[22m | gl_pan0.mp3[39m[0m
-[  15% ] [90m[1m_update_scan_actions[22m | gl_rozd0.mp3[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | gl_krolp0.mp3[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | gl_nekro0.mp3[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | gl_oko0.mp3[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | gl_pajak0.mp3[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | gl_pan0.mp3[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | gl_rozd0.mp3[39m[0m
 [  15% ] [90m[1m_update_scan_actions[22m | gl_widmo0.mp3[39m[0m
-[  16% ] [90m[1m_update_scan_actions[22m | goblin0.mp3[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | goblin0.mp3[39m[0m
 [  16% ] [90m[1m_update_scan_actions[22m | goblin1.mp3[39m[0m
-[  17% ] [90m[1m_update_scan_actions[22m | goblin2.mp3[39m[0m
-[  17% ] [90m[1m_update_scan_actions[22m | goblin3.mp3[39m[0m
-[  18% ] [90m[1m_update_scan_actions[22m | goblin_smierc0.mp3[39m[0m
-[  18% ] [90m[1m_update_scan_actions[22m | goblin_smierc1.mp3[39m[0m
-[  19% ] [90m[1m_update_scan_actions[22m | goblin_smierc2.mp3[39m[0m
-[  19% ] [90m[1m_update_scan_actions[22m | gold0.mp3[39m[0m
-[  20% ] [90m[1m_update_scan_actions[22m | gold1.mp3[39m[0m
-[  20% ] [90m[1m_update_scan_actions[22m | gold2.mp3[39m[0m
-[  20% ] [90m[1m_update_scan_actions[22m | gold3.mp3[39m[0m
-[  21% ] [90m[1m_update_scan_actions[22m | grunt_kamien0.mp3[39m[0m
-[  21% ] [90m[1m_update_scan_actions[22m | grunt_kamien1.mp3[39m[0m
-[  22% ] [90m[1m_update_scan_actions[22m | grunt_kamien2.mp3[39m[0m
-[  22% ] [90m[1m_update_scan_actions[22m | grunt_kamien3.mp3[39m[0m
-[  23% ] [90m[1m_update_scan_actions[22m | grunt_kamien4.mp3[39m[0m
-[  23% ] [90m[1m_update_scan_actions[22m | grunt_liscie0.mp3[39m[0m
-[  24% ] [90m[1m_update_scan_actions[22m | grunt_liscie1.mp3[39m[0m
-[  24% ] [90m[1m_update_scan_actions[22m | grunt_liscie2.mp3[39m[0m
-[  25% ] [90m[1m_update_scan_actions[22m | grunt_liscie3.mp3[39m[0m
-[  25% ] [90m[1m_update_scan_actions[22m | grunt_liscie4.mp3[39m[0m
-[  25% ] [90m[1m_update_scan_actions[22m | grunt_trawa0.mp3[39m[0m
-[  26% ] [90m[1m_update_scan_actions[22m | grunt_trawa1.mp3[39m[0m
-[  26% ] [90m[1m_update_scan_actions[22m | grunt_trawa2.mp3[39m[0m
-[  27% ] [90m[1m_update_scan_actions[22m | grunt_trawa3.mp3[39m[0m
-[  27% ] [90m[1m_update_scan_actions[22m | grunt_trawa4.mp3[39m[0m
-[  28% ] [90m[1m_update_scan_actions[22m | grunt_ziemia0.mp3[39m[0m
-[  28% ] [90m[1m_update_scan_actions[22m | grunt_ziemia1.mp3[39m[0m
-[  29% ] [90m[1m_update_scan_actions[22m | grunt_ziemia2.mp3[39m[0m
-[  29% ] [90m[1m_update_scan_actions[22m | grunt_ziemia3.mp3[39m[0m
-[  30% ] [90m[1m_update_scan_actions[22m | grunt_ziemia4.mp3[39m[0m
-[  30% ] [90m[1m_update_scan_actions[22m | grunt_zwir0.mp3[39m[0m
-[  30% ] [90m[1m_update_scan_actions[22m | grunt_zwir1.mp3[39m[0m
-[  31% ] [90m[1m_update_scan_actions[22m | grunt_zwir2.mp3[39m[0m
-[  31% ] [90m[1m_update_scan_actions[22m | grunt_zwir3.mp3[39m[0m
-[  32% ] [90m[1m_update_scan_actions[22m | grunt_zwir4.mp3[39m[0m
-[  32% ] [90m[1m_update_scan_actions[22m | holy0.mp3[39m[0m
-[  33% ] [90m[1m_update_scan_actions[22m | hurt0.mp3[39m[0m
-[  33% ] [90m[1m_update_scan_actions[22m | hurt1.mp3[39m[0m
-[  34% ] [90m[1m_update_scan_actions[22m | hurt2.mp3[39m[0m
-[  34% ] [90m[1m_update_scan_actions[22m | item0.mp3[39m[0m
-[  35% ] [90m[1m_update_scan_actions[22m | item1.mp3[39m[0m
-[  35% ] [90m[1m_update_scan_actions[22m | item2.mp3[39m[0m
-[  35% ] [90m[1m_update_scan_actions[22m | jaja0.mp3[39m[0m
-[  36% ] [90m[1m_update_scan_actions[22m | kill0.mp3[39m[0m
-[  36% ] [90m[1m_update_scan_actions[22m | kill1.mp3[39m[0m
-[  37% ] [90m[1m_update_scan_actions[22m | kosc0.mp3[39m[0m
-[  37% ] [90m[1m_update_scan_actions[22m | kosc1.mp3[39m[0m
-[  38% ] [90m[1m_update_scan_actions[22m | kosc2.mp3[39m[0m
-[  38% ] [90m[1m_update_scan_actions[22m | kosc3.mp3[39m[0m
-[  39% ] [90m[1m_update_scan_actions[22m | legend0.mp3[39m[0m
-[  39% ] [90m[1m_update_scan_actions[22m | lvl0.mp3[39m[0m
-[  40% ] [90m[1m_update_scan_actions[22m | miecz0.mp3[39m[0m
-[  40% ] [90m[1m_update_scan_actions[22m | miecz1.mp3[39m[0m
-[  40% ] [90m[1m_update_scan_actions[22m | miecz2.mp3[39m[0m
-[  41% ] [90m[1m_update_scan_actions[22m | muz_boss.ogg[39m[0m
-[  41% ] [90m[1m_update_scan_actions[22m | muz_jaskinie.ogg[39m[0m
-[  42% ] [90m[1m_update_scan_actions[22m | muz_las.ogg[39m[0m
-[  42% ] [90m[1m_update_scan_actions[22m | muz_lochy.ogg[39m[0m
-[  43% ] [90m[1m_update_scan_actions[22m | muz_walka.ogg[39m[0m
-[  43% ] [90m[1m_update_scan_actions[22m | no0.mp3[39m[0m
-[  44% ] [90m[1m_update_scan_actions[22m | patrz0.mp3[39m[0m
-[  44% ] [90m[1m_update_scan_actions[22m | pecznieje0.mp3[39m[0m
-[  45% ] [90m[1m_update_scan_actions[22m | pek0.mp3[39m[0m
-[  45% ] [90m[1m_update_scan_actions[22m | perfect0.mp3[39m[0m
-[  45% ] [90m[1m_update_scan_actions[22m | plwocina0.mp3[39m[0m
-[  46% ] [90m[1m_update_scan_actions[22m | portal0.mp3[39m[0m
-[  46% ] [90m[1m_update_scan_actions[22m | potion0.mp3[39m[0m
-[  47% ] [90m[1m_update_scan_actions[22m | promien0.mp3[39m[0m
-[  47% ] [90m[1m_update_scan_actions[22m | raise0.mp3[39m[0m
-[  48% ] [90m[1m_update_scan_actions[22m | roar0.mp3[39m[0m
-[  48% ] [90m[1m_update_scan_actions[22m | shrine0.mp3[39m[0m
-[  49% ] [90m[1m_update_scan_actions[22m | siec0.mp3[39m[0m
-[  49% ] [90m[1m_update_scan_actions[22m | skok0.mp3[39m[0m
-[  50% ] [90m[1m_update_scan_actions[22m | sm_brute0.mp3[39m[0m
-[  50% ] [90m[1m_update_scan_actions[22m | sm_brute1.mp3[39m[0m
-[  50% ] [90m[1m_update_scan_actions[22m | sm_cult0.mp3[39m[0m
-[  51% ] [90m[1m_update_scan_actions[22m | sm_cult1.mp3[39m[0m
-[  51% ] [90m[1m_update_scan_actions[22m | sm_cult2.mp3[39m[0m
-[  52% ] [90m[1m_update_scan_actions[22m | sm_czart0.mp3[39m[0m
-[  52% ] [90m[1m_update_scan_actions[22m | sm_czart1.mp3[39m[0m
-[  53% ] [90m[1m_update_scan_actions[22m | sm_ghoul0.mp3[39m[0m
-[  53% ] [90m[1m_update_scan_actions[22m | sm_ghoul1.mp3[39m[0m
-[  54% ] [90m[1m_update_scan_actions[22m | sm_ghoul2.mp3[39m[0m
-[  54% ] [90m[1m_update_scan_actions[22m | sm_golem0.mp3[39m[0m
-[  55% ] [90m[1m_update_scan_actions[22m | sm_golem1.mp3[39m[0m
-[  55% ] [90m[1m_update_scan_actions[22m | sm_king0.mp3[39m[0m
-[  55% ] [90m[1m_update_scan_actions[22m | sm_krolp0.mp3[39m[0m
-[  56% ] [90m[1m_update_scan_actions[22m | sm_nekro0.mp3[39m[0m
-[  56% ] [90m[1m_update_scan_actions[22m | sm_nekro1.mp3[39m[0m
-[  57% ] [90m[1m_update_scan_actions[22m | sm_ogar0.mp3[39m[0m
-[  57% ] [90m[1m_update_scan_actions[22m | sm_ogar1.mp3[39m[0m
-[  58% ] [90m[1m_update_scan_actions[22m | sm_oko0.mp3[39m[0m
-[  58% ] [90m[1m_update_scan_actions[22m | sm_oko1.mp3[39m[0m
-[  59% ] [90m[1m_update_scan_actions[22m | sm_pajak0.mp3[39m[0m
-[  59% ] [90m[1m_update_scan_actions[22m | sm_pajak1.mp3[39m[0m
-[  60% ] [90m[1m_update_scan_actions[22m | sm_pajak2.mp3[39m[0m
-[  60% ] [90m[1m_update_scan_actions[22m | sm_pan0.mp3[39m[0m
-[  60% ] [90m[1m_update_scan_actions[22m | sm_rozd0.mp3[39m[0m
-[  61% ] [90m[1m_update_scan_actions[22m | sm_rozd1.mp3[39m[0m
-[  61% ] [90m[1m_update_scan_actions[22m | sm_skel0.mp3[39m[0m
-[  62% ] [90m[1m_update_scan_actions[22m | sm_skel1.mp3[39m[0m
-[  62% ] [90m[1m_update_scan_actions[22m | sm_skel2.mp3[39m[0m
-[  63% ] [90m[1m_update_scan_actions[22m | sm_tarc0.mp3[39m[0m
-[  63% ] [90m[1m_update_scan_actions[22m | sm_tarc1.mp3[39m[0m
-[  64% ] [90m[1m_update_scan_actions[22m | sm_widmo0.mp3[39m[0m
-[  64% ] [90m[1m_update_scan_actions[22m | sm_widmo1.mp3[39m[0m
-[  65% ] [90m[1m_update_scan_actions[22m | spadl_drewno0.mp3[39m[0m
-[  65% ] [90m[1m_update_scan_actions[22m | spadl_drewno1.mp3[39m[0m
-[  65% ] [90m[1m_update_scan_actions[22m | spadl_drewno2.mp3[39m[0m
-[  66% ] [90m[1m_update_scan_actions[22m | spadl_metal0.mp3[39m[0m
-[  66% ] [90m[1m_update_scan_actions[22m | spadl_metal1.mp3[39m[0m
-[  67% ] [90m[1m_update_scan_actions[22m | spadl_metal2.mp3[39m[0m
-[  67% ] [90m[1m_update_scan_actions[22m | spadl_metal3.mp3[39m[0m
-[  68% ] [90m[1m_update_scan_actions[22m | spadl_pierscien0.mp3[39m[0m
-[  68% ] [90m[1m_update_scan_actions[22m | spadl_pierscien1.mp3[39m[0m
-[  69% ] [90m[1m_update_scan_actions[22m | spadl_pierscien2.mp3[39m[0m
-[  69% ] [90m[1m_update_scan_actions[22m | spadl_szklo0.mp3[39m[0m
-[  70% ] [90m[1m_update_scan_actions[22m | spadl_szklo1.mp3[39m[0m
-[  70% ] [90m[1m_update_scan_actions[22m | spadl_szklo2.mp3[39m[0m
-[  70% ] [90m[1m_update_scan_actions[22m | spadl_zbroja0.mp3[39m[0m
-[  71% ] [90m[1m_update_scan_actions[22m | spadl_zbroja1.mp3[39m[0m
-[  71% ] [90m[1m_update_scan_actions[22m | spadl_zbroja2.mp3[39m[0m
-[  72% ] [90m[1m_update_scan_actions[22m | spadl_zloto0.mp3[39m[0m
-[  72% ] [90m[1m_update_scan_actions[22m | spadl_zloto1.mp3[39m[0m
-[  73% ] [90m[1m_update_scan_actions[22m | spadl_zloto2.mp3[39m[0m
-[  73% ] [90m[1m_update_scan_actions[22m | spadl_zloto3.mp3[39m[0m
-[  74% ] [90m[1m_update_scan_actions[22m | spike0.mp3[39m[0m
-[  74% ] [90m[1m_update_scan_actions[22m | stopa_dem0.mp3[39m[0m
-[  75% ] [90m[1m_update_scan_actions[22m | stopa_dem1.mp3[39m[0m
-[  75% ] [90m[1m_update_scan_actions[22m | stopa_dem2.mp3[39m[0m
-[  75% ] [90m[1m_update_scan_actions[22m | stopa_dem3.mp3[39m[0m
-[  76% ] [90m[1m_update_scan_actions[22m | stopa_dem4.mp3[39m[0m
-[  76% ] [90m[1m_update_scan_actions[22m | stopa_elf0.mp3[39m[0m
-[  77% ] [90m[1m_update_scan_actions[22m | stopa_elf1.mp3[39m[0m
-[  77% ] [90m[1m_update_scan_actions[22m | stopa_elf2.mp3[39m[0m
-[  78% ] [90m[1m_update_scan_actions[22m | stopa_elf3.mp3[39m[0m
-[  78% ] [90m[1m_update_scan_actions[22m | stopa_orc0.mp3[39m[0m
-[  79% ] [90m[1m_update_scan_actions[22m | stopa_orc1.mp3[39m[0m
-[  79% ] [90m[1m_update_scan_actions[22m | stopa_orc2.mp3[39m[0m
-[  80% ] [90m[1m_update_scan_actions[22m | stopa_orc3.mp3[39m[0m
-[  80% ] [90m[1m_update_scan_actions[22m | stopa_pal0.mp3[39m[0m
-[  80% ] [90m[1m_update_scan_actions[22m | stopa_pal1.mp3[39m[0m
-[  81% ] [90m[1m_update_scan_actions[22m | stopa_pal2.mp3[39m[0m
-[  81% ] [90m[1m_update_scan_actions[22m | stopa_pal3.mp3[39m[0m
-[  82% ] [90m[1m_update_scan_actions[22m | strzala0.mp3[39m[0m
-[  82% ] [90m[1m_update_scan_actions[22m | strzala1.mp3[39m[0m
-[  83% ] [90m[1m_update_scan_actions[22m | strzala2.mp3[39m[0m
-[  83% ] [90m[1m_update_scan_actions[22m | tlo_las.ogg[39m[0m
-[  84% ] [90m[1m_update_scan_actions[22m | tlo_lochy.ogg[39m[0m
-[  84% ] [90m[1m_update_scan_actions[22m | topor0.mp3[39m[0m
-[  85% ] [90m[1m_update_scan_actions[22m | topor1.mp3[39m[0m
-[  85% ] [90m[1m_update_scan_actions[22m | topor2.mp3[39m[0m
-[  85% ] [90m[1m_update_scan_actions[22m | ui0.mp3[39m[0m
-[  86% ] [90m[1m_update_scan_actions[22m | urna0.mp3[39m[0m
-[  86% ] [90m[1m_update_scan_actions[22m | urna1.mp3[39m[0m
-[  87% ] [90m[1m_update_scan_actions[22m | urna2.mp3[39m[0m
-[  87% ] [90m[1m_update_scan_actions[22m | urna3.mp3[39m[0m
-[  88% ] [90m[1m_update_scan_actions[22m | urna4.mp3[39m[0m
-[  88% ] [90m[1m_update_scan_actions[22m | wilk0.mp3[39m[0m
-[  89% ] [90m[1m_update_scan_actions[22m | wilk1.mp3[39m[0m
-[  89% ] [90m[1m_update_scan_actions[22m | wilk2.mp3[39m[0m
-[  90% ] [90m[1m_update_scan_actions[22m | wilk_gryz0.mp3[39m[0m
-[  90% ] [90m[1m_update_scan_actions[22m | wilk_gryz1.mp3[39m[0m
-[  90% ] [90m[1m_update_scan_actions[22m | wilk_gryz2.mp3[39m[0m
-[  91% ] [90m[1m_update_scan_actions[22m | wilk_smierc0.mp3[39m[0m
-[  91% ] [90m[1m_update_scan_actions[22m | wilk_smierc1.mp3[39m[0m
-[  92% ] [90m[1m_update_scan_actions[22m | wilk_smierc2.mp3[39m[0m
-[  92% ] [90m[1m_update_scan_actions[22m | wilk_wycie0.mp3[39m[0m
-[  93% ] [90m[1m_update_scan_actions[22m | wilk_wycie1.mp3[39m[0m
-[  93% ] [90m[1m_update_scan_actions[22m | wilk_wycie2.mp3[39m[0m
-[  94% ] [90m[1m_update_scan_actions[22m | wskrzes0.mp3[39m[0m
-[  94% ] [90m[1m_update_scan_actions[22m | zamach_miecz0.mp3[39m[0m
-[  95% ] [90m[1m_update_scan_actions[22m | zamach_miecz1.mp3[39m[0m
-[  95% ] [90m[1m_update_scan_actions[22m | zamach_miecz2.mp3[39m[0m
-[  95% ] [90m[1m_update_scan_actions[22m | zamach_topor0.mp3[39m[0m
-[  96% ] [90m[1m_update_scan_actions[22m | zamach_topor1.mp3[39m[0m
-[  96% ] [90m[1m_update_scan_actions[22m | zamach_topor2.mp3[39m[0m
-[  97% ] [90m[1m_update_scan_actions[22m | zjawa0.mp3[39m[0m
-[  97% ] [90m[1m_update_scan_actions[22m | znik0.mp3[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | goblin2.mp3[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | goblin3.mp3[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | goblin_smierc0.mp3[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | goblin_smierc1.mp3[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | goblin_smierc2.mp3[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | gold0.mp3[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | gold1.mp3[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | gold2.mp3[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | gold3.mp3[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | grunt_kamien0.mp3[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | grunt_kamien1.mp3[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | grunt_kamien2.mp3[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | grunt_kamien3.mp3[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | grunt_kamien4.mp3[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | grunt_liscie0.mp3[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | grunt_liscie1.mp3[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | grunt_liscie2.mp3[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | grunt_liscie3.mp3[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | grunt_liscie4.mp3[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | grunt_trawa0.mp3[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | grunt_trawa1.mp3[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | grunt_trawa2.mp3[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | grunt_trawa3.mp3[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | grunt_trawa4.mp3[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | grunt_ziemia0.mp3[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | grunt_ziemia1.mp3[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | grunt_ziemia2.mp3[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | grunt_ziemia3.mp3[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | grunt_ziemia4.mp3[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | grunt_zwir0.mp3[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | grunt_zwir1.mp3[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | grunt_zwir2.mp3[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | grunt_zwir3.mp3[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | grunt_zwir4.mp3[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | holy0.mp3[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | hurt0.mp3[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | hurt1.mp3[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | hurt2.mp3[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | item0.mp3[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | item1.mp3[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | item2.mp3[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | jaja0.mp3[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | kill0.mp3[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | kill1.mp3[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | kosc0.mp3[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | kosc1.mp3[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | kosc2.mp3[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | kosc3.mp3[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | legend0.mp3[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | lvl0.mp3[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | miecz0.mp3[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | miecz1.mp3[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | miecz2.mp3[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | muz_boss.ogg[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | muz_jaskinie.ogg[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | muz_las.ogg[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | muz_lochy.ogg[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | muz_walka.ogg[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | no0.mp3[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | patrz0.mp3[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | pecznieje0.mp3[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | pek0.mp3[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | perfect0.mp3[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | plwocina0.mp3[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | portal0.mp3[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | potion0.mp3[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | promien0.mp3[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | raise0.mp3[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | roar0.mp3[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | shrine0.mp3[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | siec0.mp3[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | skok0.mp3[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | sm_brute0.mp3[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | sm_brute1.mp3[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | sm_cult0.mp3[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | sm_cult1.mp3[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | sm_cult2.mp3[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | sm_czart0.mp3[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | sm_czart1.mp3[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | sm_ghoul0.mp3[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | sm_ghoul1.mp3[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | sm_ghoul2.mp3[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | sm_golem0.mp3[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | sm_golem1.mp3[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | sm_king0.mp3[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | sm_krolp0.mp3[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | sm_nekro0.mp3[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | sm_nekro1.mp3[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | sm_ogar0.mp3[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | sm_ogar1.mp3[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | sm_oko0.mp3[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | sm_oko1.mp3[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | sm_pajak0.mp3[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | sm_pajak1.mp3[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | sm_pajak2.mp3[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | sm_pan0.mp3[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | sm_rozd0.mp3[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | sm_rozd1.mp3[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | sm_skel0.mp3[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | sm_skel1.mp3[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | sm_skel2.mp3[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | sm_tarc0.mp3[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | sm_tarc1.mp3[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | sm_widmo0.mp3[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | sm_widmo1.mp3[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | spadl_drewno0.mp3[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | spadl_drewno1.mp3[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | spadl_drewno2.mp3[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | spadl_metal0.mp3[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | spadl_metal1.mp3[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | spadl_metal2.mp3[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | spadl_metal3.mp3[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | spadl_pierscien0.mp3[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | spadl_pierscien1.mp3[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | spadl_pierscien2.mp3[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | spadl_szklo0.mp3[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | spadl_szklo1.mp3[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | spadl_szklo2.mp3[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | spadl_zbroja0.mp3[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | spadl_zbroja1.mp3[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | spadl_zbroja2.mp3[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | spadl_zloto0.mp3[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | spadl_zloto1.mp3[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | spadl_zloto2.mp3[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | spadl_zloto3.mp3[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | spike0.mp3[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | stopa_dem0.mp3[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | stopa_dem1.mp3[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | stopa_dem2.mp3[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | stopa_dem3.mp3[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | stopa_dem4.mp3[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | stopa_elf0.mp3[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | stopa_elf1.mp3[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | stopa_elf2.mp3[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | stopa_elf3.mp3[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | stopa_orc0.mp3[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | stopa_orc1.mp3[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | stopa_orc2.mp3[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | stopa_orc3.mp3[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | stopa_pal0.mp3[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | stopa_pal1.mp3[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | stopa_pal2.mp3[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | stopa_pal3.mp3[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | strzala0.mp3[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | strzala1.mp3[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | strzala2.mp3[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | tlo_las.ogg[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | tlo_lochy.ogg[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | topor0.mp3[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | topor1.mp3[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | topor2.mp3[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | ui0.mp3[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | urna0.mp3[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | urna1.mp3[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | urna2.mp3[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | urna3.mp3[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | urna4.mp3[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | wilk0.mp3[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | wilk1.mp3[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | wilk2.mp3[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | wilk_gryz0.mp3[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | wilk_gryz1.mp3[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | wilk_gryz2.mp3[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | wilk_smierc0.mp3[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | wilk_smierc1.mp3[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | wilk_smierc2.mp3[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | wilk_wycie0.mp3[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | wilk_wycie1.mp3[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | wilk_wycie2.mp3[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | wskrzes0.mp3[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | zamach_miecz0.mp3[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | zamach_miecz1.mp3[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | zamach_miecz2.mp3[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | zamach_topor0.mp3[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | zamach_topor1.mp3[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | zamach_topor2.mp3[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | zjawa0.mp3[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | znik0.mp3[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | g_duzy_glowny.png[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | g_duzy_slaby.png[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | g_duzy_wcisniety.png[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | g_duzy_zwykly.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | g_kolo.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | g_kolo_cz.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | g_kolo_wc.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | g_maly_glowny.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | g_maly_slaby.png[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | g_maly_wcisniety.png[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | g_maly_zwykly.png[39m[0m
 [  98% ] [90m[1m_update_scan_actions[22m | ikony.png[39m[0m
 [  98% ] [90m[1m_update_scan_actions[22m | logo.png[39m[0m
 [  99% ] [90m[1m_update_scan_actions[22m | ikona.png[39m[0m
 [92m[ DONE ][39m [1m_update_scan_actions[22m
 [0m
-[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (219 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (230 steps)[39m[0m
 [   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -256,11 +267,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [   2% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   7% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -269,11 +281,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -282,7 +295,7 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  15% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  15% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  15% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -291,11 +304,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  23% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -313,11 +327,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -333,11 +348,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -355,11 +371,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  49% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  49% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -368,7 +385,7 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  53% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -377,11 +394,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -390,11 +408,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -412,11 +431,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  73% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  76% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  76% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -432,13 +452,14 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  84% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  84% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  88% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -454,11 +475,12 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [  92% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  94% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  94% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
-[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
 [  97% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
@@ -476,220 +498,231 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 [   2% ] [90m[1mreimport[22m | sm_tarc1.mp3[39m[0m
 [   3% ] [90m[1mreimport[22m | sm_widmo0.mp3[39m[0m
 [   3% ] [90m[1mreimport[22m | sm_widmo1.mp3[39m[0m
-[   4% ] [90m[1mreimport[22m | spadl_drewno0.mp3[39m[0m
+[   3% ] [90m[1mreimport[22m | spadl_drewno0.mp3[39m[0m
 [   4% ] [90m[1mreimport[22m | spadl_drewno1.mp3[39m[0m
-[   5% ] [90m[1mreimport[22m | spadl_drewno2.mp3[39m[0m
+[   4% ] [90m[1mreimport[22m | spadl_drewno2.mp3[39m[0m
 [   5% ] [90m[1mreimport[22m | spadl_metal0.mp3[39m[0m
 [   5% ] [90m[1mreimport[22m | spadl_metal1.mp3[39m[0m
 [   6% ] [90m[1mreimport[22m | spadl_metal2.mp3[39m[0m
 [   6% ] [90m[1mreimport[22m | spadl_metal3.mp3[39m[0m
-[   7% ] [90m[1mreimport[22m | spadl_pierscien0.mp3[39m[0m
+[   6% ] [90m[1mreimport[22m | spadl_pierscien0.mp3[39m[0m
 [   7% ] [90m[1mreimport[22m | spadl_pierscien1.mp3[39m[0m
-[   8% ] [90m[1mreimport[22m | spadl_pierscien2.mp3[39m[0m
+[   7% ] [90m[1mreimport[22m | spadl_pierscien2.mp3[39m[0m
 [   8% ] [90m[1mreimport[22m | spadl_szklo0.mp3[39m[0m
-[   9% ] [90m[1mreimport[22m | spadl_szklo1.mp3[39m[0m
+[   8% ] [90m[1mreimport[22m | spadl_szklo1.mp3[39m[0m
 [   9% ] [90m[1mreimport[22m | spadl_szklo2.mp3[39m[0m
-[  10% ] [90m[1mreimport[22m | spadl_zbroja0.mp3[39m[0m
-[  10% ] [90m[1mreimport[22m | spadl_zbroja1.mp3[39m[0m
+[   9% ] [90m[1mreimport[22m | spadl_zbroja0.mp3[39m[0m
+[   9% ] [90m[1mreimport[22m | spadl_zbroja1.mp3[39m[0m
 [  10% ] [90m[1mreimport[22m | spadl_zbroja2.mp3[39m[0m
-[  11% ] [90m[1mreimport[22m | spadl_zloto0.mp3[39m[0m
+[  10% ] [90m[1mreimport[22m | spadl_zloto0.mp3[39m[0m
 [  11% ] [90m[1mreimport[22m | shrine0.mp3[39m[0m
-[  12% ] [90m[1mreimport[22m | siec0.mp3[39m[0m
+[  11% ] [90m[1mreimport[22m | siec0.mp3[39m[0m
 [  12% ] [90m[1mreimport[22m | skok0.mp3[39m[0m
-[  13% ] [90m[1mreimport[22m | sm_brute0.mp3[39m[0m
-[  13% ] [90m[1mreimport[22m | sm_brute1.mp3[39m[0m
-[  14% ] [90m[1mreimport[22m | sm_cult0.mp3[39m[0m
-[  14% ] [90m[1mreimport[22m | sm_cult1.mp3[39m[0m
-[  15% ] [90m[1mreimport[22m | sm_cult2.mp3[39m[0m
-[  15% ] [90m[1mreimport[22m | sm_czart0.mp3[39m[0m
+[  12% ] [90m[1mreimport[22m | sm_brute0.mp3[39m[0m
+[  12% ] [90m[1mreimport[22m | sm_brute1.mp3[39m[0m
+[  13% ] [90m[1mreimport[22m | sm_cult0.mp3[39m[0m
+[  13% ] [90m[1mreimport[22m | sm_cult1.mp3[39m[0m
+[  14% ] [90m[1mreimport[22m | sm_cult2.mp3[39m[0m
+[  14% ] [90m[1mreimport[22m | sm_czart0.mp3[39m[0m
 [  15% ] [90m[1mreimport[22m | sm_czart1.mp3[39m[0m
-[  16% ] [90m[1mreimport[22m | sm_ghoul0.mp3[39m[0m
+[  15% ] [90m[1mreimport[22m | sm_ghoul0.mp3[39m[0m
 [  16% ] [90m[1mreimport[22m | sm_ghoul1.mp3[39m[0m
-[  17% ] [90m[1mreimport[22m | sm_ghoul2.mp3[39m[0m
-[  17% ] [90m[1mreimport[22m | sm_golem0.mp3[39m[0m
-[  18% ] [90m[1mreimport[22m | sm_golem1.mp3[39m[0m
-[  18% ] [90m[1mreimport[22m | sm_king0.mp3[39m[0m
-[  19% ] [90m[1mreimport[22m | sm_krolp0.mp3[39m[0m
-[  19% ] [90m[1mreimport[22m | sm_nekro0.mp3[39m[0m
-[  20% ] [90m[1mreimport[22m | sm_nekro1.mp3[39m[0m
-[  20% ] [90m[1mreimport[22m | sm_ogar0.mp3[39m[0m
-[  20% ] [90m[1mreimport[22m | sm_ogar1.mp3[39m[0m
-[  21% ] [90m[1mreimport[22m | sm_oko0.mp3[39m[0m
-[  21% ] [90m[1mreimport[22m | sm_oko1.mp3[39m[0m
-[  22% ] [90m[1mreimport[22m | sm_pajak0.mp3[39m[0m
-[  22% ] [90m[1mreimport[22m | sm_pajak1.mp3[39m[0m
-[  23% ] [90m[1mreimport[22m | sm_pajak2.mp3[39m[0m
-[  23% ] [90m[1mreimport[22m | sm_pan0.mp3[39m[0m
-[  24% ] [90m[1mreimport[22m | ui0.mp3[39m[0m
-[  24% ] [90m[1mreimport[22m | urna0.mp3[39m[0m
-[  25% ] [90m[1mreimport[22m | urna1.mp3[39m[0m
-[  25% ] [90m[1mreimport[22m | urna2.mp3[39m[0m
-[  25% ] [90m[1mreimport[22m | urna3.mp3[39m[0m
-[  26% ] [90m[1mreimport[22m | urna4.mp3[39m[0m
-[  26% ] [90m[1mreimport[22m | wilk0.mp3[39m[0m
-[  27% ] [90m[1mreimport[22m | wilk1.mp3[39m[0m
-[  27% ] [90m[1mreimport[22m | wilk2.mp3[39m[0m
-[  28% ] [90m[1mreimport[22m | wilk_gryz0.mp3[39m[0m
-[  28% ] [90m[1mreimport[22m | wilk_gryz1.mp3[39m[0m
-[  29% ] [90m[1mreimport[22m | wilk_gryz2.mp3[39m[0m
-[  29% ] [90m[1mreimport[22m | wilk_smierc0.mp3[39m[0m
-[  30% ] [90m[1mreimport[22m | wilk_smierc1.mp3[39m[0m
-[  30% ] [90m[1mreimport[22m | wilk_smierc2.mp3[39m[0m
-[  30% ] [90m[1mreimport[22m | wilk_wycie0.mp3[39m[0m
-[  31% ] [90m[1mreimport[22m | wilk_wycie1.mp3[39m[0m
-[  31% ] [90m[1mreimport[22m | wilk_wycie2.mp3[39m[0m
-[  32% ] [90m[1mreimport[22m | wskrzes0.mp3[39m[0m
-[  32% ] [90m[1mreimport[22m | zamach_miecz0.mp3[39m[0m
-[  33% ] [90m[1mreimport[22m | zamach_miecz1.mp3[39m[0m
-[  33% ] [90m[1mreimport[22m | zamach_miecz2.mp3[39m[0m
-[  34% ] [90m[1mreimport[22m | zamach_topor0.mp3[39m[0m
-[  34% ] [90m[1mreimport[22m | zamach_topor1.mp3[39m[0m
-[  35% ] [90m[1mreimport[22m | zamach_topor2.mp3[39m[0m
-[  35% ] [90m[1mreimport[22m | zjawa0.mp3[39m[0m
-[  35% ] [90m[1mreimport[22m | znik0.mp3[39m[0m
-[  36% ] [90m[1mreimport[22m | spadl_zloto1.mp3[39m[0m
-[  36% ] [90m[1mreimport[22m | spadl_zloto2.mp3[39m[0m
-[  37% ] [90m[1mreimport[22m | spadl_zloto3.mp3[39m[0m
-[  37% ] [90m[1mreimport[22m | spike0.mp3[39m[0m
-[  38% ] [90m[1mreimport[22m | stopa_dem0.mp3[39m[0m
-[  38% ] [90m[1mreimport[22m | stopa_dem1.mp3[39m[0m
-[  39% ] [90m[1mreimport[22m | stopa_dem2.mp3[39m[0m
-[  39% ] [90m[1mreimport[22m | stopa_dem3.mp3[39m[0m
-[  40% ] [90m[1mreimport[22m | stopa_dem4.mp3[39m[0m
-[  40% ] [90m[1mreimport[22m | stopa_elf0.mp3[39m[0m
-[  40% ] [90m[1mreimport[22m | stopa_elf1.mp3[39m[0m
-[  41% ] [90m[1mreimport[22m | stopa_elf2.mp3[39m[0m
-[  41% ] [90m[1mreimport[22m | stopa_elf3.mp3[39m[0m
-[  42% ] [90m[1mreimport[22m | stopa_orc0.mp3[39m[0m
-[  42% ] [90m[1mreimport[22m | stopa_orc1.mp3[39m[0m
-[  43% ] [90m[1mreimport[22m | stopa_orc2.mp3[39m[0m
-[  43% ] [90m[1mreimport[22m | stopa_orc3.mp3[39m[0m
-[  44% ] [90m[1mreimport[22m | stopa_pal0.mp3[39m[0m
-[  44% ] [90m[1mreimport[22m | stopa_pal1.mp3[39m[0m
-[  45% ] [90m[1mreimport[22m | stopa_pal2.mp3[39m[0m
-[  45% ] [90m[1mreimport[22m | stopa_pal3.mp3[39m[0m
-[  45% ] [90m[1mreimport[22m | strzala0.mp3[39m[0m
-[  46% ] [90m[1mreimport[22m | strzala1.mp3[39m[0m
-[  46% ] [90m[1mreimport[22m | strzala2.mp3[39m[0m
-[  47% ] [90m[1mreimport[22m | topor0.mp3[39m[0m
-[  47% ] [90m[1mreimport[22m | topor1.mp3[39m[0m
-[  48% ] [90m[1mreimport[22m | topor2.mp3[39m[0m
-[  48% ] [90m[1mreimport[22m | gl_czart0.mp3[39m[0m
-[  49% ] [90m[1mreimport[22m | gl_golem0.mp3[39m[0m
-[  49% ] [90m[1mreimport[22m | gl_krolp0.mp3[39m[0m
-[  50% ] [90m[1mreimport[22m | gl_nekro0.mp3[39m[0m
-[  50% ] [90m[1mreimport[22m | gl_oko0.mp3[39m[0m
-[  50% ] [90m[1mreimport[22m | gl_pajak0.mp3[39m[0m
-[  51% ] [90m[1mreimport[22m | gl_pan0.mp3[39m[0m
-[  51% ] [90m[1mreimport[22m | gl_rozd0.mp3[39m[0m
-[  52% ] [90m[1mreimport[22m | gl_widmo0.mp3[39m[0m
-[  52% ] [90m[1mreimport[22m | goblin0.mp3[39m[0m
-[  53% ] [90m[1mreimport[22m | goblin1.mp3[39m[0m
-[  53% ] [90m[1mreimport[22m | goblin2.mp3[39m[0m
-[  54% ] [90m[1mreimport[22m | goblin3.mp3[39m[0m
-[  54% ] [90m[1mreimport[22m | goblin_smierc0.mp3[39m[0m
-[  55% ] [90m[1mreimport[22m | goblin_smierc1.mp3[39m[0m
-[  55% ] [90m[1mreimport[22m | goblin_smierc2.mp3[39m[0m
-[  55% ] [90m[1mreimport[22m | gold0.mp3[39m[0m
-[  56% ] [90m[1mreimport[22m | gold1.mp3[39m[0m
-[  56% ] [90m[1mreimport[22m | gold2.mp3[39m[0m
-[  57% ] [90m[1mreimport[22m | gold3.mp3[39m[0m
-[  57% ] [90m[1mreimport[22m | grunt_kamien0.mp3[39m[0m
-[  58% ] [90m[1mreimport[22m | grunt_kamien1.mp3[39m[0m
-[  58% ] [90m[1mreimport[22m | grunt_kamien2.mp3[39m[0m
-[  59% ] [90m[1mreimport[22m | grunt_kamien3.mp3[39m[0m
-[  59% ] [90m[1mreimport[22m | grunt_kamien4.mp3[39m[0m
-[  60% ] [90m[1mreimport[22m | grunt_liscie0.mp3[39m[0m
-[  60% ] [90m[1mreimport[22m | arrow0.mp3[39m[0m
-[  60% ] [90m[1mreimport[22m | boom0.mp3[39m[0m
-[  61% ] [90m[1mreimport[22m | boom1.mp3[39m[0m
-[  61% ] [90m[1mreimport[22m | boss0.mp3[39m[0m
-[  62% ] [90m[1mreimport[22m | break0.mp3[39m[0m
-[  62% ] [90m[1mreimport[22m | break1.mp3[39m[0m
-[  63% ] [90m[1mreimport[22m | break2.mp3[39m[0m
-[  63% ] [90m[1mreimport[22m | break3.mp3[39m[0m
-[  64% ] [90m[1mreimport[22m | break4.mp3[39m[0m
-[  64% ] [90m[1mreimport[22m | chest0.mp3[39m[0m
-[  65% ] [90m[1mreimport[22m | cialo0.mp3[39m[0m
-[  65% ] [90m[1mreimport[22m | cialo1.mp3[39m[0m
-[  65% ] [90m[1mreimport[22m | cialo2.mp3[39m[0m
-[  66% ] [90m[1mreimport[22m | cialo3.mp3[39m[0m
-[  66% ] [90m[1mreimport[22m | clang0.mp3[39m[0m
-[  67% ] [90m[1mreimport[22m | clang1.mp3[39m[0m
-[  67% ] [90m[1mreimport[22m | clang2.mp3[39m[0m
-[  68% ] [90m[1mreimport[22m | crit0.mp3[39m[0m
-[  68% ] [90m[1mreimport[22m | crit1.mp3[39m[0m
-[  69% ] [90m[1mreimport[22m | dash0.mp3[39m[0m
-[  69% ] [90m[1mreimport[22m | die0.mp3[39m[0m
-[  70% ] [90m[1mreimport[22m | elf_critical_attack.mp3[39m[0m
-[  70% ] [90m[1mreimport[22m | elf_death.mp3[39m[0m
-[  70% ] [90m[1mreimport[22m | elf_heavy_attack.mp3[39m[0m
-[  71% ] [90m[1mreimport[22m | elf_hit.mp3[39m[0m
-[  71% ] [90m[1mreimport[22m | elf_light_attack.mp3[39m[0m
-[  72% ] [90m[1mreimport[22m | fire0.mp3[39m[0m
-[  72% ] [90m[1mreimport[22m | item1.mp3[39m[0m
-[  73% ] [90m[1mreimport[22m | item2.mp3[39m[0m
-[  73% ] [90m[1mreimport[22m | jaja0.mp3[39m[0m
-[  74% ] [90m[1mreimport[22m | kill0.mp3[39m[0m
-[  74% ] [90m[1mreimport[22m | kill1.mp3[39m[0m
-[  75% ] [90m[1mreimport[22m | kosc0.mp3[39m[0m
-[  75% ] [90m[1mreimport[22m | kosc1.mp3[39m[0m
-[  75% ] [90m[1mreimport[22m | kosc2.mp3[39m[0m
-[  76% ] [90m[1mreimport[22m | kosc3.mp3[39m[0m
-[  76% ] [90m[1mreimport[22m | legend0.mp3[39m[0m
-[  77% ] [90m[1mreimport[22m | lvl0.mp3[39m[0m
-[  77% ] [90m[1mreimport[22m | miecz0.mp3[39m[0m
-[  78% ] [90m[1mreimport[22m | miecz1.mp3[39m[0m
-[  78% ] [90m[1mreimport[22m | miecz2.mp3[39m[0m
-[  79% ] [90m[1mreimport[22m | no0.mp3[39m[0m
-[  79% ] [90m[1mreimport[22m | patrz0.mp3[39m[0m
-[  80% ] [90m[1mreimport[22m | pecznieje0.mp3[39m[0m
-[  80% ] [90m[1mreimport[22m | pek0.mp3[39m[0m
-[  80% ] [90m[1mreimport[22m | perfect0.mp3[39m[0m
-[  81% ] [90m[1mreimport[22m | plwocina0.mp3[39m[0m
-[  81% ] [90m[1mreimport[22m | portal0.mp3[39m[0m
-[  82% ] [90m[1mreimport[22m | potion0.mp3[39m[0m
-[  82% ] [90m[1mreimport[22m | promien0.mp3[39m[0m
-[  83% ] [90m[1mreimport[22m | raise0.mp3[39m[0m
-[  83% ] [90m[1mreimport[22m | roar0.mp3[39m[0m
-[  84% ] [90m[1mreimport[22m | grunt_trawa3.mp3[39m[0m
-[  84% ] [90m[1mreimport[22m | grunt_trawa4.mp3[39m[0m
-[  85% ] [90m[1mreimport[22m | grunt_ziemia0.mp3[39m[0m
-[  85% ] [90m[1mreimport[22m | grunt_ziemia1.mp3[39m[0m
-[  85% ] [90m[1mreimport[22m | grunt_trawa2.mp3[39m[0m
-[  86% ] [90m[1mreimport[22m | grunt_trawa1.mp3[39m[0m
-[  86% ] [90m[1mreimport[22m | grunt_trawa0.mp3[39m[0m
-[  87% ] [90m[1mreimport[22m | grunt_liscie4.mp3[39m[0m
-[  87% ] [90m[1mreimport[22m | grunt_liscie3.mp3[39m[0m
-[  88% ] [90m[1mreimport[22m | grunt_ziemia2.mp3[39m[0m
-[  88% ] [90m[1mreimport[22m | grunt_ziemia3.mp3[39m[0m
-[  89% ] [90m[1mreimport[22m | grunt_ziemia4.mp3[39m[0m
-[  89% ] [90m[1mreimport[22m | grunt_zwir0.mp3[39m[0m
-[  90% ] [90m[1mreimport[22m | grunt_zwir1.mp3[39m[0m
-[  90% ] [90m[1mreimport[22m | grunt_zwir2.mp3[39m[0m
-[  90% ] [90m[1mreimport[22m | grunt_zwir3.mp3[39m[0m
-[  91% ] [90m[1mreimport[22m | grunt_zwir4.mp3[39m[0m
-[  91% ] [90m[1mreimport[22m | holy0.mp3[39m[0m
-[  92% ] [90m[1mreimport[22m | hurt0.mp3[39m[0m
-[  92% ] [90m[1mreimport[22m | hurt1.mp3[39m[0m
-[  93% ] [90m[1mreimport[22m | hurt2.mp3[39m[0m
-[  93% ] [90m[1mreimport[22m | item0.mp3[39m[0m
-[  94% ] [90m[1mreimport[22m | grunt_liscie2.mp3[39m[0m
-[  94% ] [90m[1mreimport[22m | grunt_liscie1.mp3[39m[0m
-[  95% ] [90m[1mreimport[22m | sm_rozd0.mp3[39m[0m
-[  95% ] [90m[1mreimport[22m | sm_rozd1.mp3[39m[0m
-[  95% ] [90m[1mreimport[22m | sm_skel0.mp3[39m[0m
-[  96% ] [90m[1mreimport[22m | sm_skel1.mp3[39m[0m
-[  96% ] [90m[1mreimport[22m | sm_skel2.mp3[39m[0m
-[  97% ] [90m[1mreimport[22m | sm_tarc0.mp3[39m[0m
-[  97% ] [90m[1mreimport[22m | sm_tarc1.mp3[39m[0m
-[  98% ] [90m[1mreimport[22m | sm_rozd0.mp3[39m[0m
-[  98% ] [90m[1mreimport[22m | sm_rozd1.mp3[39m[0m
-[  99% ] [90m[1mreimport[22m | sm_skel0.mp3[39m[0m
+[  16% ] [90m[1mreimport[22m | sm_ghoul2.mp3[39m[0m
+[  16% ] [90m[1mreimport[22m | sm_golem0.mp3[39m[0m
+[  17% ] [90m[1mreimport[22m | sm_golem1.mp3[39m[0m
+[  17% ] [90m[1mreimport[22m | sm_king0.mp3[39m[0m
+[  18% ] [90m[1mreimport[22m | sm_krolp0.mp3[39m[0m
+[  18% ] [90m[1mreimport[22m | sm_nekro0.mp3[39m[0m
+[  19% ] [90m[1mreimport[22m | sm_nekro1.mp3[39m[0m
+[  19% ] [90m[1mreimport[22m | sm_ogar0.mp3[39m[0m
+[  19% ] [90m[1mreimport[22m | sm_ogar1.mp3[39m[0m
+[  20% ] [90m[1mreimport[22m | sm_oko0.mp3[39m[0m
+[  20% ] [90m[1mreimport[22m | sm_oko1.mp3[39m[0m
+[  21% ] [90m[1mreimport[22m | sm_pajak0.mp3[39m[0m
+[  21% ] [90m[1mreimport[22m | sm_pajak1.mp3[39m[0m
+[  22% ] [90m[1mreimport[22m | sm_pajak2.mp3[39m[0m
+[  22% ] [90m[1mreimport[22m | sm_pan0.mp3[39m[0m
+[  22% ] [90m[1mreimport[22m | ui0.mp3[39m[0m
+[  23% ] [90m[1mreimport[22m | urna0.mp3[39m[0m
+[  23% ] [90m[1mreimport[22m | urna1.mp3[39m[0m
+[  24% ] [90m[1mreimport[22m | urna2.mp3[39m[0m
+[  24% ] [90m[1mreimport[22m | urna3.mp3[39m[0m
+[  25% ] [90m[1mreimport[22m | urna4.mp3[39m[0m
+[  25% ] [90m[1mreimport[22m | wilk0.mp3[39m[0m
+[  25% ] [90m[1mreimport[22m | wilk1.mp3[39m[0m
+[  26% ] [90m[1mreimport[22m | wilk2.mp3[39m[0m
+[  26% ] [90m[1mreimport[22m | wilk_gryz0.mp3[39m[0m
+[  27% ] [90m[1mreimport[22m | wilk_gryz1.mp3[39m[0m
+[  27% ] [90m[1mreimport[22m | wilk_gryz2.mp3[39m[0m
+[  28% ] [90m[1mreimport[22m | wilk_smierc0.mp3[39m[0m
+[  28% ] [90m[1mreimport[22m | wilk_smierc1.mp3[39m[0m
+[  29% ] [90m[1mreimport[22m | wilk_smierc2.mp3[39m[0m
+[  29% ] [90m[1mreimport[22m | wilk_wycie0.mp3[39m[0m
+[  29% ] [90m[1mreimport[22m | wilk_wycie1.mp3[39m[0m
+[  30% ] [90m[1mreimport[22m | wilk_wycie2.mp3[39m[0m
+[  30% ] [90m[1mreimport[22m | wskrzes0.mp3[39m[0m
+[  31% ] [90m[1mreimport[22m | zamach_miecz0.mp3[39m[0m
+[  31% ] [90m[1mreimport[22m | zamach_miecz1.mp3[39m[0m
+[  32% ] [90m[1mreimport[22m | zamach_miecz2.mp3[39m[0m
+[  32% ] [90m[1mreimport[22m | zamach_topor0.mp3[39m[0m
+[  32% ] [90m[1mreimport[22m | zamach_topor1.mp3[39m[0m
+[  33% ] [90m[1mreimport[22m | zamach_topor2.mp3[39m[0m
+[  33% ] [90m[1mreimport[22m | zjawa0.mp3[39m[0m
+[  34% ] [90m[1mreimport[22m | znik0.mp3[39m[0m
+[  34% ] [90m[1mreimport[22m | spadl_zloto1.mp3[39m[0m
+[  35% ] [90m[1mreimport[22m | spadl_zloto2.mp3[39m[0m
+[  35% ] [90m[1mreimport[22m | spadl_zloto3.mp3[39m[0m
+[  35% ] [90m[1mreimport[22m | spike0.mp3[39m[0m
+[  36% ] [90m[1mreimport[22m | stopa_dem0.mp3[39m[0m
+[  36% ] [90m[1mreimport[22m | stopa_dem1.mp3[39m[0m
+[  37% ] [90m[1mreimport[22m | stopa_dem2.mp3[39m[0m
+[  37% ] [90m[1mreimport[22m | stopa_dem3.mp3[39m[0m
+[  38% ] [90m[1mreimport[22m | stopa_dem4.mp3[39m[0m
+[  38% ] [90m[1mreimport[22m | stopa_elf0.mp3[39m[0m
+[  38% ] [90m[1mreimport[22m | stopa_elf1.mp3[39m[0m
+[  39% ] [90m[1mreimport[22m | stopa_elf2.mp3[39m[0m
+[  39% ] [90m[1mreimport[22m | stopa_elf3.mp3[39m[0m
+[  40% ] [90m[1mreimport[22m | stopa_orc0.mp3[39m[0m
+[  40% ] [90m[1mreimport[22m | stopa_orc1.mp3[39m[0m
+[  41% ] [90m[1mreimport[22m | stopa_orc2.mp3[39m[0m
+[  41% ] [90m[1mreimport[22m | stopa_orc3.mp3[39m[0m
+[  41% ] [90m[1mreimport[22m | stopa_pal0.mp3[39m[0m
+[  42% ] [90m[1mreimport[22m | stopa_pal1.mp3[39m[0m
+[  42% ] [90m[1mreimport[22m | stopa_pal2.mp3[39m[0m
+[  43% ] [90m[1mreimport[22m | stopa_pal3.mp3[39m[0m
+[  43% ] [90m[1mreimport[22m | strzala0.mp3[39m[0m
+[  44% ] [90m[1mreimport[22m | strzala1.mp3[39m[0m
+[  44% ] [90m[1mreimport[22m | strzala2.mp3[39m[0m
+[  45% ] [90m[1mreimport[22m | topor0.mp3[39m[0m
+[  45% ] [90m[1mreimport[22m | topor1.mp3[39m[0m
+[  45% ] [90m[1mreimport[22m | topor2.mp3[39m[0m
+[  46% ] [90m[1mreimport[22m | gl_czart0.mp3[39m[0m
+[  46% ] [90m[1mreimport[22m | gl_golem0.mp3[39m[0m
+[  47% ] [90m[1mreimport[22m | gl_krolp0.mp3[39m[0m
+[  47% ] [90m[1mreimport[22m | gl_nekro0.mp3[39m[0m
+[  48% ] [90m[1mreimport[22m | gl_oko0.mp3[39m[0m
+[  48% ] [90m[1mreimport[22m | gl_pajak0.mp3[39m[0m
+[  48% ] [90m[1mreimport[22m | gl_pan0.mp3[39m[0m
+[  49% ] [90m[1mreimport[22m | gl_rozd0.mp3[39m[0m
+[  49% ] [90m[1mreimport[22m | gl_widmo0.mp3[39m[0m
+[  50% ] [90m[1mreimport[22m | goblin0.mp3[39m[0m
+[  50% ] [90m[1mreimport[22m | goblin1.mp3[39m[0m
+[  51% ] [90m[1mreimport[22m | goblin2.mp3[39m[0m
+[  51% ] [90m[1mreimport[22m | goblin3.mp3[39m[0m
+[  51% ] [90m[1mreimport[22m | goblin_smierc0.mp3[39m[0m
+[  52% ] [90m[1mreimport[22m | goblin_smierc1.mp3[39m[0m
+[  52% ] [90m[1mreimport[22m | goblin_smierc2.mp3[39m[0m
+[  53% ] [90m[1mreimport[22m | gold0.mp3[39m[0m
+[  53% ] [90m[1mreimport[22m | gold1.mp3[39m[0m
+[  54% ] [90m[1mreimport[22m | gold2.mp3[39m[0m
+[  54% ] [90m[1mreimport[22m | gold3.mp3[39m[0m
+[  54% ] [90m[1mreimport[22m | grunt_kamien0.mp3[39m[0m
+[  55% ] [90m[1mreimport[22m | grunt_kamien1.mp3[39m[0m
+[  55% ] [90m[1mreimport[22m | grunt_kamien2.mp3[39m[0m
+[  56% ] [90m[1mreimport[22m | grunt_kamien3.mp3[39m[0m
+[  56% ] [90m[1mreimport[22m | grunt_kamien4.mp3[39m[0m
+[  57% ] [90m[1mreimport[22m | grunt_liscie0.mp3[39m[0m
+[  57% ] [90m[1mreimport[22m | arrow0.mp3[39m[0m
+[  58% ] [90m[1mreimport[22m | boom0.mp3[39m[0m
+[  58% ] [90m[1mreimport[22m | boom1.mp3[39m[0m
+[  58% ] [90m[1mreimport[22m | boss0.mp3[39m[0m
+[  59% ] [90m[1mreimport[22m | break0.mp3[39m[0m
+[  59% ] [90m[1mreimport[22m | break1.mp3[39m[0m
+[  60% ] [90m[1mreimport[22m | break2.mp3[39m[0m
+[  60% ] [90m[1mreimport[22m | break3.mp3[39m[0m
+[  61% ] [90m[1mreimport[22m | break4.mp3[39m[0m
+[  61% ] [90m[1mreimport[22m | chest0.mp3[39m[0m
+[  61% ] [90m[1mreimport[22m | cialo0.mp3[39m[0m
+[  62% ] [90m[1mreimport[22m | cialo1.mp3[39m[0m
+[  62% ] [90m[1mreimport[22m | cialo2.mp3[39m[0m
+[  63% ] [90m[1mreimport[22m | cialo3.mp3[39m[0m
+[  63% ] [90m[1mreimport[22m | clang0.mp3[39m[0m
+[  64% ] [90m[1mreimport[22m | clang1.mp3[39m[0m
+[  64% ] [90m[1mreimport[22m | clang2.mp3[39m[0m
+[  64% ] [90m[1mreimport[22m | crit0.mp3[39m[0m
+[  65% ] [90m[1mreimport[22m | crit1.mp3[39m[0m
+[  65% ] [90m[1mreimport[22m | dash0.mp3[39m[0m
+[  66% ] [90m[1mreimport[22m | die0.mp3[39m[0m
+[  66% ] [90m[1mreimport[22m | elf_critical_attack.mp3[39m[0m
+[  67% ] [90m[1mreimport[22m | elf_death.mp3[39m[0m
+[  67% ] [90m[1mreimport[22m | elf_heavy_attack.mp3[39m[0m
+[  67% ] [90m[1mreimport[22m | elf_hit.mp3[39m[0m
+[  68% ] [90m[1mreimport[22m | elf_light_attack.mp3[39m[0m
+[  68% ] [90m[1mreimport[22m | fire0.mp3[39m[0m
+[  69% ] [90m[1mreimport[22m | item1.mp3[39m[0m
+[  69% ] [90m[1mreimport[22m | item2.mp3[39m[0m
+[  70% ] [90m[1mreimport[22m | jaja0.mp3[39m[0m
+[  70% ] [90m[1mreimport[22m | kill0.mp3[39m[0m
+[  70% ] [90m[1mreimport[22m | kill1.mp3[39m[0m
+[  71% ] [90m[1mreimport[22m | kosc0.mp3[39m[0m
+[  71% ] [90m[1mreimport[22m | kosc1.mp3[39m[0m
+[  72% ] [90m[1mreimport[22m | kosc2.mp3[39m[0m
+[  72% ] [90m[1mreimport[22m | kosc3.mp3[39m[0m
+[  73% ] [90m[1mreimport[22m | legend0.mp3[39m[0m
+[  73% ] [90m[1mreimport[22m | lvl0.mp3[39m[0m
+[  74% ] [90m[1mreimport[22m | miecz0.mp3[39m[0m
+[  74% ] [90m[1mreimport[22m | miecz1.mp3[39m[0m
+[  74% ] [90m[1mreimport[22m | miecz2.mp3[39m[0m
+[  75% ] [90m[1mreimport[22m | no0.mp3[39m[0m
+[  75% ] [90m[1mreimport[22m | patrz0.mp3[39m[0m
+[  76% ] [90m[1mreimport[22m | pecznieje0.mp3[39m[0m
+[  76% ] [90m[1mreimport[22m | pek0.mp3[39m[0m
+[  77% ] [90m[1mreimport[22m | perfect0.mp3[39m[0m
+[  77% ] [90m[1mreimport[22m | plwocina0.mp3[39m[0m
+[  77% ] [90m[1mreimport[22m | portal0.mp3[39m[0m
+[  78% ] [90m[1mreimport[22m | potion0.mp3[39m[0m
+[  78% ] [90m[1mreimport[22m | promien0.mp3[39m[0m
+[  79% ] [90m[1mreimport[22m | raise0.mp3[39m[0m
+[  79% ] [90m[1mreimport[22m | roar0.mp3[39m[0m
+[  80% ] [90m[1mreimport[22m | grunt_trawa3.mp3[39m[0m
+[  80% ] [90m[1mreimport[22m | grunt_trawa4.mp3[39m[0m
+[  80% ] [90m[1mreimport[22m | grunt_ziemia0.mp3[39m[0m
+[  81% ] [90m[1mreimport[22m | grunt_ziemia1.mp3[39m[0m
+[  81% ] [90m[1mreimport[22m | grunt_trawa2.mp3[39m[0m
+[  82% ] [90m[1mreimport[22m | grunt_trawa1.mp3[39m[0m
+[  82% ] [90m[1mreimport[22m | grunt_trawa0.mp3[39m[0m
+[  83% ] [90m[1mreimport[22m | grunt_liscie4.mp3[39m[0m
+[  83% ] [90m[1mreimport[22m | grunt_liscie3.mp3[39m[0m
+[  83% ] [90m[1mreimport[22m | grunt_ziemia2.mp3[39m[0m
+[  84% ] [90m[1mreimport[22m | grunt_ziemia3.mp3[39m[0m
+[  84% ] [90m[1mreimport[22m | grunt_ziemia4.mp3[39m[0m
+[  85% ] [90m[1mreimport[22m | grunt_zwir0.mp3[39m[0m
+[  85% ] [90m[1mreimport[22m | grunt_zwir1.mp3[39m[0m
+[  86% ] [90m[1mreimport[22m | grunt_zwir2.mp3[39m[0m
+[  86% ] [90m[1mreimport[22m | grunt_zwir3.mp3[39m[0m
+[  87% ] [90m[1mreimport[22m | grunt_zwir4.mp3[39m[0m
+[  87% ] [90m[1mreimport[22m | holy0.mp3[39m[0m
+[  87% ] [90m[1mreimport[22m | hurt0.mp3[39m[0m
+[  88% ] [90m[1mreimport[22m | hurt1.mp3[39m[0m
+[  88% ] [90m[1mreimport[22m | hurt2.mp3[39m[0m
+[  89% ] [90m[1mreimport[22m | item0.mp3[39m[0m
+[  89% ] [90m[1mreimport[22m | grunt_liscie2.mp3[39m[0m
+[  90% ] [90m[1mreimport[22m | grunt_liscie1.mp3[39m[0m
+[  90% ] [90m[1mreimport[22m | sm_rozd0.mp3[39m[0m
+[  90% ] [90m[1mreimport[22m | sm_rozd1.mp3[39m[0m
+[  91% ] [90m[1mreimport[22m | sm_skel0.mp3[39m[0m
+[  91% ] [90m[1mreimport[22m | sm_skel1.mp3[39m[0m
+[  92% ] [90m[1mreimport[22m | sm_skel2.mp3[39m[0m
+[  92% ] [90m[1mreimport[22m | sm_tarc0.mp3[39m[0m
+[  93% ] [90m[1mreimport[22m | sm_tarc1.mp3[39m[0m
+[  93% ] [90m[1mreimport[22m | sm_rozd0.mp3[39m[0m
+[  93% ] [90m[1mreimport[22m | sm_rozd1.mp3[39m[0m
+[  94% ] [90m[1mreimport[22m | sm_skel0.mp3[39m[0m
+[  94% ] [90m[1mreimport[22m | sm_skel1.mp3[39m[0m
+[  95% ] [90m[1mreimport[22m | sm_skel2.mp3[39m[0m
+[  95% ] [90m[1mreimport[22m | sm_tarc0.mp3[39m[0m
+[  96% ] [90m[1mreimport[22m | sm_tarc1.mp3[39m[0m
+[  96% ] [90m[1mreimport[22m | sm_widmo0.mp3[39m[0m
+[  96% ] [90m[1mreimport[22m | sm_widmo1.mp3[39m[0m
+[  97% ] [90m[1mreimport[22m | spadl_drewno0.mp3[39m[0m
+[  97% ] [90m[1mreimport[22m | spadl_drewno1.mp3[39m[0m
+[  98% ] [90m[1mreimport[22m | spadl_drewno2.mp3[39m[0m
+[  98% ] [90m[1mreimport[22m | spadl_metal0.mp3[39m[0m
+[  99% ] [90m[1mreimport[22m | spadl_metal1.mp3[39m[0m
 [  99% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
 [92m[ DONE ][39m [1mreimport[22m
 [0m
-[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (219 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (230 steps)[39m[0m
 [   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
 [92m[ DONE ][39m [1mreimport[22m
 [0m
