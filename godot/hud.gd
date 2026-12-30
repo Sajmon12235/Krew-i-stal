@@ -339,7 +339,7 @@ func _przyciski(P: Dictionary, D: Dictionary, H: Dictionary) -> void:
 		var c: float = P.cd.get(k, 0.0)
 		var m: float = 1.2 if k == "pot" else (1.0 if k == "block" else G.cd_max(k))
 		var slab: bool = H.pot < 1 if k == "pot" else (false if k == "block" else P.rage < G.koszt(k))
-draw_texture_rect(t_kolo_wc if dn else (t_kolo_cz if k == "light" else t_kolo), Rect2(p - Vector2.ONE * r * 1.1, Vector2.ONE * r * 2.2), false)
+		draw_texture_rect(t_kolo_wc if dn else (t_kolo_cz if k == "light" else t_kolo), Rect2(p - Vector2.ONE * r * 1.1, Vector2.ONE * r * 2.2), false)
 		var rk := Rect2(p - Vector2.ONE * r * 0.56, Vector2.ONE * r * 1.12)
 		draw_texture_rect(ik[k], rk, false, Color(0.55, 0.5, 0.45, 0.7) if slab else Color(1, 0.93, 0.8))
 		var f := 0.0

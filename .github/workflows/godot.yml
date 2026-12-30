@@ -5,7 +5,7 @@ on:
     branches: [godot-test]
 permissions:
   contents: write
-concurrency: godot-test
+concurrency: { group: godot-test, cancel-in-progress: true }
 jobs:
   godot:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
           printf '{"kod":500,"nazwa":"9.9","co":"Próba","bajty":30000000,"sha256":"%s"}' "$(sha256sum ~/srv/KrewIStal_Godot.apk | cut -d' ' -f1)" > ~/srv/wersja_godot.json
           (cd ~/srv && python3 -m http.server 8099 > /dev/null 2>&1 &)
           set +e
-          timeout 1700 xvfb-run -a -s '-screen 0 1280x720x24' ~/g/godot --path . --audio-driver Dummy --resolution 1170x540 -- --test > wyniki/test.txt 2>&1
+          timeout 420 xvfb-run -a -s '-screen 0 1280x720x24' ~/g/godot --path . --audio-driver Dummy --resolution 1170x540 -- --test > wyniki/test.txt 2>&1
           echo "kod $?" | tee -a wyniki/test.txt; grep -E 'WYNIK|SCRIPT ERROR|ERROR' wyniki/test.txt | head -40
       - name: APK
         if: always() && contains(github.event.head_commit.message, '[apk]')
