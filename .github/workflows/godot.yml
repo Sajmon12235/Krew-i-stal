@@ -40,7 +40,7 @@ jobs:
         run: |
           cd ~/g && curl -sfLO https://github.com/godotengine/godot/releases/download/$GV/Godot_v${GV}_export_templates.tpz
           unzip -q -j Godot_v${GV}_export_templates.tpz templates/android_release.apk templates/android_debug.apk templates/version.txt -d ~/.local/share/godot/export_templates/$GT
-K=$(printf %s "$KLUCZ_APK" | tr -d '[:space:]'); unset KLUCZ_APK
+          K=$(printf %s "$KLUCZ_APK" | tr -d '[:space:]'); unset KLUCZ_APK
           if [ -n "$K" ]; then # stały klucz z sekretu: hasło:plik w base64
             PW=${K%%:*}; echo "::add-mask::$PW"; echo "::add-mask::${K#*:}"; printf %s "${K#*:}" | base64 -d > ~/g/k.keystore; AL=krewistal; touch ~/g/staly
           else
