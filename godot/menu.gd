@@ -119,7 +119,7 @@ func _hb(o := 10) -> HBoxContainer:
 
 func _okno(szer: float, wys: float, tyt: String, zamk: Callable) -> VBoxContainer: # wyśrodkowane okno z przewijaną treścią
 	var tlo := ColorRect.new()
-	tlo.color = Color(0, 0, 0, 0.55)
+	tlo.color = Color(0, 0, 0, 0.35 if ekran == "smierc" else 0.55)
 	add_child(tlo)
 	tlo.size = get_viewport_rect().size
 	var p := PanelContainer.new()
@@ -291,7 +291,7 @@ func _wybor() -> void:
 			return
 		G.zacznij(Rzeczy.nowy(k)), st == null))
 	v.add_child(_prz("Wróć do ogniska", wstecz, false, 48))
-	for q in [["‹", -1, 0.56], ["›", 1, 0.94]]:
+	for q in [["‹", -1, 0.48], ["›", 1, 0.94]]:
 		var b := _prz(q[0], func():
 			potw = false
 			G.lob_wyb = Dane.CAST[(Dane.CAST.find(k) + q[1] + 4) % 4]

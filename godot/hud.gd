@@ -17,6 +17,8 @@ var mapa_t := 0.0
 var duza := false
 var winieta: Texture2D
 var ik := {}
+var lw := 0.0               # wcięcia ekranu (aparat, zaokrąglenia)
+var pw := 0.0
 
 
 func _ready() -> void:
@@ -57,7 +59,7 @@ func powiedz(s: String, c := Color("e9dfc9")) -> void:
 
 
 func _uklad() -> Dictionary: # przyciski: środek, promień
-	var s := size
+	var s := size - Vector2(pw, 0)
 	var r := {
 		"light": [Vector2(s.x - 118, s.y - 112), 74.0],
 		"heavy": [Vector2(s.x - 262, s.y - 82), 52.0],
@@ -72,15 +74,15 @@ func _uklad() -> Dictionary: # przyciski: środek, promień
 
 
 func _r_torba() -> Rect2:
-	return Rect2(size.x - 72, 226, 56, 56)
+	return Rect2(size.x - pw - 72, 226, 56, 56)
 
 
 func _r_menu() -> Rect2:
-	return Rect2(size.x - 138, 226, 56, 56)
+	return Rect2(size.x - pw - 138, 226, 56, 56)
 
 
 func _r_mapa() -> Rect2:
-	return Rect2(size.x / 2 - 220, size.y / 2 - 220, 440, 440) if duza else Rect2(size.x - 206, 14, 192, 192)
+	return Rect2(size.x / 2 - 220, size.y / 2 - 220, 440, 440) if duza else Rect2(size.x - pw - 206, 14, 192, 192)
 
 
 func _r_ctx() -> Rect2:
@@ -145,6 +147,12 @@ func _process(dt: float) -> void:
 	if not visible or not G.L:
 		return
 	size = get_viewport_rect().size
+	var ob := DisplayServer.get_display_safe_area()
+	var ek := DisplayServer.window_get_size()
+	if OS.has_feature("mobile") and ek.x > 0:
+		var m := size.x / ek.x
+		lw = clampf(ob.position.x * m, 0, 90)
+		pw = clampf((ek.x - ob.end.x) * m, 0, 90)
 	if G.pauza:
 		wc.clear()
 		palec = -1
@@ -226,19 +234,19 @@ func _draw() -> void:
 	var ca := Rect2(Vector2.ZERO, size)
 	draw_texture_rect(winieta, ca, false, Color(0, 0, 0, 0.62))
 	var low: float = P.hp / D.hp
-	var bol: float = minf(1, G.bol * 0.8 + ((0.3 - low) * 1.6 * (0.7 + 0.3 * sin(G.czas * 5)) if low < 0.3 else 0.0))
+	var bol: float = minf(1, G.bol * 0.8 + ((0.3 - low) * 1.6 * (0.7 + 0.3 * sin(G.czas * 5)) if low < 0.3 and P.st != "dead" else 0.0))
 	if bol > 0.01:
 		draw_texture_rect(winieta, ca, false, Color(0.5, 0.0, 0.0, bol * 0.9))
 	if P.st == "dead":
-		draw_rect(ca, Color(0.08, 0.0, 0.0, 0.4))
+		draw_rect(ca, Color(0.08, 0.0, 0.0, 0.25))
 	_podpisy()
 	# kule życia i furii
-	_kula(Vector2(66, 66), 46, low, Color(0.66, 0.05, 0.035), "%d" % ceili(P.hp))
-	_kula(Vector2(170, 56), 34, P.rage / 100.0, Color(0.78, 0.4, 0.05), "%d" % int(P.rage))
-	pisz(Vector2(220, 42), "Poziom %d" % H.lvl, 21, Color("e6cf9c"))
-	pisz(Vector2(220, 68), "%d zł" % H.gold, 19, Color("e8c25a"))
-	draw_rect(Rect2(220, 78, 170, 6), Color(0, 0, 0, 0.6))
-	draw_rect(Rect2(220, 78, 170.0 * H.xp / Rzeczy.need(int(H.lvl)), 6), Color("b98b3c"))
+	_kula(Vector2(lw + 66, 66), 46, low, Color(0.66, 0.05, 0.035), "%d" % ceili(P.hp))
+	_kula(Vector2(lw + 170, 56), 34, P.rage / 100.0, Color(0.78, 0.4, 0.05), "%d" % int(P.rage))
+	pisz(Vector2(lw + 220, 42), "Poziom %d" % H.lvl, 21, Color("e6cf9c"))
+	pisz(Vector2(lw + 220, 68), "%d zł" % H.gold, 19, Color("e8c25a"))
+	draw_rect(Rect2(lw + 220, 78, 170, 6), Color(0, 0, 0, 0.6))
+	draw_rect(Rect2(lw + 220, 78, 170.0 * H.xp / Rzeczy.need(int(H.lvl)), 6), Color("b98b3c"))
 	var bf := []
 	for k: String in P.buff:
 		if P.buff[k] > 0:
@@ -247,7 +255,7 @@ func _draw() -> void:
 		bf.append("Trucizna")
 	if P.slow > 0:
 		bf.append("Spowolnienie")
-	pisz(Vector2(24, 142), "  ·  ".join(bf), 18, Color("d8c08c"))
+	pisz(Vector2(lw + 24, 142), "  ·  ".join(bf), 18, Color("d8c08c"))
 	# strażnik albo cel
 	var be: Wrog = G.boss_e
 	if be and be.seen and be.st != "dead":
@@ -263,14 +271,14 @@ func _draw() -> void:
 		pisz(Vector2(size.x / 2 - 260, 52), c[1], 16, Color("a99a80"), HORIZONTAL_ALIGNMENT_CENTER, 520)
 	_mapka()
 	if Dane.opcje.kl:
-		pisz(Vector2(400, 42), "%d kl./s" % Engine.get_frames_per_second(), 17, Color("9fd36a"))
+		pisz(Vector2(lw + 400, 42), "%d kl./s" % Engine.get_frames_per_second(), 17, Color("9fd36a"))
 	for q in [[_r_torba(), "bag", nowe or H.pts + H.tp > 0], [_r_menu(), "menu", false]]:
 		draw_rect(q[0], Color(0.1, 0.06, 0.05, 0.8))
 		draw_rect(q[0], Color("e0ab58") if q[2] else Color(0.5, 0.37, 0.22), false, 2)
 		draw_texture_rect(ik[q[1]], (q[0] as Rect2).grow(-9), false, Color("f0dfb8"))
 	if P.st != "dead":
 		_przyciski(P, D, H)
-		var c := srodek if palec >= 0 else Vector2(150, size.y - 140)
+		var c := srodek if palec >= 0 else Vector2(lw + 150, size.y - 140)
 		var al := 1.0 if palec >= 0 else 0.45
 		draw_circle(c, 84, Color(0, 0, 0, 0.25 * al))
 		draw_arc(c, 84, 0, TAU, 48, Color(0.6, 0.45, 0.28, 0.7 * al), 3, true)
