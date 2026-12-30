@@ -75,6 +75,7 @@ func _start() -> void:
 	w["karta"] = RenderingServer.get_video_adapter_name()
 	Engine.max_fps = 0
 	await kl(25)
+	Dane.opcje.kl = true
 	await zrzut("01_ognisko")
 	G.lob_wyb = "pal"
 	G.ui.pokaz("wybor")

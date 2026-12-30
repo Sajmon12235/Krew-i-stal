@@ -17,7 +17,7 @@ var kit := {}          # elementy lochów
 var ikony: Texture2D
 var czc: Font
 var czc_b: Font
-var opcje := {"graf": "srednia", "v": {"ogolna": 100, "muzyka": 100, "otoczenie": 100, "efekty": 100, "kroki": 100}, "cisza": false, "bohater": "orc"}
+var opcje := {"graf": "srednia", "v": {"ogolna": 100, "muzyka": 100, "otoczenie": 100, "efekty": 100, "kroki": 100}, "cisza": false, "kl": false, "bohater": "orc"}
 
 const IK := ["light", "heavy", "crit", "dash", "roar", "block", "pot", "axe", "off", "helm", "armor", "boots", "amulet", "ring", "bag", "menu", "snd", "mut", "exit", "film"]
 const CAST := ["orc", "elf", "pal", "dem"]
@@ -60,6 +60,7 @@ func _ready() -> void:
 	if cf.load("user://opcje.cfg") == OK:
 		opcje.graf = cf.get_value("o", "graf", "srednia")
 		opcje.cisza = cf.get_value("o", "cisza", false)
+		opcje.kl = cf.get_value("o", "kl", false)
 		opcje.bohater = cf.get_value("o", "bohater", "orc")
 		for q: String in opcje.v:
 			opcje.v[q] = cf.get_value("v", q, 100)
@@ -78,7 +79,7 @@ func _ready() -> void:
 
 func zapisz_opcje() -> void:
 	var cf := ConfigFile.new()
-	for q in ["graf", "cisza", "bohater"]:
+	for q in ["graf", "cisza", "bohater", "kl"]:
 		cf.set_value("o", q, opcje[q])
 	for q: String in opcje.v:
 		cf.set_value("v", q, opcje.v[q])

@@ -141,7 +141,7 @@ func plomienie(tor: Array, kol: Color) -> void: # pochodnie i misy na cały pozi
 			var p := Vector3(T.x, T.y - 0.12, T.z)
 			if T.get("big", 0):
 				p += Vector3(cos(i * 2.4) * 0.17, 0, sin(i * 2.4) * 0.17)
-			l.append([Transform3D(Vector3.ZERO, Vector3(s, i / 6.0 + float(T.s), 0), Vector3(0.667, 0.17 * s, 0.27 * s), p), Color(kol.r, kol.g, kol.b, 0.75), Color(128 + 256, 0, 0, 0)])
+			l.append([Transform3D(Vector3.ZERO, Vector3(s, i / 6.0 + float(T.s), 0), Vector3(0.667, 0.17 * s, 0.27 * s), p), Color(kol.r, kol.g, kol.b, 0.42), Color(128 + 256, 0, 0, 0)])
 	mp.instance_count = maxi(1, l.size())
 	if l.is_empty():
 		mp.set_instance_transform(0, Transform3D(Vector3.ZERO, Vector3.ZERO, Vector3(1, 0, 0), Vector3(0, -900, 0)))

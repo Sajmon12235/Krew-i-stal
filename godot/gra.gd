@@ -144,11 +144,11 @@ func _swiat() -> void:
 	env.tonemap_exposure = 1.33
 	env.tonemap_white = 12.0
 	env.glow_enabled = true
-	env.glow_intensity = 0.7
+	env.glow_intensity = 0.38
 	env.glow_strength = 0.95
 	env.glow_bloom = 0.0
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
-	env.glow_hdr_threshold = 0.9
+	env.glow_hdr_threshold = 1.0
 	env.glow_hdr_scale = 1.6
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 0.94
@@ -2257,8 +2257,8 @@ func _lobby_buduj() -> void:
 			f.dodaj(Dane.przed.bow00.m, Dane.mat_kosci)
 		var s: Dictionary = p.h.seats[k]
 		lob.h[k] = {"f": f, "kl": {"d": q.d, "n": int(q.n), "b": p.daj(q.b).to_vector3_array()}, "s": s, "t": randf() * float(q.d), "nb": int(q.nb), "stoi": false}
-		if k == "pal": # tarcza oparta o kłodę ma osobną siatkę
-			pass
+		for cz in f.czesci:
+			cz.custom_aabb = AABB(Vector3(-10, -5, -10), Vector3(200, 20, 200))
 
 
 func do_tytulu() -> void:

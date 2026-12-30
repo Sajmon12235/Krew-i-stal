@@ -144,6 +144,7 @@ func _input(e: InputEvent) -> void:
 func _process(dt: float) -> void:
 	if not visible or not G.L:
 		return
+	size = get_viewport_rect().size
 	if G.pauza:
 		wc.clear()
 		palec = -1
@@ -261,6 +262,8 @@ func _draw() -> void:
 		pisz(Vector2(size.x / 2 - 260, 30), c[0], 20, Color("e6cf9c"), HORIZONTAL_ALIGNMENT_CENTER, 520)
 		pisz(Vector2(size.x / 2 - 260, 52), c[1], 16, Color("a99a80"), HORIZONTAL_ALIGNMENT_CENTER, 520)
 	_mapka()
+	if Dane.opcje.kl:
+		pisz(Vector2(400, 42), "%d kl./s" % Engine.get_frames_per_second(), 17, Color("9fd36a"))
 	for q in [[_r_torba(), "bag", nowe or H.pts + H.tp > 0], [_r_menu(), "menu", false]]:
 		draw_rect(q[0], Color(0.1, 0.06, 0.05, 0.8))
 		draw_rect(q[0], Color("e0ab58") if q[2] else Color(0.5, 0.37, 0.22), false, 2)

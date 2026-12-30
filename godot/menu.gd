@@ -120,8 +120,8 @@ func _hb(o := 10) -> HBoxContainer:
 func _okno(szer: float, wys: float, tyt: String, zamk: Callable) -> VBoxContainer: # wyśrodkowane okno z przewijaną treścią
 	var tlo := ColorRect.new()
 	tlo.color = Color(0, 0, 0, 0.55)
-	tlo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(tlo)
+	tlo.size = get_viewport_rect().size
 	var p := PanelContainer.new()
 	var s := get_viewport_rect().size
 	var w := minf(szer, s.x - 40)
@@ -205,10 +205,10 @@ func _lewa(szer: float) -> VBoxContainer:
 	var t := TextureRect.new()
 	t.texture = g
 	t.stretch_mode = TextureRect.STRETCH_SCALE
-	t.set_anchors_preset(Control.PRESET_FULL_RECT)
-	t.anchor_right = 0.7
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(t)
+	t.size = get_viewport_rect().size * Vector2(0.72, 1)
 	var v := _vb(12)
 	v.position = Vector2(56, 24)
 	v.size = Vector2(szer, get_viewport_rect().size.y - 48)
@@ -411,6 +411,10 @@ func _opcje() -> void:
 		Dane.opcje.cisza = not Dane.opcje.cisza
 		Dane.zapisz_opcje()
 		Snd.poziomy()
+		rysuj()))
+	v.add_child(_prz("Licznik klatek: włączony" if Dane.opcje.kl else "Licznik klatek: wyłączony", func():
+		Dane.opcje.kl = not Dane.opcje.kl
+		Dane.zapisz_opcje()
 		rysuj()))
 
 

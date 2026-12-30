@@ -840,6 +840,7 @@ func poza(dt: float) -> void:
 	if st == "dead":
 		if fig.lot.size():
 			fig.lec(dt)
+			fig.param("i_blysk", Vector3(1.0, 0.86, 0.7) * fl)
 			return
 		nowy = "death"
 	elif st == "atk" and kl.has("a_" + anim):
@@ -899,7 +900,7 @@ func poza(dt: float) -> void:
 	if elite:
 		var pu := 0.11 + 0.04 * sin(G.czas * 4)
 		bl = Dane.v3(elite.g) * pu
-	bl += Vector3(1.6, 1.38, 1.1) * fl
+	bl += Vector3(1.0, 0.86, 0.7) * fl
 	fig.param("i_blysk", bl)
 
 
