@@ -57,6 +57,7 @@ var akt: Aktual
 var hud: Hud
 var gl: Array = []         # światła tej klatki
 var smugi: Array = []      # ślad ostrza: [t, a, b]
+var smugi2: Array = []     # drugi topór Siepacza
 var smuga_m: ImmediateMesh
 var smuga_n: MeshInstance3D
 var strzaly_n: Array = []
@@ -312,9 +313,12 @@ func ubierz() -> void: # broń i tarcza w rękach takie, jakie są założone
 		k = Rzeczy.klucz(HERO, H.eq.off)
 		wlasna = not Dane.przed.has(k)
 		fig.czesci[2].visible = wlasna
+		zar = Dane.v3(Dane.D.RAR[int(H.eq.off.r)].g) * 0.2 if HERO == "orc" and int(H.eq.off.r) else Vector3.ZERO
+		fig.czesci[2].set_instance_shader_parameter("i_zar", zar)
 		if not wlasna:
 			tarcz.mesh = Dane.przed[k].m
 			tarcz.visible = true
+			tarcz.set_instance_shader_parameter("i_zar", zar)
 
 
 func sprzataj() -> void:
@@ -684,6 +688,7 @@ func uzyj(k: String) -> bool:
 		var miecz := HERO != "orc"
 		Snd.sfx("zamach_miecz" if miecz else "zamach_topor", 0.8 if k == "light" else 1.0, maxf(0, s.hit / P.rate - (0.17 if miecz else 0.22)), 1.0 if k == "light" else 0.84)
 	smugi = []
+	smugi2 = []
 	return true
 
 
@@ -796,7 +801,7 @@ func _cios() -> void:
 	var lv: float = 1 + (H.sk[k] - 1) * 0.18
 	P.done = true
 	var n := 0
-	var mr := -0.35 if HC.get("mir", false) else 0.35
+	var mr := (0.0 if HERO == "orc" else -0.35) if HC.get("mir", false) or HERO == "orc" else 0.35
 	var ix := px + sn * 1.7 + cs * mr
 	var iz := pz + cs * 1.7 - sn * mr
 	var R0: float = {"light": 2.5, "heavy": 2.7, "crit": 4.1}[k]
@@ -815,11 +820,11 @@ func _cios() -> void:
 		rani(e, randf_range(D.lo, D.hi) * s.mul * lv * (1.6 if HERO == "pal" and k == "crit" and e.b.has("bone") else 1.0), {"kb": {"light": 2.2, "heavy": 7, "crit": 9}[k], "stun": {"light": 0.0, "heavy": 0.45, "crit": 1.5}[k], "x": cx, "z": cz, "big": 0 if lek else 1, "leech": 1})
 	uderz_rzeczy(cx, cz, R0, P.a if lek else null)
 	if lek:
-		if HERO == "dem" and ma("wall"):
+		if (HERO == "dem" or HERO == "orc") and ma("wall"):
 			P.cut3 = (P.cut3 + 1) % 3
 			if P.cut3 == 0:
 				fx.pierscien(px, pz, 4, Color(2.4, 0.4, 0.08))
-				Snd.play("fire")
+				Snd.play("fire" if HERO == "dem" else "boom")
 				for e: Wrog in foes.duplicate():
 					if e.st != "dead" and Vector2(e.x - px, e.z - pz).length() < 3.5 + e.r:
 						rani(e, randf_range(D.lo, D.hi) * 0.8, {"kb": 4, "x": px, "z": pz, "big": 1})
@@ -1830,15 +1835,19 @@ func _ostrze(t0: float) -> void: # świetlny ślad dokładnie po torze broni
 	var kon := minf(fig.t, c[1])
 	var gl_ := 0.55 if HERO == "orc" else 0.45
 	var gh_ := 1.75 if HERO == "orc" else 2.1
+	var rece := [[24, smugi]] # Siepacz: na zmianę, ciężkie ciosy oburącz
+	if HERO == "orc":
+		rece = {"Light_Attack": [[24, smugi]], "Light_Attack2": [[25, smugi2]]}.get(fig.klip, [[24, smugi], [25, smugi2]])
 	while t < kon:
 		var x: float = clampf(t / float(kl.d), 0, 1) * (int(kl.n) - 1)
 		var i := mini(int(x), int(kl.n) - 2)
-		var o := (i * fig.nb + 24) * 4
-		var o2 := o + fig.nb * 4
 		var fr := x - i
-		var y := b[o + 1].lerp(b[o2 + 1], fr)
-		var p := b[o + 3].lerp(b[o2 + 3], fr)
-		smugi.append([czas - (fig.t - t) / fig.tempo, fig.transform * (p + y * gl_), fig.transform * (p + y * gh_)])
+		for r in rece:
+			var o: int = (i * fig.nb + r[0]) * 4
+			var o2 := o + fig.nb * 4
+			var y := b[o + 1].lerp(b[o2 + 1], fr)
+			var p := b[o + 3].lerp(b[o2 + 3], fr)
+			r[1].append([czas - (fig.t - t) / fig.tempo, fig.transform * (p + y * gl_), fig.transform * (p + y * gh_)])
 		t += 0.008
 
 
@@ -2042,9 +2051,10 @@ func _pochodnie(dt: float) -> void:
 
 func _smuga() -> void:
 	smuga_m.clear_surfaces()
-	while smugi.size() and czas - smugi[0][0] > 0.17:
-		smugi.pop_front()
-	if smugi.size() < 2 or tryb != "gra":
+	for l: Array in [smugi, smugi2]:
+		while l.size() and czas - l[0][0] > 0.17:
+			l.pop_front()
+	if maxi(smugi.size(), smugi2.size()) < 2 or tryb != "gra":
 		return
 	var c := Color(1, 0.6, 0.25)
 	if P.buff.get("roar", 0.0) > 0:
@@ -2052,14 +2062,15 @@ func _smuga() -> void:
 	elif HC.has("vt"):
 		c = Dane.kol(HC.vt) * 1.2
 	smuga_m.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in smugi.size() - 1:
-		var a = smugi[i]
-		var b = smugi[i + 1]
-		var fa := pow(1 - clampf((czas - a[0]) / 0.17, 0, 1), 1.6) * 0.6
-		var fb := pow(1 - clampf((czas - b[0]) / 0.17, 0, 1), 1.6) * 0.6
-		for q in [[a[1], fa * 0.1], [a[2], fa], [b[2], fb], [a[1], fa * 0.1], [b[2], fb], [b[1], fb * 0.1]]:
-			smuga_m.surface_set_color(Color(c.r, c.g, c.b, q[1]))
-			smuga_m.surface_add_vertex(q[0])
+	for l: Array in [smugi, smugi2]:
+		for i in l.size() - 1:
+			var a = l[i]
+			var b = l[i + 1]
+			var fa := pow(1 - clampf((czas - a[0]) / 0.17, 0, 1), 1.6) * 0.6
+			var fb := pow(1 - clampf((czas - b[0]) / 0.17, 0, 1), 1.6) * 0.6
+			for q in [[a[1], fa * 0.1], [a[2], fa], [b[2], fb], [a[1], fa * 0.1], [b[2], fb], [b[1], fb * 0.1]]:
+				smuga_m.surface_set_color(Color(c.r, c.g, c.b, q[1]))
+				smuga_m.surface_add_vertex(q[0])
 	smuga_m.surface_end()
 
 

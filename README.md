@@ -39,7 +39,7 @@ Z każdego piętra da się wrócić schodami na powierzchnię, a gra pamięta na
 
 ## Bohaterowie
 
-- **Siepacz**: ork z toporem i tarczą, walczy w zwarciu.
+- **Siepacz**: ork z dwoma toporami, bije na zmianę obiema rękami, a ciężkie ciosy zadaje oburącz.
 - **Łuczniczka**: mroczna elfka z łukiem, walczy z dystansu. Model wyrzeźbiony od zera dla tej gry. Mniej życia, więcej trafień krytycznych.
 
 - **Paladyn**: rycerz z mieczem i tarczą. Uświęca ziemię, razi nieumarłych światłem i leczy się modlitwą.
@@ -56,7 +56,7 @@ Każda postać ma osobny zapis.
 | 1 / L | Miażdżenie / Gniew księżyca / Słup światła |
 | Spacja | Szarża / Unik / Szarża wiary |
 | 2 / R | Ryk krwi / Łaska lasu / Modlitwa |
-| F (trzymaj) | blok tarczą; blok w ostatniej chwili odbija pociski, atak zza tarczy to uderzenie (ork i paladyn) |
+| F (trzymaj) | blok tarczą; blok w ostatniej chwili odbija pociski, atak zza tarczy to uderzenie (paladyn) |
 | Q | mikstura |
 | E | użyj |
 | I, C, M | ekwipunek, rozwój, mapa |

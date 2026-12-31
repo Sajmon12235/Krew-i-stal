@@ -54,6 +54,8 @@ func zbuduj(G, roz: Vector2) -> void:
 			if Dane.przed.has(k):
 				fig.czesci[2].visible = false
 				tarcz = _rzecz(sv, k)
+				if G.HERO == "orc" and int(H.eq.off.r):
+					tarcz.set_instance_shader_parameter("i_zar", Dane.v3(Dane.D.RAR[int(H.eq.off.r)].g) * 0.2)
 	fig.param("i_studio", 1.0)
 	var c := Camera3D.new()
 	sv.add_child(c)

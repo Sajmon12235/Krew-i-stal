@@ -251,6 +251,33 @@ func _start() -> void:
 	G.HC = hcc
 	await kl(5)
 	await zrzut("41_postacie")
+	for x in rzad.get_children():
+		x.queue_free()
+	var heq: Dictionary = G.H.eq
+	for o in [["orc", 1, 1], ["orc", 2, 0], ["orc", 3, 2], ["orc", 4, 3], ["pal", 2, 2], ["dem", 4, 3], ["elf", 4, 1]]: # znajdowane bronie w rękach
+		G.HERO = o[0]
+		G.HC = Dane.D.HEROES[o[0]]
+		G.H.eq = {"axe": {"s": "axe", "r": o[2], "n": G.HC.weapons[o[1]]}, "off": {"s": "off", "r": o[2], "n": G.HC.off[1][mini(o[1], G.HC.off[1].size() - 1)]}}
+		var pp := Podglad.new()
+		rzad.add_child(pp)
+		pp.zbuduj(G, Vector2(195, 372))
+	G.H.eq = heq
+	G.HERO = hh
+	G.HC = hcc
+	Podglad.yaw = 0.0
+	await kl(5)
+	await zrzut("41_bronie")
+	var st := Rzeczy.nowy("orc") # stary zapis z tarczą
+	st.eq.off = {"s": "off", "r": 1, "n": "Puklerz Wilka", "l": 4, "b": 9, "blk": 80, "a": {"hp": 5}, "id": 0}
+	st.sk.block = 3
+	var kop = Rzeczy.wczytaj("orc")
+	Rzeczy.zapisz(st)
+	var od = Rzeczy.wczytaj("orc")
+	sprawdz(od.eq.off.n == "Ciężki topór Wilka" and not od.eq.off.has("blk") and od.eq.off.a.dmg > 0 and int(od.tp) == 2, "stary zapis Siepacza: %s" % [od.eq.off])
+	if kop:
+		Rzeczy.zapisz(kop)
+	else:
+		Rzeczy.usun("orc")
 	G.ui.karta = "ch"
 	G.ui.rysuj()
 	await kl(4)

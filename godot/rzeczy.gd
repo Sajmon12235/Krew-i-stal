@@ -26,7 +26,27 @@ static func wczytaj(kto: String):
 	var h = JSON.parse_string(FileAccess.get_file_as_string(plik(kto)))
 	if not h is Dictionary or not h.has("eq"):
 		return null
+	if kto == "orc":
+		_dwa_topory(h)
+	if hc(kto).get("nosh", false) and h.sk.get("block", 1) > 1: # bez tarczy punkty z bloku wracają do rozdania
+		h.tp += int(h.sk.block) - 1
+		h.sk.block = 1
 	return h
+
+
+static func _dwa_topory(h: Dictionary) -> void: # tarcze ze starszych zapisów Siepacza stają się drugim toporem
+	var naz := {"Kolczasta tarcza": "Drugi topór", "Puklerz": "Ciężki topór", "Pawęż": "Berdysz"}
+	for it in [h.eq.off] + h.inv:
+		if not it or it.s != "off" or not it.has("blk"):
+			continue
+		it.erase("blk")
+		it.erase("b")
+		it.a.dmg = it.a.get("dmg", 0) + roundi((4 + it.l * 1.2) * (1 + it.r * 0.12))
+		for k: String in naz:
+			it.n = String(it.n).replace(k, naz[k])
+		if it.has("p"):
+			it.n = hc("orc").leg[2].n
+			it.d = hc("orc").leg[2].d
 
 
 static func usun(kto: String) -> void:
@@ -154,13 +174,13 @@ static func rodzaj(kto: String, s: String) -> String: # jak wygląda przedmiot
 	if s == "axe":
 		return {"orc": "axe", "elf": "bow", "pal": "sword", "dem": "sword"}[kto]
 	if s == "off":
-		return {"orc": "shield", "elf": "quiver", "pal": "crest", "dem": "relic"}[kto]
+		return {"orc": "axe", "elf": "quiver", "pal": "crest", "dem": "relic"}[kto]
 	return s
 
 
 static func odmiana(kto: String, it: Dictionary) -> int:
 	if int(it.r) == 3 and it.has("p"):
-		return {"axe": 4 if it.p == "burn" else 1, "off": 2, "helm": 2}.get(it.s, 0)
+		return {"axe": 4 if it.p == "burn" else 1, "off": 1 if kto == "orc" else 2, "helm": 2}.get(it.s, 0)
 	var v := 0
 	var l := 0
 	var b := bazy(kto, it.s)
