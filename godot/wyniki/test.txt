@@ -2,111 +2,111 @@ Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
 Vulkan 1.4.354 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
 
 KREWISTAL_GOTOWE
-ZRZUT 01_ognisko 12756 ms kl/s 2
-ZRZUT 02_wybor 20039 ms kl/s 7
-ZRZUT 02_wybor_elf 27005 ms kl/s 8
-ZRZUT 03_aktualizacja 28215 ms kl/s 2
-ZRZUT 03_opcje 31008 ms kl/s 5
-ZRZUT 04_las 34722 ms kl/s 13
-ZRZUT 04_wrogowie0 36215 ms kl/s 7
-ZRZUT 04_wrogowie1 37555 ms kl/s 6
-ZRZUT 04_wrogowie2 38954 ms kl/s 7
-ZRZUT 04_wrogowie3 40295 ms kl/s 4
-ZRZUT 04_nogi_orc_Idle 41283 ms kl/s 6
-ZRZUT 04_nogi_orc_Run 41846 ms kl/s 6
-ZRZUT 04_nogi_orc_Light_Attack 42414 ms kl/s 6
-ZRZUT 04_nogi_orc_Heavy_Attack 42973 ms kl/s 4
-ZRZUT 04_nogi_pal_Idle 43884 ms kl/s 5
-ZRZUT 04_nogi_pal_Run 44409 ms kl/s 5
-ZRZUT 04_nogi_pal_Light_Attack 44935 ms kl/s 5
-ZRZUT 04_nogi_pal_Heavy_Attack 45463 ms kl/s 5
-ZRZUT 04_nogi_elf_Idle 46419 ms kl/s 3
-ZRZUT 04_nogi_elf_Run 46965 ms kl/s 7
-ZRZUT 04_nogi_elf_Light_Attack 47519 ms kl/s 7
-ZRZUT 04_nogi_elf_Heavy_Attack 48067 ms kl/s 3
-ZRZUT 04_nogi_dem_Idle 48977 ms kl/s 4
-ZRZUT 04_nogi_dem_Run 49509 ms kl/s 4
-ZRZUT 04_nogi_dem_Light_Attack 50037 ms kl/s 6
-ZRZUT 04_nogi_dem_Heavy_Attack 50565 ms kl/s 6
-ZRZUT 05_bieg 53384 ms kl/s 15
-ZRZUT 06_las_walka 57096 ms kl/s 10
-ZRZUT 06_las_29 58943 ms kl/s 2
-ZRZUT 06_las_22 60886 ms kl/s 3
-ZRZUT 06_las_41 62409 ms kl/s 4
-ZRZUT 07_brama_pod 64342 ms kl/s 10
-ZRZUT 08_zamek 66113 ms kl/s 12
-ZRZUT 09_otchlan_brama 67891 ms kl/s 12
-ZRZUT 10_pod1_orc 70501 ms kl/s 14
-ZRZUT 10_pod1_straznik 74951 ms kl/s 19
-PIETRO pod1 budowa 41 ms, wrogow 33, lupow 0
-ZRZUT 11_pod2_orc 78016 ms kl/s 18
-ZRZUT 11_pod2_straznik 82708 ms kl/s 17
-PIETRO pod2 budowa 45 ms, wrogow 41, lupow 6
-ZRZUT 12_pod3_pal 85924 ms kl/s 19
-ZRZUT 12_pod3_straznik 90398 ms kl/s 17
-ZRZUT 12_pod3_po 91843 ms kl/s 16
-PIETRO pod3 budowa 44 ms, wrogow 39, lupow 10
-ZRZUT 13_pod4_pal 93253 ms kl/s 10
-ZRZUT 13_pod4_straznik 97862 ms kl/s 18
-PIETRO pod4 budowa 48 ms, wrogow 43, lupow 15
-ZRZUT 14_jas1_elf 101798 ms kl/s 13
-ZRZUT 14_jas1_straznik 106447 ms kl/s 17
-PIETRO jas1 budowa 54 ms, wrogow 54, lupow 14
-ZRZUT 15_jas2_elf 109510 ms kl/s 19
-ZRZUT 15_jas2_straznik 114509 ms kl/s 15
-PIETRO jas2 budowa 46 ms, wrogow 47, lupow 16
-ZRZUT 16_jas3_elf 118330 ms kl/s 18
-ZRZUT 16_jas3_straznik 122551 ms kl/s 17
-ZRZUT 16_jas3_po 124029 ms kl/s 14
-PIETRO jas3 budowa 54 ms, wrogow 56, lupow 14
-ZRZUT 17_jas4_dem 125154 ms kl/s 10
-ZRZUT 17_jas4_straznik 129983 ms kl/s 16
-PIETRO jas4 budowa 77 ms, wrogow 47, lupow 15
-ZRZUT 18_loch1_dem 133490 ms kl/s 17
-ZRZUT 18_loch1_straznik 137818 ms kl/s 20
-PIETRO loch1 budowa 61 ms, wrogow 61, lupow 12
-ZRZUT 19_loch2_dem 140050 ms kl/s 21
-ZRZUT 19_loch2_straznik 144876 ms kl/s 16
-PIETRO loch2 budowa 41 ms, wrogow 61, lupow 18
-ZRZUT 20_loch3_orc 148556 ms kl/s 16
-ZRZUT 20_loch3_straznik 153105 ms kl/s 18
-ZRZUT 20_loch3_po 154749 ms kl/s 20
-PIETRO loch3 budowa 60 ms, wrogow 56, lupow 9
-ZRZUT 21_loch4_orc 157482 ms kl/s 18
-ZRZUT 21_loch4_straznik 162269 ms kl/s 17
-PIETRO loch4 budowa 42 ms, wrogow 52, lupow 14
-ZRZUT 22_loch5_pal 165407 ms kl/s 17
-ZRZUT 22_loch5_straznik 169945 ms kl/s 17
-PIETRO loch5 budowa 64 ms, wrogow 39, lupow 16
-ZRZUT 23_otch1_elf 172932 ms kl/s 17
-ZRZUT 23_otch1_straznik 177929 ms kl/s 14
-PIETRO otch1 budowa 49 ms, wrogow 51, lupow 4
-ZRZUT 24_otch2_elf 181876 ms kl/s 18
-ZRZUT 24_otch2_straznik 186699 ms kl/s 18
-ZRZUT 24_otch2_po 188712 ms kl/s 8
-PIETRO otch2 budowa 46 ms, wrogow 58, lupow 17
-ZRZUT 25_otch3_dem 190944 ms kl/s 18
-ZRZUT 25_otch3_straznik 195021 ms kl/s 20
-PIETRO otch3 budowa 86 ms, wrogow 54, lupow 11
-ZRZUT 26_otch4_dem 198328 ms kl/s 21
-ZRZUT 26_otch4_straznik 203125 ms kl/s 16
-PIETRO otch4 budowa 48 ms, wrogow 61, lupow 14
-ZRZUT 27_otch5_orc 206261 ms kl/s 17
-ZRZUT 27_otch5_straznik 210884 ms kl/s 18
-PIETRO otch5 budowa 51 ms, wrogow 45, lupow 14
-ZRZUT 28_loch7_orc 213591 ms kl/s 17
-ZRZUT 28_loch7_straznik 218257 ms kl/s 18
-ZRZUT 28_loch7_po 220242 ms kl/s 14
-PIETRO loch7 budowa 49 ms, wrogow 57, lupow 10
-ZRZUT 40_torba 221945 ms kl/s 4
-ZRZUT 41_postacie 223434 ms kl/s 5
-ZRZUT 41_bronie 225337 ms kl/s 4
-ZRZUT 41_rozwoj 226311 ms kl/s 3
-ZRZUT 42_sklep 227301 ms kl/s 6
-ZRZUT 43_pauza 228344 ms kl/s 6
-ZRZUT 44_smierc 240856 ms kl/s 17
-ZRZUT 45_tytul_z_zapisem 245305 ms kl/s 5
-WYNIK {"bledy":[],"czas_s":245,"karta":"llvmpipe (LLVM 22.1.2, 256 bits)","ok":true,"rysowan":110,"trojkatow":435697,"zrzuty":85}
+ZRZUT 01_ognisko 13326 ms kl/s 2
+ZRZUT 02_wybor 20709 ms kl/s 5
+ZRZUT 02_wybor_elf 28030 ms kl/s 7
+ZRZUT 03_aktualizacja 29269 ms kl/s 2
+ZRZUT 03_opcje 32174 ms kl/s 6
+ZRZUT 04_las 36093 ms kl/s 15
+ZRZUT 04_wrogowie0 37680 ms kl/s 8
+ZRZUT 04_wrogowie1 39081 ms kl/s 4
+ZRZUT 04_wrogowie2 40525 ms kl/s 7
+ZRZUT 04_wrogowie3 41928 ms kl/s 3
+ZRZUT 04_nogi_orc_Idle 42962 ms kl/s 7
+ZRZUT 04_nogi_orc_Run 43545 ms kl/s 5
+ZRZUT 04_nogi_orc_Light_Attack 44133 ms kl/s 5
+ZRZUT 04_nogi_orc_Heavy_Attack 44717 ms kl/s 4
+ZRZUT 04_nogi_pal_Idle 45668 ms kl/s 3
+ZRZUT 04_nogi_pal_Run 46206 ms kl/s 6
+ZRZUT 04_nogi_pal_Light_Attack 46751 ms kl/s 6
+ZRZUT 04_nogi_pal_Heavy_Attack 47294 ms kl/s 4
+ZRZUT 04_nogi_elf_Idle 48309 ms kl/s 6
+ZRZUT 04_nogi_elf_Run 48883 ms kl/s 6
+ZRZUT 04_nogi_elf_Light_Attack 49459 ms kl/s 4
+ZRZUT 04_nogi_elf_Heavy_Attack 50034 ms kl/s 4
+ZRZUT 04_nogi_dem_Idle 50979 ms kl/s 3
+ZRZUT 04_nogi_dem_Run 51521 ms kl/s 6
+ZRZUT 04_nogi_dem_Light_Attack 52065 ms kl/s 6
+ZRZUT 04_nogi_dem_Heavy_Attack 52609 ms kl/s 4
+ZRZUT 05_bieg 55646 ms kl/s 14
+ZRZUT 06_las_walka 59654 ms kl/s 9
+ZRZUT 06_las_29 61566 ms kl/s 8
+ZRZUT 06_las_22 63618 ms kl/s 7
+ZRZUT 06_las_41 65283 ms kl/s 2
+ZRZUT 07_brama_pod 67339 ms kl/s 6
+ZRZUT 08_zamek 69119 ms kl/s 5
+ZRZUT 09_otchlan_brama 71002 ms kl/s 8
+ZRZUT 10_pod1_orc 73914 ms kl/s 16
+ZRZUT 10_pod1_straznik 78850 ms kl/s 17
+PIETRO pod1 budowa 44 ms, wrogow 38, lupow 3
+ZRZUT 11_pod2_orc 82254 ms kl/s 14
+ZRZUT 11_pod2_straznik 87676 ms kl/s 15
+PIETRO pod2 budowa 43 ms, wrogow 34, lupow 5
+ZRZUT 12_pod3_pal 90944 ms kl/s 16
+ZRZUT 12_pod3_straznik 95477 ms kl/s 19
+ZRZUT 12_pod3_po 97040 ms kl/s 10
+PIETRO pod3 budowa 48 ms, wrogow 37, lupow 2
+ZRZUT 13_pod4_pal 100301 ms kl/s 15
+ZRZUT 13_pod4_straznik 105259 ms kl/s 14
+PIETRO pod4 budowa 47 ms, wrogow 47, lupow 14
+ZRZUT 14_jas1_elf 109347 ms kl/s 9
+ZRZUT 14_jas1_straznik 114830 ms kl/s 15
+PIETRO jas1 budowa 63 ms, wrogow 44, lupow 13
+ZRZUT 15_jas2_elf 118424 ms kl/s 17
+ZRZUT 15_jas2_straznik 123694 ms kl/s 15
+PIETRO jas2 budowa 55 ms, wrogow 55, lupow 8
+ZRZUT 16_jas3_elf 127862 ms kl/s 17
+ZRZUT 16_jas3_straznik 132794 ms kl/s 16
+ZRZUT 16_jas3_po 134711 ms kl/s 13
+PIETRO jas3 budowa 60 ms, wrogow 53, lupow 14
+ZRZUT 17_jas4_dem 136845 ms kl/s 15
+ZRZUT 17_jas4_straznik 142063 ms kl/s 15
+PIETRO jas4 budowa 80 ms, wrogow 48, lupow 15
+ZRZUT 18_loch1_dem 145695 ms kl/s 17
+ZRZUT 18_loch1_straznik 150307 ms kl/s 17
+PIETRO loch1 budowa 63 ms, wrogow 52, lupow 13
+ZRZUT 19_loch2_dem 153495 ms kl/s 17
+ZRZUT 19_loch2_straznik 158071 ms kl/s 18
+PIETRO loch2 budowa 48 ms, wrogow 48, lupow 7
+ZRZUT 20_loch3_orc 161455 ms kl/s 16
+ZRZUT 20_loch3_straznik 166647 ms kl/s 15
+ZRZUT 20_loch3_po 168614 ms kl/s 15
+PIETRO loch3 budowa 62 ms, wrogow 60, lupow 7
+ZRZUT 21_loch4_orc 171930 ms kl/s 16
+ZRZUT 21_loch4_straznik 176914 ms kl/s 16
+PIETRO loch4 budowa 40 ms, wrogow 51, lupow 13
+ZRZUT 22_loch5_pal 180136 ms kl/s 16
+ZRZUT 22_loch5_straznik 184761 ms kl/s 18
+PIETRO loch5 budowa 63 ms, wrogow 39, lupow 15
+ZRZUT 23_otch1_elf 188430 ms kl/s 16
+ZRZUT 23_otch1_straznik 193486 ms kl/s 16
+PIETRO otch1 budowa 54 ms, wrogow 58, lupow 14
+ZRZUT 24_otch2_elf 197777 ms kl/s 16
+ZRZUT 24_otch2_straznik 202720 ms kl/s 16
+ZRZUT 24_otch2_po 204660 ms kl/s 15
+PIETRO otch2 budowa 50 ms, wrogow 58, lupow 14
+ZRZUT 25_otch3_dem 206222 ms kl/s 14
+ZRZUT 25_otch3_straznik 210723 ms kl/s 18
+PIETRO otch3 budowa 53 ms, wrogow 54, lupow 15
+ZRZUT 26_otch4_dem 213234 ms kl/s 17
+ZRZUT 26_otch4_straznik 217711 ms kl/s 18
+PIETRO otch4 budowa 54 ms, wrogow 56, lupow 13
+ZRZUT 27_otch5_orc 220939 ms kl/s 17
+ZRZUT 27_otch5_straznik 225959 ms kl/s 16
+PIETRO otch5 budowa 54 ms, wrogow 32, lupow 15
+ZRZUT 28_loch7_orc 229745 ms kl/s 15
+ZRZUT 28_loch7_straznik 235278 ms kl/s 11
+ZRZUT 28_loch7_po 237544 ms kl/s 14
+PIETRO loch7 budowa 55 ms, wrogow 59, lupow 5
+ZRZUT 40_torba 239340 ms kl/s 5
+ZRZUT 41_postacie 240947 ms kl/s 4
+ZRZUT 41_bronie 242987 ms kl/s 4
+ZRZUT 41_rozwoj 244027 ms kl/s 3
+ZRZUT 42_sklep 245094 ms kl/s 5
+ZRZUT 43_pauza 246225 ms kl/s 6
+ZRZUT 44_smierc 259315 ms kl/s 16
+ZRZUT 45_tytul_z_zapisem 263850 ms kl/s 5
+WYNIK {"bledy":[],"czas_s":263,"karta":"llvmpipe (LLVM 22.1.2, 256 bits)","ok":true,"rysowan":162,"trojkatow":567361,"zrzuty":85}
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2514)
 ERROR: 5 resources still in use at exit (run with --verbose for details).
