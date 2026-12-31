@@ -103,7 +103,7 @@ Na telefonie lewy kciuk prowadzi postać, prawy używa przycisków.
 
 ## Autorzy modeli
 
-Paladyn w wersji Godot (od 2.9): model z Meshy AI, zmieniony (podział na części, szkielet, animacje).
+Paladyn (od 2.9) i Demoniczny Rycerz (od 3.0) w wersji Godot: modele z Meshy AI, zmienione (podział na części, szkielet, animacje).
 
 Paladyn w wersji przeglądarkowej: ["The Forgotten Knight"](https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd), autor dark_igorek, licencja [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model zmieniony: uproszczona siatka, nowy szkielet i animacje, połączone tekstury, usunięta podstawka z różami.
 
