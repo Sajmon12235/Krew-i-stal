@@ -267,11 +267,11 @@ func _start() -> void:
 	Podglad.yaw = 0.0
 	await kl(5)
 	await zrzut("41_bronie")
-	var st := Rzeczy.nowy("orc") # stary zapis z tarczą
-	st.eq.off = {"s": "off", "r": 1, "n": "Puklerz Wilka", "l": 4, "b": 9, "blk": 80, "a": {"hp": 5}, "id": 0}
-	st.sk.block = 3
+	var dawny := Rzeczy.nowy("orc") # stary zapis z tarczą
+	dawny.eq.off = {"s": "off", "r": 1, "n": "Puklerz Wilka", "l": 4, "b": 9, "blk": 80, "a": {"hp": 5}, "id": 0}
+	dawny.sk.block = 3
 	var kop = Rzeczy.wczytaj("orc")
-	Rzeczy.zapisz(st)
+	Rzeczy.zapisz(dawny)
 	var od = Rzeczy.wczytaj("orc")
 	sprawdz(od.eq.off.n == "Ciężki topór Wilka" and not od.eq.off.has("blk") and od.eq.off.a.dmg > 0 and int(od.tp) == 2, "stary zapis Siepacza: %s" % [od.eq.off])
 	if kop:
