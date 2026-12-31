@@ -155,7 +155,7 @@ func _start() -> void:
 	await kl(3)
 	await _portrety()
 	await _nogi()
-	G.zblizenie = 1.5
+	G.zblizenie = 1.8
 	G.ster = Vector2(-0.7, -0.7)
 	await kl(30)
 	await zrzut("05_bieg")
@@ -235,6 +235,21 @@ func _start() -> void:
 	G.ui.pokaz("torba")
 	await kl(5)
 	await zrzut("40_torba")
+	var hh: String = G.HERO # ta sama postać w ekwipunku dla każdego bohatera
+	var hcc = G.HC
+	var rzad := HBoxContainer.new()
+	rzad.position = Vector2(20, 20)
+	G.ui.add_child(rzad)
+	for kk in Dane.D.HEROES:
+		G.HERO = kk
+		G.HC = Dane.D.HEROES[kk]
+		var pp := Podglad.new()
+		rzad.add_child(pp)
+		pp.zbuduj(G, Vector2(290, 372))
+	G.HERO = hh
+	G.HC = hcc
+	await kl(5)
+	await zrzut("41_postacie")
 	G.ui.karta = "ch"
 	G.ui.rysuj()
 	await kl(4)

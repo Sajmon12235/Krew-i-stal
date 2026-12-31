@@ -11,6 +11,7 @@ instance uniform vec3 i_blysk = vec3(0.0);
 instance uniform vec3 i_zar = vec3(0.0);
 instance uniform float i_znik = 0.0;
 instance uniform float i_obrys = 1.0;
+instance uniform float i_studio = 0.0; // podgląd w ekwipunku: stałe światło zamiast świateł gry
 
 varying vec3 vP;
 varying vec3 vN;
@@ -100,7 +101,19 @@ void fragment() {
 	ALBEDO = vec3(1.0);
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
-	EMISSION = mgla(c, vP, 0.0);
+	if (i_studio > 0.5) {
+		vec3 s = mix(vec3(0.10, 0.08, 0.075), vec3(0.24, 0.25, 0.29), N.y * 0.5 + 0.5) * (dif + F0 * 0.6) * ao;
+		s += brdf(N, V, normalize(vec3(0.55, 0.75, 0.85)), dif, F0, a) * vec3(2.5, 2.15, 1.75) * ao;
+		s += brdf(N, V, normalize(vec3(-0.9, 0.35, 0.35)), dif, F0, a) * vec3(0.55, 0.65, 0.95) * ao;
+		s += brdf(N, V, normalize(vec3(-0.4, 0.6, -0.9)), dif, F0, a) * vec3(2.4, 1.1, 0.5);
+		s += fr * vec3(0.16, 0.17, 0.2) * (dif + 0.15) + vC * vM.z * vM.z * 9.0 + dod;
+		if (vT > 4.5 && vT < 5.5) { s += i_zar * (0.35 + fr * 1.5); }
+		l_dif = vec3(0.0);
+		l_f0 = vec3(0.0);
+		EMISSION = s;
+	} else {
+		EMISSION = mgla(c, vP, 0.0);
+	}
 }
 
 void light() {

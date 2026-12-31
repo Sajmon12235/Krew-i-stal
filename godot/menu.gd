@@ -594,7 +594,7 @@ func _torba() -> void:
 	var H: Dictionary = G.H
 	G.licz()
 	var D: Dictionary = G.D
-	var v := _okno(1120, 700, "Ekwipunek" if karta == "eq" else "Rozwój", wstecz)
+	var v := _okno(1240, 700, "Ekwipunek" if karta == "eq" else "Rozwój", wstecz)
 	var t := _hb()
 	v.add_child(t)
 	for q in [["eq", "Ekwipunek"], ["ch", "Rozwój" + (" (%d)" % (H.pts + H.tp) if H.pts + H.tp > 0 else "")]]:
@@ -611,6 +611,19 @@ func _torba() -> void:
 	var lewa := _vb(8)
 	lewa.size_flags_horizontal = Control.SIZE_FILL
 	lewa.custom_minimum_size.x = 372
+	var ram := PanelContainer.new() # postać z założonym sprzętem, do obracania palcem
+	var rs := StyleBoxFlat.new()
+	rs.bg_color = Color(0.085, 0.07, 0.065)
+	rs.border_color = Color(0.36, 0.27, 0.17)
+	rs.set_border_width_all(2)
+	rs.set_corner_radius_all(6)
+	rs.set_content_margin_all(3)
+	ram.add_theme_stylebox_override("panel", rs)
+	ram.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	d.add_child(ram)
+	var pod := Podglad.new()
+	ram.add_child(pod)
+	pod.zbuduj(G, Vector2(290, 372))
 	d.add_child(lewa)
 	var gr := GridContainer.new()
 	gr.columns = 4
@@ -623,6 +636,7 @@ func _torba() -> void:
 		gr.add_child(o)
 	lewa.add_child(_nap("Obrażenia %s–%s\nŻycie %d     Złoto %d\nPancerz %d (−%d%%)\nKrytyk %s%%%s" % [_fmt(D.lo * D.dm), _fmt(D.hi * D.dm), D.hp, H.gold, D.arm, roundi(D.red * 100), _fmt(D.crit), "" if G.HC.get("nosh", false) else "     Blok %d" % D.blk], 17))
 	var pr := _vb(8)
+	pr.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	d.add_child(pr)
 	var it = null
 	var nr := -1
