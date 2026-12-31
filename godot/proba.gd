@@ -91,7 +91,7 @@ func _portrety() -> void: # wrogowie z bliska, po czterech
 
 
 func _nogi() -> void: # postawa i ciosy bohatera z bliska, przodem do kamery
-	for h in ["orc", "pal"]:
+	for h in ["orc", "pal", "elf"]:
 		G.bohater(h)
 		G._model_bohatera()
 		G.P.a = PI / 4
