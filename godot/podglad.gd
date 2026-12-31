@@ -59,7 +59,7 @@ func zbuduj(G, roz: Vector2) -> void:
 	fig.param("i_studio", 1.0)
 	var c := Camera3D.new()
 	sv.add_child(c)
-	c.fov = 29.0
+	c.fov = 35.0 if G.HERO == "orc" else 29.0 # dwa topory potrzebują miejsca
 	c.look_at_from_position(Vector3(0, 1.45, 5.9), Vector3(0, 1.08, 0))
 	_ustaw(0.0)
 

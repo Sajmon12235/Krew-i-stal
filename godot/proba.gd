@@ -261,6 +261,7 @@ func _start() -> void:
 		var pp := Podglad.new()
 		rzad.add_child(pp)
 		pp.zbuduj(G, Vector2(195, 372))
+		pp.trzyma = true
 	G.H.eq = heq
 	G.HERO = hh
 	G.HC = hcc
