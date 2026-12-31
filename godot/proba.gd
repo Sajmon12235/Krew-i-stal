@@ -95,14 +95,18 @@ func _nogi() -> void: # postawa i ciosy bohatera z bliska, przodem do kamery
 		G.bohater(h)
 		G._model_bohatera()
 		G.P.a = PI / 4
+		G.zblizenie = 3.0
+		await kl(3)
+		G.P.a = PI / 4
+		await kl(1)
+		G.set_process(false)
 		for q in [["Idle", 0.2], ["Run", 0.1], ["Light_Attack", 0.45], ["Heavy_Attack", 0.6]]:
 			G.fig.graj(q[0], 1, 0, false)
 			G.fig.t = G.fig.dlug() * q[1]
 			G.fig.mix = 1.0
 			G.fig.krok(0.0001)
-			get_tree().paused = true
 			await zrzut("04_nogi_%s_%s" % [h, q[0]])
-			get_tree().paused = false
+		G.set_process(true)
 	G.bohater("orc")
 	G._model_bohatera()
 
@@ -118,6 +122,9 @@ func _start() -> void:
 	G.ui.pokaz("wybor")
 	await kl(40)
 	await zrzut("02_wybor")
+	G.lob_wyb = "elf"
+	await kl(40)
+	await zrzut("02_wybor_elf")
 	# aktualizacja z serwera na maszynie testowej
 	G.lob_wyb = ""
 	G.akt.test = true
