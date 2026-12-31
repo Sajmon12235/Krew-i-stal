@@ -123,6 +123,7 @@ func _start() -> void:
 	await kl(40)
 	await zrzut("02_wybor")
 	G.lob_wyb = "elf"
+	G.ui.pokaz("wybor")
 	await kl(40)
 	await zrzut("02_wybor_elf")
 	# aktualizacja z serwera na maszynie testowej
