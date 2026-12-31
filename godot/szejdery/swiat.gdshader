@@ -5,6 +5,7 @@ render_mode cull_disabled, ambient_light_disabled;
 
 uniform sampler2DArray u_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray u_gr : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray u_gn : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D u_map : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D u_nmap : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D u_lis : filter_linear_mipmap_anisotropic, repeat_disable;
@@ -103,6 +104,8 @@ void fragment() {
 			vec4 a = mix(texture(u_gr, vec3(u, 0.0)), texture(u_gr, vec3(ub, 0.0)), mz);
 			vec4 b = texture(u_gr, vec3(u * 0.9 + 0.31, 1.0)), c = texture(u_gr, vec3(u * 1.05 + 0.17, 2.0)), d = texture(u_gr, vec3(u * 0.82, 3.0));
 			vec4 w = vec4(max(0.0, 1.0 - vC.r - vC.g - vC.b), vC);
+			float brz = texture(u_tex, vec3(vP.xz * 0.33, 2.0)).z - 0.5; // poszarpane granice trawy i ziemi
+			w = max(w + brz * vec4(-3.2, 2.4, 0.8, 0.0) * w.x * (1.0 - w.x), vec4(0.0));
 			vec4 k = w + vec4(a.a, b.a, c.a, d.a) * 0.55 * smoothstep(vec4(0.0), vec4(0.12), w);
 			float m = max(max(k.x, k.y), max(k.z, k.w)) - 0.16;
 			k = max(k - m, vec4(0.0));
@@ -112,16 +115,13 @@ void fragment() {
 			alb = pow(t.rgb, vec3(2.2));
 			ro -= k.w * 0.22;
 			nw = k.x > 0.5 ? vec3(u, 0.0) : (k.y > 0.5 ? vec3(u * 0.9 + 0.31, 1.0) : (k.z > 0.5 ? vec3(u * 1.05 + 0.17, 2.0) : vec3(u * 0.82, 3.0)));
-			moc = k.x > 0.5 ? 0.45 : 1.0;
+			moc = k.x > 0.5 ? 0.8 : 1.35;
 		}
 		alb *= mix(0.72, 1.2, smoothstep(0.25, 0.75, texture(u_tex, vec3(vP.xz * 0.037, 2.0)).z));
-		ao = mix(0.55, 1.0, h);
-		// nachylenie z wysokości w samej fakturze (bez pochodnych ekranowych, które na telefonie robiły pasy)
-		float h0 = texture(u_gr, nw).a, h1 = texture(u_gr, nw + vec3(0.004, 0.0, 0.0)).a, h2 = texture(u_gr, nw + vec3(0.0, 0.004, 0.0)).a;
-		N = normalize(vec3((h0 - h1) * 3.4 * moc, 1.0, (h0 - h2) * 3.4 * moc));
-		vec4 e = texture(u_tex, vec3(vP.xz * 0.9, 2.0)); // drobny rysunek z bliska
-		N = normalize(N + vec3(e.x * 2.0 - 1.0, 0.0, e.y * 2.0 - 1.0) * 0.7);
-		alb *= mix(0.72, 1.28, e.z);
+		ao = mix(0.62, 1.0, h);
+		vec2 g = texture(u_gn, nw).xy * 2.0 - 1.0;
+		N = normalize(vec3(g.x * moc, 1.0, g.y * moc));
+		alb *= mix(0.86, 1.14, texture(u_tex, vec3(vP.xz * 0.9, 2.0)).z);
 	} else if (vT > 6.5) { // liście i kora
 		vec2 u = vP.xz + vP.y * vec2(0.37, 0.61);
 		vec4 t = texture(u_tex, vec3(u * 1.35, 2.0));

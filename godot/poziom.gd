@@ -630,6 +630,7 @@ static func wczytaj_las() -> Poziom:
 	mat.shader = Dane.sz_swiat
 	mat.set_shader_parameter("u_tex", Dane.u_tex)
 	mat.set_shader_parameter("u_gr", Dane.u_gr)
+	mat.set_shader_parameter("u_gn", Dane.u_gn)
 	mat.set_shader_parameter("loch", false)
 	var mr: ShaderMaterial = mat.duplicate()
 	var tx: Array = Dane.obrazy(q, h.tex, 1024 if Dane.opcje.graf == "niska" else 2048)
@@ -651,6 +652,7 @@ static func wczytaj_las() -> Poziom:
 		p.add_child(n)
 		p.kaw.append([n, float(c.x), float(c.z), maxf(float(c.r), 14.2)])
 	p._rosliny(q, mat)
+	p._trawnik(q)
 	for r in p.baza_props:
 		if r.sol:
 			var i := fr(r.z) * p.gn + fr(r.x)
@@ -690,6 +692,35 @@ func _rosliny(q, mat: ShaderMaterial) -> void: # drzewa, krzewy, głazy i trawa:
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(n)
 		kaw.append([n, (int(r[0]) % 10 + 0.5) * 20.0, (int(r[0]) / 10 + 0.5) * 20.0, 12.5])
+
+
+func _trawnik(q) -> void: # niska trawa: ten sam wzór kępek w każdym kawałku 10 m, gdzie mapa pokazuje trawę
+	var im := Image.new()
+	im.load_png_from_buffer(q.daj(q.h.tm))
+	im.convert(Image.FORMAT_R8)
+	var mt := ShaderMaterial.new()
+	mt.shader = load("res://szejdery/trawa.gdshader")
+	mt.set_shader_parameter("u_maska", ImageTexture.create_from_image(im))
+	mt.set_shader_parameter("u_tex", Dane.u_tex)
+	var m := MultiMesh.new()
+	m.transform_format = MultiMesh.TRANSFORM_3D
+	m.use_colors = true
+	m.mesh = Dane.siatka(q, q.h.tk, 0)
+	m.instance_count = int(q.h.tn)
+	m.buffer = q.daj(q.h.tw).to_float32_array()
+	m.visible_instance_count = int(q.h.tn * {"wysoka": 1.0, "srednia": 0.75, "niska": 0.4}[Dane.opcje.graf])
+	for z in 20:
+		for x in 20:
+			if q.h.tg[z * 20 + x] == 0:
+				continue
+			var n := MultiMeshInstance3D.new()
+			n.multimesh = m
+			n.material_override = mt
+			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			n.custom_aabb = AABB(Vector3(-0.3, -0.6, -0.3), Vector3(10.6, 1.4, 10.6))
+			n.position = Vector3(x * 10.0, 0, z * 10.0)
+			add_child(n)
+			kaw.append([n, x * 10.0 + 5.0, z * 10.0 + 5.0, 5.3])
 
 
 class Kawalek:

@@ -4,7 +4,7 @@ extends Node3D
 
 const AR := {"light": {"sp": 27.0, "max": 13.0, "home": 4.0, "c": Color(0.3, 1.7, 2)}, "heavy": {"sp": 32.0, "max": 17.0, "home": 0.0, "c": Color(2.4, 1.5, 0.3)}, "crit": {"sp": 23.0, "max": 14.0, "home": 3.0, "c": Color(1.5, 0.45, 2.6)}}
 const CIECIE := {"Light_Attack": [0.13, 0.33], "Light_Attack2": [0.14, 0.33], "Heavy_Attack": [0.39, 0.62], "Critical_Attack": [0.47, 0.73]}
-const JAK := {"wysoka": {"skala": 1.0, "maks": 1300, "msaa": 2, "cien": 2048, "fx": 1.0, "sw": 8, "zas": 24.0, "glow": true}, "srednia": {"skala": 0.8, "maks": 860, "msaa": 1, "cien": 1536, "fx": 1.0, "sw": 7, "zas": 22.0, "glow": true}, "niska": {"skala": 0.6, "maks": 620, "msaa": 0, "cien": 1024, "fx": 0.45, "sw": 5, "zas": 20.0, "glow": false}}
+const JAK := {"wysoka": {"skala": 1.0, "maks": 1300, "msaa": 2, "cien": 2048, "fx": 1.0, "sw": 8, "zas": 18.0, "glow": true}, "srednia": {"skala": 0.8, "maks": 860, "msaa": 1, "cien": 1536, "fx": 1.0, "sw": 7, "zas": 17.0, "glow": true}, "niska": {"skala": 0.6, "maks": 620, "msaa": 0, "cien": 1024, "fx": 0.45, "sw": 5, "zas": 16.0, "glow": false}}
 const XPK := 0.58
 
 var H = null               # zapis bohatera
@@ -33,7 +33,7 @@ var tryb := "wczyt"        # wczyt, tytul, gra
 var pauza := false
 var slow := 0.0
 var drg := 0.0
-var zblizenie := 1.0       # płynne przejście między View X1, X2, X3
+var zblizenie := 1.5       # stałe przybliżenie kamery (test może je zmienić)
 var fade := 0.0
 var fade_do := 1.0
 var bol := 0.0
@@ -1957,7 +1957,6 @@ func _kamera(dt: float) -> void:
 	var vs := get_viewport().get_visible_rect().size
 	var asp := vs.x / maxf(1, vs.y)
 	var far := clampf(7.4 / (tan(0.33) * asp), 17.5, 25)
-	zblizenie = lerpf(zblizenie, float(Dane.opcje.widok), minf(1, dt * 7))
 	far /= zblizenie
 	var la := 0.0 if P.st == "dead" else 0.6
 	var e := minf(1, dt * 6)

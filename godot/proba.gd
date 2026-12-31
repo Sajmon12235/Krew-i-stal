@@ -143,18 +143,11 @@ func _start() -> void:
 	G.zacznij(Rzeczy.nowy("orc"))
 	await kl(40)
 	await zrzut("04_las")
-	for z in [1.5, 2.0, 3.0]:
-		var e := InputEventScreenTouch.new()
-		e.index = 5
-		e.pressed = true
-		e.position = G.hud._r_widok().get_center()
-		G.hud._input(e)
-		await kl(45)
-		sprawdz(Dane.opcje.widok == z and absf(G.zblizenie - z) < 0.1, "widok x%s: %s" % [z, G.zblizenie])
-		await zrzut("04_widok_x%d" % int(z * 10))
+	G.zblizenie = 3.0
+	await kl(3)
 	await _portrety()
 	await _nogi()
-	Dane.opcje.widok = 1.0
+	G.zblizenie = 1.5
 	G.ster = Vector2(-0.7, -0.7)
 	await kl(30)
 	await zrzut("05_bieg")

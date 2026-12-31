@@ -88,10 +88,6 @@ func _r_menu() -> Rect2:
 	return Rect2(size.x - pw - 138, 226, 56, 56)
 
 
-func _r_widok() -> Rect2:
-	return Rect2(size.x - pw - 366, 14, 148, 58)
-
-
 func _r_mapa() -> Rect2:
 	return Rect2(size.x / 2 - 220, size.y / 2 - 220, 440, 440) if duza else Rect2(size.x - pw - 206, 14, 192, 192)
 
@@ -113,11 +109,6 @@ func _input(e: InputEvent) -> void:
 			if _r_menu().grow(6).has_point(p):
 				if G.P.st != "dead":
 					G.ui.pokaz("menu")
-				return
-			if not duza and _r_widok().grow(8).has_point(p):
-				Dane.opcje.widok = Dane.WIDOKI[(Dane.WIDOKI.find(float(Dane.opcje.widok)) + 1) % Dane.WIDOKI.size()]
-				Dane.zapisz_opcje()
-				Snd.play("ui")
 				return
 			if _r_mapa().has_point(p):
 				duza = not duza
@@ -291,10 +282,6 @@ func _draw() -> void:
 	for q in [[_r_torba(), "bag", nowe or H.pts + H.tp > 0], [_r_menu(), "menu", false]]:
 		draw_style_box(st_g if q[2] else st_z, q[0])
 		draw_texture_rect(ik[q[1]], (q[0] as Rect2).grow(-9), false, Color("f0dfb8"))
-	if not duza:
-		var rw := _r_widok()
-		draw_style_box(st_g if float(Dane.opcje.widok) > 1.0 else st_z, rw)
-		pisz(rw.position + Vector2(0, 37), "View X" + String.num(Dane.opcje.widok, 1).trim_suffix(".0"), 22, Color("ffe6b8"), HORIZONTAL_ALIGNMENT_CENTER, rw.size.x)
 	if P.st != "dead":
 		_przyciski(P, D, H)
 		var c := srodek if palec >= 0 else Vector2(lw + 150, size.y - 140)

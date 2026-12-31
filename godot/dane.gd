@@ -5,6 +5,7 @@ var D := {}            # tabele z gry
 var paczki := {}
 var u_tex: Texture2DArray
 var u_gr: Texture2DArray
+var u_gn: Texture2DArray
 var sz_postac: Shader
 var sz_swiat: Shader
 var mat_bez: ShaderMaterial    # rzeczy bez kości i bez tekstury
@@ -17,10 +18,9 @@ var kit := {}          # elementy lochów
 var ikony: Texture2D
 var czc: Font
 var czc_b: Font
-var opcje := {"graf": "srednia", "v": {"ogolna": 100, "muzyka": 100, "otoczenie": 100, "efekty": 100, "kroki": 100}, "cisza": false, "kl": false, "widok": 1.0, "bohater": "orc"}
+var opcje := {"graf": "srednia", "v": {"ogolna": 100, "muzyka": 100, "otoczenie": 100, "efekty": 100, "kroki": 100}, "cisza": false, "kl": false, "bohater": "orc"}
 
 const IK := ["light", "heavy", "crit", "dash", "roar", "block", "pot", "axe", "off", "helm", "armor", "boots", "amulet", "ring", "bag", "menu", "snd", "mut", "exit", "film"]
-const WIDOKI := [1.0, 1.5, 2.0, 3.0]   # przybliżenia przycisku View
 const CAST := ["orc", "elf", "pal", "dem"]
 
 
@@ -63,9 +63,6 @@ func _ready() -> void:
 	if cf.load("user://opcje.cfg") == OK:
 		opcje.graf = cf.get_value("o", "graf", "srednia")
 		opcje.cisza = cf.get_value("o", "cisza", false)
-		opcje.widok = float(cf.get_value("o", "widok", 1.0))
-		if not opcje.widok in WIDOKI:
-			opcje.widok = 1.0
 		opcje.kl = cf.get_value("o", "kl", false)
 		opcje.bohater = cf.get_value("o", "bohater", "orc")
 		for q: String in opcje.v:
@@ -85,7 +82,7 @@ func _ready() -> void:
 
 func zapisz_opcje() -> void:
 	var cf := ConfigFile.new()
-	for q in ["graf", "cisza", "bohater", "kl", "widok"]:
+	for q in ["graf", "cisza", "bohater", "kl"]:
 		cf.set_value("o", q, opcje[q])
 	for q: String in opcje.v:
 		cf.set_value("v", q, opcje.v[q])
@@ -98,12 +95,14 @@ func podstawa() -> void: # tekstury wspólne, elementy lochów i przedmioty
 	var p := Paczka.new("res://dane/tekstury.bin")
 	u_tex = _tablica(p, p.h.t)
 	u_gr = _tablica(p, p.h.g)
+	u_gn = _tablica(p, p.h.n)
 	mat_bez = material(false, null)
 	mat_kosci = material(true, null)
 	mat_loch = ShaderMaterial.new()
 	mat_loch.shader = sz_swiat
 	mat_loch.set_shader_parameter("u_tex", u_tex)
 	mat_loch.set_shader_parameter("u_gr", u_gr)
+	mat_loch.set_shader_parameter("u_gn", u_gn)
 	mat_loch.set_shader_parameter("loch", true)
 	p = Paczka.new("res://dane/lochy.bin")
 	for k: String in p.h:
