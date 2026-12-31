@@ -240,6 +240,7 @@ func _start() -> void:
 	var rzad := HBoxContainer.new()
 	rzad.position = Vector2(20, 20)
 	G.ui.add_child(rzad)
+	Podglad.yaw = -0.3
 	for kk in Dane.D.HEROES:
 		G.HERO = kk
 		G.HC = Dane.D.HEROES[kk]

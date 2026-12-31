@@ -623,7 +623,7 @@ func _torba() -> void:
 	d.add_child(ram)
 	var pod := Podglad.new()
 	ram.add_child(pod)
-	pod.zbuduj(G, Vector2(290, 372))
+	pod.zbuduj(G, Vector2(320, 372))
 	d.add_child(lewa)
 	var gr := GridContainer.new()
 	gr.columns = 4

@@ -103,9 +103,9 @@ void fragment() {
 	SPECULAR = 0.0;
 	if (i_studio > 0.5) {
 		vec3 s = mix(vec3(0.10, 0.08, 0.075), vec3(0.24, 0.25, 0.29), N.y * 0.5 + 0.5) * (dif + F0 * 0.6) * ao;
-		s += brdf(N, V, normalize(vec3(0.55, 0.75, 0.85)), dif, F0, a) * vec3(2.5, 2.15, 1.75) * ao;
-		s += brdf(N, V, normalize(vec3(-0.9, 0.35, 0.35)), dif, F0, a) * vec3(0.55, 0.65, 0.95) * ao;
-		s += brdf(N, V, normalize(vec3(-0.4, 0.6, -0.9)), dif, F0, a) * vec3(2.4, 1.1, 0.5);
+		s += brdf(N, V, normalize(vec3(0.55, 0.75, 0.85)), dif, F0, a) * vec3(1.65, 1.42, 1.18) * ao;
+		s += brdf(N, V, normalize(vec3(-0.9, 0.35, 0.35)), dif, F0, a) * vec3(0.36, 0.43, 0.62) * ao;
+		s += brdf(N, V, normalize(vec3(-0.4, 0.6, -0.9)), dif, F0, a) * vec3(1.7, 0.8, 0.36);
 		s += fr * vec3(0.16, 0.17, 0.2) * (dif + 0.15) + vC * vM.z * vM.z * 9.0 + dod;
 		if (vT > 4.5 && vT < 5.5) { s += i_zar * (0.35 + fr * 1.5); }
 		l_dif = vec3(0.0);
