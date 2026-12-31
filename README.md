@@ -103,7 +103,9 @@ Na telefonie lewy kciuk prowadzi postać, prawy używa przycisków.
 
 ## Autorzy modeli
 
-Paladyn: ["The Forgotten Knight"](https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd), autor dark_igorek, licencja [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model zmieniony: uproszczona siatka, nowy szkielet i animacje, połączone tekstury, usunięta podstawka z różami.
+Paladyn w wersji Godot (od 2.9): model z Meshy AI, zmieniony (podział na części, szkielet, animacje).
+
+Paladyn w wersji przeglądarkowej: ["The Forgotten Knight"](https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd), autor dark_igorek, licencja [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model zmieniony: uproszczona siatka, nowy szkielet i animacje, połączone tekstury, usunięta podstawka z różami.
 
 Goblin: ["[Rigged] Goblin - Dark Fantasy Creature"](https://sketchfab.com/3d-models/rigged-goblin-dark-fantasy-creature-afa5acde50cf48eeb9c0150be7688720), autor Anton 3D, licencja [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model zmieniony: uproszczona siatka, nowy szkielet, dodane animacje i przepaska.
 
